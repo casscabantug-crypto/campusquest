@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusQuest UPV — Solo Test</title>
-  <!-- Exact pinned UNPKG file path for html5-qrcode -->
-  <script src="https://unpkg.com"></script>
+  <title>CampusQuest UPV</title>
+  <!-- Working cdnjs library script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.4/html5-qrcode.min.js" integrity="sha512-k/KAe4Yff9EUdYI5/IAHlwUswqeipP+Cp5qnrsUjTPCgl51La2/JhyyjNciztD7mWNKLSXci48m7cctATKfLlQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     body { font-family: system-ui, sans-serif; padding: 20px; max-width: 700px; margin: auto; background: #f9f9f9; }
     .box { background: white; border: 1px solid #ddd; padding: 15px; border-radius: 10px; margin-bottom: 14px; }
@@ -14,8 +14,11 @@
     button.secondary { background: #014421; }
     button.gray { background: #555; }
     input, select { padding: 8px; border-radius: 6px; border: 1px solid #ccc; margin-right: 8px; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); padding: 20px; z-index: 100; }
-    .modal-content { background: white; max-width: 450px; margin: 30px auto; padding: 20px; border-radius: 10px; text-align: center; }
+    
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); padding: 15px; z-index: 100; overflow-y: auto; }
+    .modal-content { background: white; max-width: 500px; margin: 20px auto; padding: 20px; border-radius: 10px; text-align: center; }
+    #reader { width: 100%; max-width: 450px; margin: auto; }
+    #result { text-align: center; font-size: 1.1rem; margin-top: 12px; font-weight: bold; }
   </style>
 </head>
 <body>
@@ -41,14 +44,18 @@
   <!-- 11 LANDMARKS LIST -->
   <div id="landmarkList"></div>
 
-  <!-- CHECK-IN MODAL WITH BACK CAMERA -->
+  <!-- CHECK-IN MODAL USING Html5QrcodeScanner -->
   <div id="scanModal" class="modal">
     <div class="modal-content">
       <h2 id="modalTitle">Scan Checkpoint QR</h2>
       <p id="modalCounter"></p>
-      <div id="qr-reader" style="width: 100%; max-width: 300px; margin: auto;"></div>
+      
+      <!-- Scanner UI renders inside here -->
+      <div id="reader"></div>
+      <div id="result"></div>
+      
       <br />
-      <button class="gray" onclick="closeModal()">Close Camera</button>
+      <button class="gray" onclick="closeModal()">Close Scanner</button>
     </div>
   </div>
 
@@ -76,7 +83,7 @@
       progress: {}
     };
 
-    let html5QrCode = null;
+    let scanner = null;
     let activeLandmark = null;
     let scanCooldown = false;
 
@@ -119,12 +126,7 @@
       }).join("");
     }
 
-    async function openScanner(landmarkId) {
-      if (typeof Html5Qrcode === "undefined") {
-        alert("Scanner library failed to load. Check your internet connection and refresh.");
-        return;
-      }
-
+    function openScanner(landmarkId) {
       activeLandmark = LANDMARKS.find(l => l.id === landmarkId);
       if (!state.progress[landmarkId]) {
         state.progress[landmarkId] = { memberScans: 0, completed: false };
@@ -133,66 +135,64 @@
       document.getElementById("modalTitle").innerText = `Check In: ${activeLandmark.name}`;
       document.getElementById("modalCounter").innerText =
         `Members Scanned: ${state.progress[landmarkId].memberScans} / ${state.totalMembers}`;
+      document.getElementById("result").innerHTML = "";
       document.getElementById("scanModal").style.display = "block";
 
-      try {
-        if (html5QrCode) {
-          await html5QrCode.stop().catch(() => {});
+      // Initialize Html5QrcodeScanner with back camera preference
+      scanner = new Html5QrcodeScanner('reader', {
+        qrbox: { width: 250, height: 250 },
+        fps: 20,
+        videoConstraints: { facingMode: "environment" }
+      });
+
+      scanner.render(onScanSuccess, onScanError);
+    }
+
+    function onScanSuccess(decodedText) {
+      if (scanCooldown) return;
+
+      if (decodedText.trim() === activeLandmark.qrValue) {
+        scanCooldown = true;
+        const prog = state.progress[activeLandmark.id];
+        prog.memberScans += 1;
+
+        if (prog.memberScans >= state.totalMembers) {
+          prog.completed = true;
+          state.points += 150;
+          persist();
+
+          document.getElementById('result').innerHTML = `
+            <p style="color:#014421;">✅ Success! ${activeLandmark.name} Unlocked (+150 pts)!</p>
+          `;
+
+          scanner.clear();
+          setTimeout(() => {
+            closeModal();
+            scanCooldown = false;
+          }, 1500);
+        } else {
+          persist();
+          document.getElementById("modalCounter").innerText =
+            `Members Scanned: ${prog.memberScans} / ${state.totalMembers}`;
+          document.getElementById('result').innerHTML = `
+            <p style="color:#014421;">✅ Scan ${prog.memberScans}/${state.totalMembers} recorded! Pass to next member.</p>
+          `;
+          setTimeout(() => { scanCooldown = false; }, 2000);
         }
-        html5QrCode = new Html5Qrcode("qr-reader");
-
-        // Detect cameras and prefer the rear/back camera on mobile
-        const devices = await Html5Qrcode.getCameras();
-        if (!devices || devices.length === 0) {
-          alert("No camera found on this device.");
-          closeModal();
-          return;
-        }
-
-        const backCamera = devices.find(d =>
-          d.label.toLowerCase().includes("back") ||
-          d.label.toLowerCase().includes("rear") ||
-          d.label.toLowerCase().includes("environment")
-        );
-        const cameraConfig = backCamera ? backCamera.id : { facingMode: "environment" };
-
-        await html5QrCode.start(
-          cameraConfig,
-          { fps: 10, qrbox: { width: 220, height: 220 } },
-          (decodedText) => {
-            if (scanCooldown) return;
-            if (decodedText.trim() === activeLandmark.qrValue) {
-              scanCooldown = true;
-              const prog = state.progress[activeLandmark.id];
-              prog.memberScans += 1;
-
-              if (prog.memberScans >= state.totalMembers) {
-                prog.completed = true;
-                state.points += 150;
-                persist();
-                closeModal();
-                alert(`Checkpoint Unlocked: ${activeLandmark.name} (+150 pts)!`);
-              } else {
-                persist();
-                document.getElementById("modalCounter").innerText =
-                  `Members Scanned: ${prog.memberScans} / ${state.totalMembers}`;
-                alert(`Scan ${prog.memberScans}/${state.totalMembers} recorded! Scan again to simulate the next member.`);
-              }
-              setTimeout(() => { scanCooldown = false; }, 2000);
-            } else {
-              alert(`Wrong QR! Scanned: ${decodedText}`);
-            }
-          }
-        );
-      } catch (err) {
-        alert("Camera error (make sure you open in Chrome/Safari and allow camera access): " + err);
-        closeModal();
+      } else {
+        document.getElementById('result').innerHTML = `
+          <p style="color:#7b1113;">❌ Wrong QR! Scanned: ${decodedText}</p>
+        `;
       }
     }
 
+    function onScanError(err) {
+      // Keeps console clean during normal scanning frames
+    }
+
     function closeModal() {
-      if (html5QrCode) {
-        html5QrCode.stop().then(() => html5QrCode.clear()).catch(() => {});
+      if (scanner) {
+        scanner.clear().catch(() => {});
       }
       document.getElementById("scanModal").style.display = "none";
     }
