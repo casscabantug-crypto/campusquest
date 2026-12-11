@@ -1,210 +1,1433 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Viewport configuration for responsive mobile-first design -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusQuest UPV</title>
-  <!-- Working cdnjs library script -->
+  <title>UPV CampusQuest — Freshman Orientation 2026</title>
+
+  <!-- Load Inter font family -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Load html5-qrcode scanner library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.4/html5-qrcode.min.js" integrity="sha512-k/KAe4Yff9EUdYI5/IAHlwUswqeipP+Cp5qnrsUjTPCgl51La2/JhyyjNciztD7mWNKLSXci48m7cctATKfLlQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configure Tailwind theme tokens for UPV CampusQuest -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            maroon: {
+              900: '#680a12',
+              800: '#7b1113',
+              700: '#89101b',
+              100: '#fdf2f3',
+              50: '#fcf6f5',
+            },
+            forest: {
+              800: '#014421',
+              700: '#025a2c',
+              100: '#e7f3ec',
+            },
+            gold: {
+              600: '#9a6700',
+              500: '#c89116',
+              200: '#f7e6ba',
+              100: '#fef6df',
+            }
+          },
+          boxShadow: {
+            card: '0 4px 18px -4px rgba(104, 10, 18, 0.06), 0 1px 4px -1px rgba(0, 0, 0, 0.04)',
+            sheet: '0 -10px 30px -8px rgba(104, 10, 18, 0.16)',
+            nav: '0 -4px 20px -4px rgba(15, 23, 42, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    body { font-family: system-ui, sans-serif; padding: 20px; max-width: 700px; margin: auto; background: #f9f9f9; }
-    .box { background: white; border: 1px solid #ddd; padding: 15px; border-radius: 10px; margin-bottom: 14px; }
-    .row { display: flex; justify-content: space-between; align-items: center; }
-    button { padding: 8px 14px; cursor: pointer; border-radius: 6px; border: none; background: #7b1113; color: white; font-weight: bold; }
-    button.secondary { background: #014421; }
-    button.gray { background: #555; }
-    input, select { padding: 8px; border-radius: 6px; border: 1px solid #ccc; margin-right: 8px; }
-    
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); padding: 15px; z-index: 100; overflow-y: auto; }
-    .modal-content { background: white; max-width: 500px; margin: 20px auto; padding: 20px; border-radius: 10px; text-align: center; }
-    #reader { width: 100%; max-width: 450px; margin: auto; }
-    #result { text-align: center; font-size: 1.1rem; margin-top: 12px; font-weight: bold; }
+    /* Base app background and smooth scrolling */
+    html, body {
+      background-color: #fcf6f5;
+      color: #1e293b;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Custom subtle stamp rotation & animation */
+    @keyframes stampPop {
+      0% { transform: scale(0.75) rotate(-14deg); opacity: 0; }
+      70% { transform: scale(1.06) rotate(-3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+    }
+
+    .stamp-verified-badge {
+      animation: stampPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Gentle pulse for active quest stamp */
+    @keyframes activeQuestPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(115, 12, 21, 0.18); }
+      50% { box-shadow: 0 0 0 6px rgba(115, 12, 21, 0); }
+    }
+
+    .active-quest-tile {
+      animation: activeQuestPulse 2.4s infinite;
+    }
+
+    /* Modal slide-up transition */
+    @keyframes sheetSlideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-animate {
+      animation: sheetSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Style html5-qrcode internal controls cleanly for mobile */
+    #reader {
+      width: 100%;
+      border: none !important;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    #reader button {
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast banner transition */
+    @keyframes toastDrop {
+      from { transform: translateY(-14px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .toast-animate {
+      animation: toastDrop 0.22s ease-out forwards;
+    }
   </style>
 </head>
-<body>
+<body class="min-h-screen bg-[#fcf6f5] text-slate-800 selection:bg-[#730c15]/15 selection:text-[#730c15]">
 
-  <div class="row">
-    <h1>CampusQuest UPV</h1>
-    <button class="gray" onclick="resetAll()">Reset All</button>
+  <!-- Top Toast Notification Banner (replaces any browser alert/confirm) -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none hidden">
+    <div id="toastInner" class="toast-animate pointer-events-auto flex items-center justify-between gap-3 rounded-2xl bg-[#680a12] px-4 py-3 text-white shadow-lg border border-white/15">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+        <span id="toastIcon" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-amber-200">
+          <!-- Icon injected via JS -->
+        </span>
+        <span id="toastMessage">Stamp collected!</span>
+      </div>
+      <button type="button" onclick="hideToast()" aria-label="Dismiss notification" class="p-1 text-white/70 hover:text-white rounded-lg">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
   </div>
 
-  <!-- SQUAD SETUP -->
-  <div class="box">
-    <h3>Squad Setup</h3>
-    <input id="teamInput" type="text" placeholder="Team Name" value="Team Iskolar" />
-    <select id="paxSelect">
-      <option value="1" selected>1 Pax (Solo Test)</option>
-      <option value="2">2 Pax</option>
-      <option value="4">4 Pax</option>
-    </select>
-    <button class="secondary" onclick="saveSquad()">Save Squad</button>
-    <p id="statusBar" style="margin-top:10px; font-weight:bold;"></p>
+  <!-- Centered Mobile-First App Shell -->
+  <div class="mx-auto min-h-screen w-full max-w-md bg-[#fcf6f5] pb-24 shadow-xl sm:my-4 sm:min-h-[calc(100vh-2rem)] sm:rounded-[28px] sm:border sm:border-[#f1e2e0] sm:pb-24 relative overflow-x-hidden">
+
+    <!-- Deep Maroon Header -->
+    <header class="sticky top-0 z-30 flex items-center justify-between bg-gradient-to-r from-[#680a12] to-[#7b1113] px-4 py-3.5 text-white shadow-sm sm:rounded-t-[27px]">
+      <div class="flex items-center gap-2">
+        <h1 class="text-[17px] sm:text-lg font-bold tracking-tight text-white">
+          UPV CampusQuest
+        </h1>
+      </div>
+      <span class="inline-flex items-center rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white/95 backdrop-blur-sm border border-white/20">
+        Freshman Orientation 2026
+      </span>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="appContent" class="space-y-3.5 px-3.5 pt-3.5">
+
+      <!-- =========================================================
+           VIEW 1: PASSPORT VIEW (Default Active Screen)
+      ========================================================== -->
+      <section id="view-passport" class="space-y-3.5">
+
+        <!-- Team Progress Summary Card -->
+        <div class="rounded-2xl bg-white p-4 shadow-card border border-[#f3e6e4]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="squadHeadingText" class="text-[15px] font-bold text-slate-900 truncate">
+              Team Iskolar <span class="text-slate-400 font-semibold">&bull;</span> 2 Pax
+            </h2>
+          </div>
+
+          <div class="mt-2.5 flex items-center justify-between gap-2">
+            <span id="summaryPillBadge" class="inline-flex items-center gap-1.5 rounded-full bg-[#fef6df] px-3 py-1 text-xs font-bold text-[#9a6700] border border-[#f7e6ba]">
+              <!-- Medal icon -->
+              <svg class="h-3.5 w-3.5 text-[#c89116] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.166 2.621v.858c-1.035.148-2.059.33-3.071.543a.75.75 0 0 0-.584.859 6.753 6.753 0 0 0 6.138 5.6 6.73 6.73 0 0 0 2.743 1.346A6.707 6.707 0 0 1 9.27 15l-3.42 1.71a.75.75 0 0 0-.336 1.007l.67 1.34a.75.75 0 0 0 1.006.335L10.5 18.23l2.31 1.162a.75.75 0 0 0 1.006-.335l.67-1.34a.75.75 0 0 0-.335-1.006L10.73 15a6.707 6.707 0 0 1-1.163-2.314 6.73 6.73 0 0 0 2.743-1.346 6.753 6.753 0 0 0 6.138-5.6.75.75 0 0 0-.585-.858 47.077 47.077 0 0 0-3.07-.543V2.62a.75.75 0 0 0-.658-.744 49.22 49.22 0 0 0-6.093 0 .75.75 0 0 0-.658.744Z" clip-rule="evenodd" />
+              </svg>
+              <span id="summaryCollectedText">0 of 11 Stamps Collected</span>
+            </span>
+
+            <span id="summaryPointsAndPct" class="text-xs font-bold text-slate-700">
+              0 PTS &bull; 0%
+            </span>
+          </div>
+
+          <!-- Horizontal Progress Bar -->
+          <div class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[#f6e4e6]">
+            <div
+              id="progressBarFill"
+              class="h-full rounded-full bg-[#7b1113] transition-all duration-500 ease-out"
+              style="width: 0%;"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Points Based on Arrival Placement Card -->
+        <div class="rounded-2xl bg-white p-4 shadow-card border border-[#f3e6e4]">
+          <div class="flex items-start gap-3">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#fef6df] text-[#c89116] border border-[#f7e6ba]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.166 2.621v.858c-1.035.148-2.059.33-3.071.543a.75.75 0 0 0-.584.859 6.753 6.753 0 0 0 6.138 5.6 6.73 6.73 0 0 0 2.743 1.346A6.707 6.707 0 0 1 9.27 15l-3.42 1.71a.75.75 0 0 0-.336 1.007l.67 1.34a.75.75 0 0 0 1.006.335L10.5 18.23l2.31 1.162a.75.75 0 0 0 1.006-.335l.67-1.34a.75.75 0 0 0-.335-1.006L10.73 15a6.707 6.707 0 0 1-1.163-2.314 6.73 6.73 0 0 0 2.743-1.346 6.753 6.753 0 0 0 6.138-5.6.75.75 0 0 0-.585-.858 47.077 47.077 0 0 0-3.07-.543V2.62a.75.75 0 0 0-.658-.744 49.22 49.22 0 0 0-6.093 0 .75.75 0 0 0-.658.744Z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">
+                2. Points Based on Arrival Placement
+              </h3>
+              <p class="mt-0.5 text-xs leading-relaxed text-slate-500">
+                The faster your complete team scans each landmark QR code, the higher your checkpoint reward:
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div class="rounded-xl border border-[#f7e6ba] bg-[#fffdf8] px-2 py-2.5">
+              <span class="block text-[10px] font-extrabold tracking-wide text-[#c89116] uppercase">1ST PLACE</span>
+              <span class="mt-0.5 block text-xs font-extrabold text-[#7b1113]">+150 pts</span>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white px-2 py-2.5">
+              <span class="block text-[10px] font-extrabold tracking-wide text-slate-500 uppercase">2ND PLACE</span>
+              <span class="mt-0.5 block text-xs font-extrabold text-[#7b1113]">+125 pts</span>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white px-2 py-2.5">
+              <span class="block text-[10px] font-extrabold tracking-wide text-[#c89116] uppercase">3RD PLACE</span>
+              <span class="mt-0.5 block text-xs font-extrabold text-[#7b1113]">+100 pts</span>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white px-2 py-2.5">
+              <span class="block text-[10px] font-extrabold leading-tight tracking-wide text-slate-400 uppercase">4TH+ FINISHER</span>
+              <span class="mt-0.5 block text-xs font-extrabold text-[#7b1113]">+75 pts</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Digital Stamp Passport Card -->
+        <div class="rounded-2xl bg-white p-4 shadow-card border border-[#f3e6e4]">
+          <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-base font-extrabold tracking-tight text-slate-900">
+              Digital Stamp Passport
+            </h2>
+            <span id="passportCounterBadge" class="inline-flex items-center rounded-full bg-[#fcecee] px-2.5 py-1 text-xs font-bold text-[#730c15]">
+              1/11
+            </span>
+          </div>
+
+          <!-- 3-Column Stamp Grid -->
+          <div id="stampGrid" class="grid grid-cols-3 gap-x-3 gap-y-5">
+            <!-- Stamp tiles dynamically rendered via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Reward Card at Bottom of Scroll Area -->
+        <div
+          id="rewardCard"
+          role="button"
+          tabindex="0"
+          onclick="openRewardModal()"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRewardModal();}"
+          class="group cursor-pointer rounded-2xl border-[1.5px] border-dashed border-[#e8cfd2] bg-white p-4 shadow-sm transition-all hover:border-[#730c15]/45 hover:bg-[#fffafa] active:scale-[0.99]"
+        >
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div id="rewardStatusLabel" class="flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-slate-500 uppercase">
+                <!-- Lock or Unlocked icon + text rendered dynamically -->
+              </div>
+              <h3 class="mt-1 text-sm font-bold text-slate-900 leading-snug">
+                UPV Welcome Kit &amp; Free Iced Coffee
+              </h3>
+              <p id="rewardSubtitle" class="mt-0.5 text-xs text-slate-500">
+                Complete all 11 stamps to unlock your QR voucher.
+              </p>
+            </div>
+
+            <!-- Soft Pink Square QR Badge -->
+            <div id="rewardQrBadge" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fcecee] text-[#730c15] transition-transform group-hover:scale-105">
+              <!-- QR 2x2 grid icon -->
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10 0h2v2h-2v-2zm4 0h2v4h-2v-4zm-4 4h2v2h-2v-2zm4 2h2v2h-2v-2z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =========================================================
+       MODAL 1: STAMP DETAILS & QR SCANNER LAUNCH SHEET
+  ========================================================== -->
+  <div
+    id="stampModalBackdrop"
+    onclick="handleBackdropClick(event, 'stampModalBackdrop')"
+    class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+  >
+    <div
+      id="stampModalCard"
+      class="sheet-animate w-full max-w-md rounded-t-3xl bg-white p-5 shadow-sheet sm:rounded-3xl border border-[#f1e2e0]"
+    >
+      <!-- Drag indicator on mobile -->
+      <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
+
+      <div class="flex items-start justify-between gap-3">
+        <div id="modalStampPreview" class="flex items-center gap-3.5">
+          <!-- Stamp icon + title injected via JS -->
+        </div>
+        <button
+          type="button"
+          onclick="closeStampModal()"
+          aria-label="Close modal"
+          class="rounded-full bg-slate-100 p-2 text-slate-500 hover:bg-slate-200 hover:text-slate-700"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Location & Quest Clue Box -->
+      <div class="mt-4 rounded-2xl bg-[#fcf6f5] p-3.5 border border-[#f3e4e2]">
+        <div class="flex items-center justify-between text-xs font-bold text-[#7b1113]">
+          <span id="modalZoneLabel">CHECKPOINT QR</span>
+          <span id="modalPointsBadge" class="rounded-full bg-white px-2.5 py-0.5 text-[#9a6700] border border-[#f7e6ba]">+150 PTS</span>
+        </div>
+        <p id="modalHintText" class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-700">
+          <!-- Clue text injected via JS -->
+        </p>
+        <div id="modalScanProgressBar" class="mt-2.5 text-xs font-bold text-[#014421]">
+          <!-- Squad scan counter injected via JS -->
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div id="modalActions" class="mt-4 flex flex-col gap-2.5">
+        <!-- Populated dynamically based on unlocked/locked state -->
+      </div>
+    </div>
   </div>
 
-  <!-- 11 LANDMARKS LIST -->
-  <div id="landmarkList"></div>
+  <!-- =========================================================
+       MODAL 1B: LIVE QR SCANNER MODAL (#scanModal)
+  ========================================================== -->
+  <div
+    id="scanModal"
+    onclick="handleBackdropClick(event, 'scanModal')"
+    class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/65 p-0 backdrop-blur-[2px] sm:items-center sm:p-4 overflow-y-auto"
+  >
+    <div class="sheet-animate w-full max-w-md rounded-t-3xl bg-white p-5 shadow-sheet sm:rounded-3xl border border-[#f1e2e0] my-auto">
+      <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
 
-  <!-- CHECK-IN MODAL USING Html5QrcodeScanner -->
-  <div id="scanModal" class="modal">
-    <div class="modal-content">
-      <h2 id="modalTitle">Scan Checkpoint QR</h2>
-      <p id="modalCounter"></p>
-      
-      <!-- Scanner UI renders inside here -->
-      <div id="reader"></div>
-      <div id="result"></div>
-      
-      <br />
-      <button class="gray" onclick="closeModal()">Close Scanner</button>
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="inline-flex items-center rounded-full bg-[#e7f3ec] px-2.5 py-0.5 text-[11px] font-bold text-[#014421]">
+            QR CHECKPOINT SCANNER
+          </span>
+          <h2 id="modalTitle" class="mt-1 text-base font-extrabold text-slate-900">Scan Checkpoint QR</h2>
+          <p id="modalCounter" class="mt-0.5 text-xs font-bold text-[#7b1113]">Members Scanned: 0 / 2</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeScanModal()"
+          aria-label="Close scanner"
+          class="rounded-full bg-slate-100 p-2 text-slate-500 hover:bg-slate-200 hover:text-slate-700"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Html5QrcodeScanner renders inside #reader -->
+      <div class="mt-3.5 rounded-2xl bg-[#fcf6f5] p-2.5 border border-[#f3e4e2]">
+        <div id="reader"></div>
+      </div>
+
+      <!-- Scan Result Feedback -->
+      <div id="result" class="mt-3 min-h-[1.5rem] text-center text-xs sm:text-sm font-bold"></div>
+
+      <!-- Test / Simulate Helper & Close Controls -->
+      <div class="mt-3.5 flex flex-col gap-2">
+        <button
+          type="button"
+          onclick="simulateValidScan()"
+          class="w-full rounded-xl bg-[#014421] py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#025a2c] active:scale-[0.99]"
+        >
+          Simulate QR Scan (Test Without Camera)
+        </button>
+        <button
+          type="button"
+          onclick="closeScanModal()"
+          class="w-full rounded-xl bg-slate-700 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800 active:scale-[0.99]"
+        >
+          Close Scanner
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: REWARD & QR VOUCHER SHEET
+  ========================================================== -->
+  <div
+    id="rewardModalBackdrop"
+    onclick="handleBackdropClick(event, 'rewardModalBackdrop')"
+    class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+  >
+    <div
+      id="rewardModalCard"
+      class="sheet-animate w-full max-w-md rounded-t-3xl bg-white p-5 shadow-sheet sm:rounded-3xl border border-[#f1e2e0]"
+    >
+      <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
+
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="rewardModalTag" class="inline-flex items-center gap-1 rounded-full bg-[#fcecee] px-2.5 py-0.5 text-[11px] font-bold text-[#730c15]">
+            LOCKED REWARD (11/11 NEEDED)
+          </span>
+          <h3 class="mt-1.5 text-base font-extrabold text-slate-900">
+            UPV Welcome Kit &amp; Free Iced Coffee
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeRewardModal()"
+          aria-label="Close reward modal"
+          class="rounded-full bg-slate-100 p-2 text-slate-500 hover:bg-slate-200 hover:text-slate-700"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="rewardModalBody" class="mt-4">
+        <!-- Populated dynamically via JS -->
+      </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "campusquest_upv_solo_test";
+    /**
+     * UPV CampusQuest — Freshman Orientation 2026
+     * Integrated Passport UI + Html5QrcodeScanner + Squad Progress Persistence.
+     */
 
-    const LANDMARKS = [
-      { id: 1, name: "HSU", qrValue: "CAMPUSQUEST-UPV-HSU" },
-      { id: 2, name: "Admin Office", qrValue: "CAMPUSQUEST-UPV-ADMIN" },
-      { id: 3, name: "Principal's Office", qrValue: "CAMPUSQUEST-UPV-PRINCIPAL" },
-      { id: 4, name: "Registrar", qrValue: "CAMPUSQUEST-UPV-REGISTRAR" },
-      { id: 5, name: "Oblation", qrValue: "CAMPUSQUEST-UPV-OBLATION" },
-      { id: 6, name: "Museum", qrValue: "CAMPUSQUEST-UPV-MUSEUM" },
-      { id: 7, name: "Gym", qrValue: "CAMPUSQUEST-UPV-GYM" },
-      { id: 8, name: "Auditorium", qrValue: "CAMPUSQUEST-UPV-AUDITORIUM" },
-      { id: 9, name: "GCEB", qrValue: "CAMPUSQUEST-UPV-GCEB" },
-      { id: 10, name: "JHS/SHS Building", qrValue: "CAMPUSQUEST-UPV-JHSSHS" },
-      { id: 11, name: "Canteen", qrValue: "CAMPUSQUEST-UPV-CANTEEN" }
+    const STORAGE_KEY = 'campusquest_upv_passport_v1';
+
+    const PLACEMENT_TIERS = [
+      { placementLabel: '1ST PLACE', points: 150 },
+      { placementLabel: '2ND PLACE', points: 125 },
+      { placementLabel: '3RD PLACE', points: 100 },
+      { placementLabel: '4TH+ FINISHER', points: 75 }
     ];
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-      teamName: "Team Iskolar",
-      totalMembers: 1,
-      points: 0,
-      progress: {}
+    const INITIAL_STAMPS = [
+      {
+        id: 1,
+        slug: 'hsu',
+        name: 'HSU',
+        fullName: 'Health Services Unit (HSU)',
+        qrValue: 'CAMPUSQUEST-UPV-HSU',
+        simulatedArrivalPlacement: '1ST PLACE',
+        points: 150,
+        zone: 'Health & Wellness Hub',
+        hint: 'Scan QR ID CAMPUSQUEST-UPV-HSU at the Health Services Unit.',
+        mapX: 22,
+        mapY: 28
+      },
+      {
+        id: 2,
+        slug: 'admin-office',
+        name: 'Admin Office',
+        fullName: 'Administration Office',
+        qrValue: 'CAMPUSQUEST-UPV-ADMIN',
+        simulatedArrivalPlacement: '1ST PLACE',
+        points: 150,
+        zone: 'Main Administrative Hall',
+        hint: 'Scan QR ID CAMPUSQUEST-UPV-ADMIN near the Main Admin lobby.',
+        mapX: 52,
+        mapY: 24
+      },
+      {
+        id: 3,
+        slug: 'principals-office',
+        name: "Principal's Office",
+        fullName: "JHS Principal's Office",
+        qrValue: 'CAMPUSQUEST-UPV-PRINCIPAL',
+        simulatedArrivalPlacement: '2ND PLACE',
+        points: 125,
+        zone: 'High School Wing',
+        hint: 'Scan QR ID CAMPUSQUEST-UPV-PRINCIPAL at the JHS Principal corridor.',
+        mapX: 78,
+        mapY: 32
+      },
+      {
+        id: 4,
+        slug: 'registrar',
+        name: 'Registrar',
+        fullName: 'Office of the University Registrar',
+        qrValue: 'CAMPUSQUEST-UPV-REGISTRAR',
+        simulatedArrivalPlacement: '2ND PLACE',
+        points: 125,
+        zone: 'Records & Admissions',
+        hint: 'Scan QR ID CAMPUSQUEST-UPV-REGISTRAR beside the Registrar check-in.',
+        mapX: 24,
+        mapY: 54
+      },
+      {
+        id: 5,
+        slug: 'oblation',
+        name: 'Oblation',
+        fullName: 'UPV Oblation Plaza',
+        qrValue: 'CAMPUSQUEST-UPV-OBLATION',
+        simulatedArrivalPlacement: '3RD PLACE',
+        points: 100,
+        zone: 'Symbolic Landmark',
+        hint: 'Scan QR ID CAMPUSQUEST-UPV-OBLATION at the Oblation monument marker.',
+        mapX: 51,
+        mapY: 50
+      },
+      {
+        id: 6,
+        slug: 'museum',
+        name: 'Museum',
+        fullName: 'UPV Museum of Cultural Heritage',
+        qrValue: 'CAMPUSQUEST-UPV-MUSEUM',
+        simulatedArrivalPlacement: '3RD PLACE',
+        points: 100,
+        zone: 'Heritage & Arts',
+        hint: 'Scan QR ID CAMPUSQUEST-UPV-MUSEUM at the UPV Museum entrance.',
+        mapX: 79,
+        mapY: 55
+      },
+      {
+        id: 7,
+        slug: 'gym',
+        name: 'Gym',
+        fullName: 'University Gymnasium',
+        qrValue: 'CAMPUSQUEST-UPV-GYM',
+        simulatedArrivalPlacement: '4TH+ FINISHER',
+        points: 75,
+        zone: 'Sports & Recreation',
+        hint: 'Scan QR ID CAMPUSQUEST-UPV-GYM at the Gymnasium orientation desk.',
+        mapX: 20,
+        mapY: 78
+      },
+      {
+        id: 8,
+        slug: 'auditorium',
+        name: 'Auditorium',
+        fullName: 'UPV Performing Arts Auditorium',
+        qrValue: 'CAMPUSQUEST-UPV-AUDITORIUM',
+        simulatedArrivalPlacement: '4TH+ FINISHER',
+        points: 75,
+        zone: 'Assembly & Convocation',
+        hint: 'Scan QR ID CAMPUSQUEST-UPV-AUDITORIUM at the Auditorium foyer.',
+        mapX: 48,
+        mapY: 76
+      },
+      {
+        id: 9,
+        slug: 'gceb',
+        name: 'GCEB',
+        fullName: 'GCEB Hall',
+        qrValue: 'CAMPUSQUEST-UPV-GCEB',
+        simulatedArrivalPlacement: '4TH+ FINISHER',
+        points: 75,
+        zone: 'Academic Lecture Hub',
+        hint: 'Scan QR ID CAMPUSQUEST-UPV-GCEB at the GCEB checkpoint.',
+        mapX: 77,
+        mapY: 78
+      },
+      {
+        id: 10,
+        slug: 'jhs-shs-bldg',
+        name: 'JHS/SHS Building',
+        fullName: 'JHS / SHS Building',
+        qrValue: 'CAMPUSQUEST-UPV-JHSSHS',
+        simulatedArrivalPlacement: '4TH+ FINISHER',
+        points: 75,
+        zone: 'Grade 7 Homeroom Zone',
+        hint: 'Scan QR ID CAMPUSQUEST-UPV-JHSSHS at the JHS/SHS Building lobby.',
+        mapX: 34,
+        mapY: 90
+      },
+      {
+        id: 11,
+        slug: 'canteen',
+        name: 'Canteen',
+        fullName: 'Student Canteen & Food Hub',
+        qrValue: 'CAMPUSQUEST-UPV-CANTEEN',
+        simulatedArrivalPlacement: '4TH+ FINISHER',
+        points: 75,
+        zone: 'Dining & Refreshments',
+        hint: 'Scan QR ID CAMPUSQUEST-UPV-CANTEEN at the Canteen checkpoint.',
+        mapX: 66,
+        mapY: 90
+      }
+    ];
+
+    const RIVAL_TEAMS = [
+      { name: 'Team Sabayang Bigkas', grade: 'Grade 7 - Narra', basePoints: 1350, stamps: 10 },
+      { name: 'Team Oblation Runners', grade: 'Grade 7 - Molave', basePoints: 875, stamps: 7 },
+      { name: 'Team Sinag', grade: 'Grade 7 - Kamagong', basePoints: 550, stamps: 4 },
+      { name: 'Team Hiraya', grade: 'Grade 7 - Acasia', basePoints: 275, stamps: 2 }
+    ];
+
+    function normalizePax(pax) {
+      const num = parseInt(pax, 10);
+      if ([2, 3, 4, 5, 6].includes(num)) return num;
+      return 2;
+    }
+
+    function getPlacementPoints(placementLabel) {
+      const match = PLACEMENT_TIERS.find(t => t.placementLabel === placementLabel);
+      return match ? match.points : 75;
+    }
+
+    function computePlacementForStamp(stamp) {
+      const completedBefore = appState.stamps.filter(
+        s => s.id !== stamp.id && Boolean(squadState.progress[s.id]?.completed)
+      ).length;
+      const tier = PLACEMENT_TIERS[Math.min(completedBefore, PLACEMENT_TIERS.length - 1)];
+      return {
+        placementLabel: tier.placementLabel,
+        pointsEarned: tier.points
+      };
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            teamName: parsed.teamName || 'Team Iskolar',
+            totalMembers: normalizePax(parsed.totalMembers),
+            points: Number(parsed.points) || 0,
+            progress: parsed.progress || {}
+          };
+        }
+      } catch (err) {
+        console.warn('Could not load saved CampusQuest state:', err);
+      }
+
+      return {
+        teamName: 'Team Iskolar',
+        totalMembers: 2,
+        points: 0,
+        progress: {}
+      };
+    }
+
+    let squadState = loadSavedState();
+    squadState.totalMembers = 2;
+    let appState = {
+      activeTab: 'passport',
+      stamps: INITIAL_STAMPS,
+      selectedStampId: null,
+      previewVoucherOverride: false,
+      toastTimer: null
     };
 
     let scanner = null;
     let activeLandmark = null;
     let scanCooldown = false;
 
-    function persist() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderUI();
+    function persistSquadState() {
+      squadState.totalMembers = 2;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(squadState));
+      } catch (err) {
+        console.warn('Could not persist CampusQuest state:', err);
+      }
     }
 
-    function saveSquad() {
-      state.teamName = document.getElementById("teamInput").value || "Team Iskolar";
-      state.totalMembers = parseInt(document.getElementById("paxSelect").value, 10);
-      persist();
-      alert("Squad saved!");
+    function getLandmarkProgress(landmarkId) {
+      if (!squadState.progress[landmarkId]) {
+        squadState.progress[landmarkId] = {
+          memberScans: 0,
+          completed: false,
+          placementLabel: null,
+          pointsEarned: 0
+        };
+      }
+      return squadState.progress[landmarkId];
     }
 
-    function renderUI() {
-      document.getElementById("teamInput").value = state.teamName;
-      document.getElementById("paxSelect").value = state.totalMembers;
+    /**
+     * Helper: Compute collected count, completion percentage, and total points.
+     */
+    function getPassportMetrics() {
+      const total = appState.stamps.length;
+      const collectedCount = appState.stamps.filter(s => Boolean(squadState.progress[s.id]?.completed)).length;
+      const percent = Math.round((collectedCount / total) * 100);
+      const barWidth = (collectedCount / total) * 100;
+      const totalPoints = appState.stamps.reduce((sum, s) => {
+        const p = squadState.progress[s.id];
+        return p && p.completed ? sum + (Number(p.pointsEarned) || getPlacementPoints(p.placementLabel)) : sum;
+      }, 0);
+      squadState.points = totalPoints;
+      return { total, collectedCount, percent, barWidth, totalPoints };
+    }
 
-      const completedCount = Object.values(state.progress).filter(p => p.completed).length;
-      document.getElementById("statusBar").innerText =
-        `${state.teamName} (${state.totalMembers} Pax) • ${state.points} pts • ${completedCount}/11 Stamps`;
+    /**
+     * Show non-blocking notification banner.
+     */
+    function showToast(message, type = 'success') {
+      const banner = document.getElementById('toastBanner');
+      const inner = document.getElementById('toastInner');
+      const icon = document.getElementById('toastIcon');
+      const text = document.getElementById('toastMessage');
 
-      const list = document.getElementById("landmarkList");
-      list.innerHTML = LANDMARKS.map(lm => {
-        const prog = state.progress[lm.id] || { memberScans: 0, completed: false };
-        return `
-          <div class="box row">
-            <div>
-              <strong>${lm.name}</strong><br />
-              <small>QR ID: <code>${lm.qrValue}</code></small>
+      text.textContent = message;
+
+      if (type === 'gold') {
+        inner.className = 'toast-animate pointer-events-auto flex items-center justify-between gap-3 rounded-2xl bg-[#9a6700] px-4 py-3 text-white shadow-lg border border-amber-200/30';
+        icon.innerHTML = `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>`;
+      } else {
+        inner.className = 'toast-animate pointer-events-auto flex items-center justify-between gap-3 rounded-2xl bg-[#014421] px-4 py-3 text-white shadow-lg border border-white/15';
+        icon.innerHTML = `<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+      }
+
+      banner.classList.remove('hidden');
+
+      if (appState.toastTimer) clearTimeout(appState.toastTimer);
+      appState.toastTimer = setTimeout(() => {
+        hideToast();
+      }, 3000);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    /**
+     * Render Team Progress Summary Card (top card).
+     */
+    function renderSummaryCard() {
+      const { total, collectedCount, percent, barWidth, totalPoints } = getPassportMetrics();
+      squadState.totalMembers = 2;
+      document.getElementById('squadHeadingText').innerHTML =
+        `${squadState.teamName} <span class="text-slate-400 font-semibold">&bull;</span> 2 Pax`;
+      document.getElementById('summaryCollectedText').textContent = `${collectedCount} of ${total} Stamps Collected`;
+      document.getElementById('summaryPointsAndPct').textContent = `${totalPoints} PTS • ${percent}%`;
+      document.getElementById('progressBarFill').style.width = `${barWidth}%`;
+      document.getElementById('passportCounterBadge').textContent = `${collectedCount}/${total}`;
+    }
+
+    /**
+     * Build SVG for the circular dashed HSU / verified stamp badge.
+     */
+    function createVerifiedStampSvg(sizeClass = 'h-[78px] w-[78px]') {
+      return `
+        <div class="relative flex ${sizeClass} items-center justify-center">
+          <svg class="h-full w-full" viewBox="0 0 100 100">
+            <!-- Outer maroon circle -->
+            <circle cx="50" cy="50" r="45" fill="#fdf2f3" stroke="#7b1113" stroke-width="2.5" stroke-dasharray="5 3.5" />
+            <!-- Inner subtle ring -->
+            <circle cx="50" cy="50" r="37" fill="#ffffff" stroke="#c88d92" stroke-width="1.2" />
+            <!-- Medical Kit / Cross Icon in center -->
+            <g transform="translate(32, 27)" fill="#7b1113">
+              <!-- Handle -->
+              <path d="M12 0h12a3 3 0 0 1 3 3v3h-3V3H12v3H9V3a3 3 0 0 1 3-3z" />
+              <!-- Kit body -->
+              <rect x="2" y="6" width="32" height="23" rx="4" fill="#7b1113" />
+              <!-- White cross -->
+              <rect x="15.5" y="11" width="5" height="13" rx="1" fill="#ffffff" />
+              <rect x="11.5" y="15" width="13" height="5" rx="1" fill="#ffffff" />
+            </g>
+          </svg>
+          <!-- Tilted VERIFIED ribbon badge -->
+          <span class="stamp-verified-badge -rotate-6 absolute bottom-1 rounded border border-[#d4a024] bg-[#fef6df] px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-[#7a4b00] shadow-sm">
+            VERIFIED
+          </span>
+        </div>
+      `;
+    }
+
+    /**
+     * Build SVG for locked square stamp tile.
+     */
+    function createLockedTileSvg(isActiveQuest) {
+      const tileBg = isActiveQuest
+        ? 'bg-[#fdf1f2] border-[#f2cfd3] active-quest-tile'
+        : 'bg-[#f1f3f6] border-[#e5e9ef]';
+      const lockColor = isActiveQuest ? 'text-[#9a8286]' : 'text-[#8c96a6]';
+
+      return `
+        <div class="flex h-[78px] w-[78px] items-center justify-center rounded-2xl border ${tileBg} transition-transform group-hover:scale-[1.03] group-active:scale-95">
+          <!-- Padlock Icon -->
+          <svg class="h-7 w-7 ${lockColor}" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd" />
+          </svg>
+        </div>
+      `;
+    }
+
+    /**
+     * Render the 3-column Digital Stamp Passport grid.
+     */
+    function renderStampGrid() {
+      const grid = document.getElementById('stampGrid');
+      grid.innerHTML = '';
+
+      const firstIncomplete = appState.stamps.find(s => !Boolean(squadState.progress[s.id]?.completed));
+
+      appState.stamps.forEach((stamp) => {
+        const prog = squadState.progress[stamp.id] || {
+          memberScans: 0,
+          completed: false,
+          placementLabel: null,
+          pointsEarned: 0
+        };
+        const isCollected = Boolean(prog.completed);
+        const isActive = !isCollected && firstIncomplete && firstIncomplete.id === stamp.id;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => openStampModal(stamp.id);
+        btn.className = 'group flex flex-col items-center text-center focus:outline-none';
+
+        let visualHtml = '';
+        let subtitleHtml = '';
+
+        if (isCollected) {
+          const earnedPts = Number(prog.pointsEarned) || getPlacementPoints(prog.placementLabel);
+          const placeBadge = prog.placementLabel || '1ST PLACE';
+          visualHtml = createVerifiedStampSvg('h-[78px] w-[78px]');
+          subtitleHtml = `
+            <span class="mt-0.5 block text-[9px] font-extrabold tracking-tight text-[#014421] uppercase">
+              ${placeBadge} (+${earnedPts} PTS)
+            </span>
+          `;
+        } else {
+          visualHtml = createLockedTileSvg(isActive);
+          if (prog.memberScans > 0) {
+            subtitleHtml = `<span class="mt-0.5 block text-[9.5px] font-bold leading-tight text-[#014421]">Scans: ${prog.memberScans}/${squadState.totalMembers}</span>`;
+          } else if (isActive) {
+            subtitleHtml = `<span class="mt-0.5 block text-[9.5px] font-bold leading-tight text-[#7b1113]">Active: Scan ${stamp.name}!</span>`;
+          } else {
+            subtitleHtml = `<span class="mt-0.5 block text-[10px] font-medium text-slate-400">Tap to scan</span>`;
+          }
+        }
+
+        btn.innerHTML = `
+          ${visualHtml}
+          <span class="mt-1.5 block text-xs font-bold leading-tight text-slate-800 group-hover:text-[#7b1113] transition-colors">
+            ${stamp.name}
+          </span>
+          ${subtitleHtml}
+        `;
+
+        grid.appendChild(btn);
+      });
+    }
+
+    /**
+     * Render Reward Card at bottom of Passport scroll area.
+     */
+    function renderRewardCard() {
+      const { total, collectedCount } = getPassportMetrics();
+      const allCollected = collectedCount === total;
+
+      const statusLabel = document.getElementById('rewardStatusLabel');
+      const subtitle = document.getElementById('rewardSubtitle');
+      const qrBadge = document.getElementById('rewardQrBadge');
+      const rewardCard = document.getElementById('rewardCard');
+
+      if (allCollected) {
+        rewardCard.className = 'group cursor-pointer rounded-2xl border-[1.5px] border-solid border-[#c89116] bg-gradient-to-r from-[#fffdf7] to-[#fef6df] p-4 shadow-card transition-all hover:shadow-md active:scale-[0.99]';
+        statusLabel.className = 'flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide text-[#9a6700] uppercase';
+        statusLabel.innerHTML = `
+          <svg class="h-3.5 w-3.5 text-[#c89116]" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0 1 12 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 0 1 3.498 1.307 4.491 4.491 0 0 1 1.307 3.497A4.49 4.49 0 0 1 21.75 12a4.49 4.49 0 0 1-1.549 3.397 4.491 4.491 0 0 1-1.307 3.497 4.491 4.491 0 0 1-3.497 1.307A4.49 4.49 0 0 1 12 21.75a4.49 4.49 0 0 1-3.397-1.549 4.49 4.49 0 0 1-3.498-1.306 4.491 4.491 0 0 1-1.307-3.498A4.49 4.49 0 0 1 2.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 0 1 1.307-3.497 4.49 4.49 0 0 1 3.497-1.307Zm7.007 6.387a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+          </svg>
+          <span>REWARD UNLOCKED (${collectedCount}/${total} COLLECTED)</span>
+        `;
+        subtitle.textContent = 'Tap to view & present your QR redemption voucher!';
+        qrBadge.className = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#014421] text-amber-200 shadow-sm transition-transform group-hover:scale-105';
+      } else {
+        rewardCard.className = 'group cursor-pointer rounded-2xl border-[1.5px] border-dashed border-[#e8cfd2] bg-white p-4 shadow-sm transition-all hover:border-[#7b1113]/45 hover:bg-[#fffafa] active:scale-[0.99]';
+        statusLabel.className = 'flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-slate-500 uppercase';
+        statusLabel.innerHTML = `
+          <svg class="h-3.5 w-3.5 text-slate-500" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd" />
+          </svg>
+          <span>LOCKED REWARD (${collectedCount}/${total} COLLECTED)</span>
+        `;
+        subtitle.textContent = 'Complete all 11 stamps to unlock your QR voucher.';
+        qrBadge.className = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fcecee] text-[#7b1113] transition-transform group-hover:scale-105';
+      }
+    }
+
+    /**
+     * Render Campus Map pins and directory list.
+     */
+    function renderMapView() {
+      const pinsContainer = document.getElementById('mapPinsContainer');
+      const stopList = document.getElementById('mapStopList');
+      pinsContainer.innerHTML = '';
+      stopList.innerHTML = '';
+
+      const firstIncomplete = appState.stamps.find(s => !Boolean(squadState.progress[s.id]?.completed));
+
+      appState.stamps.forEach((stamp, idx) => {
+        const prog = squadState.progress[stamp.id] || { memberScans: 0, completed: false };
+        const isCollected = Boolean(prog.completed);
+        const isActive = !isCollected && firstIncomplete && firstIncomplete.id === stamp.id;
+
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        pin.onclick = () => openStampModal(stamp.id);
+        pin.style.left = `${stamp.mapX}%`;
+        pin.style.top = `${stamp.mapY}%`;
+        pin.title = `${stamp.name} — ${isCollected ? 'Unlocked' : 'Tap to scan'}`;
+
+        let pinColor = 'bg-slate-500 text-white border-white';
+        if (isCollected) {
+          pinColor = 'bg-[#014421] text-white border-amber-200';
+        } else if (isActive) {
+          pinColor = 'bg-[#7b1113] text-white border-white animate-bounce';
+        }
+
+        pin.className = `absolute -translate-x-1/2 -translate-y-1/2 flex h-6 w-6 items-center justify-center rounded-full border-2 text-[10px] font-extrabold shadow-md transition-transform hover:scale-110 ${pinColor}`;
+        pin.textContent = idx + 1;
+        pinsContainer.appendChild(pin);
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 py-2.5';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${isCollected ? 'bg-[#014421] text-white' : 'bg-slate-100 text-slate-600'}">${idx + 1}</span>
+              <p class="truncate text-xs sm:text-sm font-bold text-slate-800">${stamp.name}</p>
             </div>
-            <div>
-              ${prog.completed
-                ? `<span>✅ Unlocked (+150 pts)</span>`
-                : `<button onclick="openScanner(${lm.id})">📷 Scan (${prog.memberScans}/${state.totalMembers})</button>`}
+            <p class="mt-0.5 pl-7 text-[11px] text-slate-500 truncate">QR: <code class="text-[10px]">${stamp.qrValue}</code></p>
+          </div>
+          <button
+            type="button"
+            onclick="openScanner(${stamp.id})"
+            class="shrink-0 rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
+              isCollected
+                ? 'bg-[#e7f3ec] text-[#014421] border border-[#014421]/20'
+                : 'bg-[#7b1113] text-white hover:bg-[#680a12]'
+            }"
+          >
+            ${isCollected ? 'Unlocked' : `Scan (${prog.memberScans}/${squadState.totalMembers})`}
+          </button>
+        `;
+        stopList.appendChild(row);
+      });
+    }
+
+    /**
+     * Render Leaderboard with live Team Iskolar points & stamp count.
+     */
+    function renderLeaderboardView() {
+      const { collectedCount, totalPoints } = getPassportMetrics();
+      const container = document.getElementById('leaderboardList');
+
+      const allTeams = [
+        ...RIVAL_TEAMS,
+        {
+          name: `${squadState.teamName} (You)`,
+          grade: `${squadState.totalMembers} Pax Squad`,
+          basePoints: totalPoints,
+          stamps: collectedCount,
+          isUser: true
+        }
+      ].sort((a, b) => b.basePoints - a.basePoints);
+
+      container.innerHTML = '';
+
+      allTeams.forEach((team, index) => {
+        const rank = index + 1;
+        const isUser = Boolean(team.isUser);
+        const card = document.createElement('div');
+        card.className = `flex items-center justify-between gap-3 rounded-xl p-3 border ${
+          isUser
+            ? 'bg-[#fdf2f3] border-[#7b1113]/30 ring-1 ring-[#7b1113]/15'
+            : 'bg-[#fcfaf9] border-slate-100'
+        }`;
+
+        let rankBadge = `<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-extrabold text-slate-700">#${rank}</span>`;
+        if (rank === 1) {
+          rankBadge = `<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#fef6df] text-xs font-extrabold text-[#9a6700] border border-[#f7e6ba]">1</span>`;
+        } else if (rank === 2) {
+          rankBadge = `<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-extrabold text-slate-600 border border-slate-300">2</span>`;
+        } else if (rank === 3) {
+          rankBadge = `<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-100/70 text-xs font-extrabold text-amber-800 border border-amber-200">3</span>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            ${rankBadge}
+            <div class="min-w-0">
+              <p class="truncate text-xs sm:text-sm font-bold ${isUser ? 'text-[#7b1113]' : 'text-slate-900'}">${team.name}</p>
+              <p class="text-[11px] text-slate-500">${team.grade} &bull; ${team.stamps}/11 Stamps</p>
             </div>
           </div>
+          <div class="text-right shrink-0">
+            <span class="block text-xs sm:text-sm font-extrabold text-slate-900">${team.basePoints}</span>
+            <span class="block text-[10px] font-semibold text-slate-400">PTS</span>
+          </div>
         `;
-      }).join("");
+        container.appendChild(card);
+      });
     }
 
-    function openScanner(landmarkId) {
-      activeLandmark = LANDMARKS.find(l => l.id === landmarkId);
-      if (!state.progress[landmarkId]) {
-        state.progress[landmarkId] = { memberScans: 0, completed: false };
-      }
+    /**
+     * Switch between 'map', 'passport', and 'leaderboard' tabs.
+     */
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
 
-      document.getElementById("modalTitle").innerText = `Check In: ${activeLandmark.name}`;
-      document.getElementById("modalCounter").innerText =
-        `Members Scanned: ${state.progress[landmarkId].memberScans} / ${state.totalMembers}`;
-      document.getElementById("result").innerHTML = "";
-      document.getElementById("scanModal").style.display = "block";
+      const views = {
+        passport: document.getElementById('view-passport'),
+        map: document.getElementById('view-map'),
+        leaderboard: document.getElementById('view-leaderboard')
+      };
 
-      // Initialize Html5QrcodeScanner with back camera preference
-      scanner = new Html5QrcodeScanner('reader', {
-        qrbox: { width: 250, height: 250 },
-        fps: 20,
-        videoConstraints: { facingMode: "environment" }
+      Object.keys(views).forEach((key) => {
+        if (key === tabName) {
+          views[key].classList.remove('hidden');
+        } else {
+          views[key].classList.add('hidden');
+        }
       });
 
-      scanner.render(onScanSuccess, onScanError);
+      const navMap = document.getElementById('nav-map');
+      const navPassport = document.getElementById('nav-passport');
+      const navLeaderboard = document.getElementById('nav-leaderboard');
+
+      navMap.className = 'group flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 px-2 text-slate-400 transition-colors hover:text-slate-600';
+      navLeaderboard.className = 'group flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 px-2 text-slate-400 transition-colors hover:text-slate-600';
+      navPassport.className = 'group relative flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 px-2 text-slate-400 transition-colors hover:text-slate-600';
+
+      const passportSvg = document.getElementById('passportIconSvg');
+
+      if (tabName === 'passport') {
+        navPassport.className = 'group relative flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 px-2 text-[#7b1113] transition-colors';
+        passportSvg.classList.remove('text-slate-400');
+        passportSvg.classList.add('text-[#7b1113]');
+      } else if (tabName === 'map') {
+        navMap.className = 'group flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 px-2 text-[#7b1113] transition-colors';
+        passportSvg.classList.remove('text-[#7b1113]');
+        passportSvg.classList.add('text-slate-400');
+        renderMapView();
+      } else if (tabName === 'leaderboard') {
+        navLeaderboard.className = 'group flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 px-2 text-[#7b1113] transition-colors';
+        passportSvg.classList.remove('text-[#7b1113]');
+        passportSvg.classList.add('text-slate-400');
+        renderLeaderboardView();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function onScanSuccess(decodedText) {
-      if (scanCooldown) return;
+    /**
+     * Open Stamp Details Sheet before launching scanner.
+     */
+    function openStampModal(stampId) {
+      const stamp = appState.stamps.find(s => s.id === stampId);
+      if (!stamp) return;
 
-      if (decodedText.trim() === activeLandmark.qrValue) {
+      appState.selectedStampId = stampId;
+      const prog = getLandmarkProgress(stamp.id);
+      const previewTier = computePlacementForStamp(stamp);
+
+      const preview = document.getElementById('modalStampPreview');
+      const zoneLabel = document.getElementById('modalZoneLabel');
+      const pointsBadge = document.getElementById('modalPointsBadge');
+      const hintText = document.getElementById('modalHintText');
+      const scanProgressBar = document.getElementById('modalScanProgressBar');
+      const actions = document.getElementById('modalActions');
+
+      zoneLabel.textContent = `${stamp.zone.toUpperCase()} • ${stamp.qrValue}`;
+      hintText.textContent = stamp.hint;
+
+      if (prog.completed) {
+        const earnedPts = Number(prog.pointsEarned) || getPlacementPoints(prog.placementLabel);
+        const placeLabel = prog.placementLabel || '1ST PLACE';
+        pointsBadge.textContent = `${placeLabel} (+${earnedPts} PTS)`;
+        scanProgressBar.textContent = `Squad Scans: ${prog.memberScans} / ${squadState.totalMembers} • ${placeLabel} (+${earnedPts} PTS)`;
+
+        preview.innerHTML = `
+          ${createVerifiedStampSvg('h-16 w-16 shrink-0')}
+          <div>
+            <span class="inline-flex items-center gap-1 rounded-full bg-[#e7f3ec] px-2.5 py-0.5 text-[11px] font-bold text-[#014421]">
+              ${placeLabel} (+${earnedPts} PTS)
+            </span>
+            <h3 class="mt-1 text-base font-extrabold text-slate-900">${stamp.fullName}</h3>
+            <p class="text-xs font-semibold text-[#7b1113]">QR Verified: ${stamp.qrValue}</p>
+          </div>
+        `;
+
+        actions.innerHTML = `
+          <button
+            type="button"
+            onclick="closeStampModal()"
+            class="w-full rounded-xl bg-[#014421] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#025a2c] active:scale-[0.99]"
+          >
+            Back to Passport
+          </button>
+        `;
+      } else {
+        pointsBadge.textContent = `${previewTier.placementLabel} (+${previewTier.pointsEarned} PTS)`;
+        scanProgressBar.textContent = `Squad Scans: ${prog.memberScans} / ${squadState.totalMembers} • Current Tier: ${previewTier.placementLabel} (+${previewTier.pointsEarned} PTS)`;
+
+        preview.innerHTML = `
+          <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border bg-[#fdf1f2] border-[#f2cfd3]">
+            <svg class="h-7 w-7 text-[#7b1113]" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1 rounded-full bg-[#fcecee] px-2.5 py-0.5 text-[11px] font-bold text-[#7b1113]">
+              ${previewTier.placementLabel} (+${previewTier.pointsEarned} PTS)
+            </span>
+            <h3 class="mt-1 text-base font-extrabold text-slate-900">${stamp.fullName}</h3>
+            <p class="text-xs text-slate-500">All <strong class="text-slate-700">${squadState.totalMembers} pax</strong> must scan to earn <strong class="text-[#7b1113]">+${previewTier.pointsEarned} PTS</strong></p>
+          </div>
+        `;
+
+        actions.innerHTML = `
+          <button
+            type="button"
+            onclick="launchScannerForSelectedStamp()"
+            class="w-full rounded-xl bg-[#7b1113] py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#680a12] active:scale-[0.99]"
+          >
+            Scan QR (${prog.memberScans}/${squadState.totalMembers} Members)
+          </button>
+          <button
+            type="button"
+            onclick="closeStampModal()"
+            class="w-full rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+          >
+            Close
+          </button>
+        `;
+      }
+
+      const backdrop = document.getElementById('stampModalBackdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeStampModal() {
+      const backdrop = document.getElementById('stampModalBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function launchScannerForSelectedStamp() {
+      const id = appState.selectedStampId;
+      closeStampModal();
+      if (id) {
+        openScanner(id);
+      }
+    }
+
+    /**
+     * Open #scanModal and render Html5QrcodeScanner inside #reader.
+     */
+    function openScanner(landmarkId) {
+      activeLandmark = appState.stamps.find(l => l.id === landmarkId);
+      if (!activeLandmark) return;
+
+      const prog = getLandmarkProgress(landmarkId);
+      scanCooldown = false;
+
+      document.getElementById('modalTitle').innerText = `Check In: ${activeLandmark.name}`;
+      document.getElementById('modalCounter').innerText =
+        `Members Scanned: ${prog.memberScans} / ${squadState.totalMembers}`;
+      document.getElementById('result').innerHTML = '';
+
+      const modal = document.getElementById('scanModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // Clear any previous scanner instance before creating a new one
+      if (scanner) {
+        scanner.clear().catch(() => {});
+        scanner = null;
+      }
+
+      if (typeof Html5QrcodeScanner !== 'undefined') {
+        scanner = new Html5QrcodeScanner('reader', {
+          qrbox: { width: 250, height: 250 },
+          fps: 20,
+          videoConstraints: { facingMode: 'environment' }
+        });
+        scanner.render(onScanSuccess, onScanError);
+      } else {
+        document.getElementById('result').innerHTML =
+          `<p class="text-[#7b1113]">Scanner library unavailable. Use Simulate QR Scan below.</p>`;
+      }
+    }
+
+    /**
+     * Handle successful QR decode with cooldown and multi-member squad count.
+     */
+    function onScanSuccess(decodedText) {
+      if (scanCooldown || !activeLandmark) return;
+
+      const trimmed = (decodedText || '').trim();
+      const resultEl = document.getElementById('result');
+
+      if (trimmed === activeLandmark.qrValue) {
         scanCooldown = true;
-        const prog = state.progress[activeLandmark.id];
+        const prog = getLandmarkProgress(activeLandmark.id);
         prog.memberScans += 1;
 
-        if (prog.memberScans >= state.totalMembers) {
+        if (prog.memberScans >= squadState.totalMembers) {
+          const reward = computePlacementForStamp(activeLandmark);
           prog.completed = true;
-          state.points += 150;
-          persist();
+          prog.placementLabel = reward.placementLabel;
+          prog.pointsEarned = reward.pointsEarned;
+          persistSquadState();
+          renderAll();
 
-          document.getElementById('result').innerHTML = `
-            <p style="color:#014421;">✅ Success! ${activeLandmark.name} Unlocked (+150 pts)!</p>
+          resultEl.innerHTML = `
+            <p class="text-[#014421]">✅ ${reward.placementLabel}! ${activeLandmark.name} Unlocked (+${reward.pointsEarned} pts)!</p>
           `;
 
-          scanner.clear();
+          if (scanner) {
+            scanner.clear().catch(() => {});
+            scanner = null;
+          }
+
           setTimeout(() => {
-            closeModal();
+            closeScanModal();
             scanCooldown = false;
+            const { collectedCount, total } = getPassportMetrics();
+            if (collectedCount === total) {
+              showToast('All 11 stamps unlocked! QR Voucher ready!', 'gold');
+            } else {
+              showToast(`${activeLandmark.name}: ${reward.placementLabel} (+${reward.pointsEarned} pts)!`);
+            }
           }, 1500);
         } else {
-          persist();
-          document.getElementById("modalCounter").innerText =
-            `Members Scanned: ${prog.memberScans} / ${state.totalMembers}`;
-          document.getElementById('result').innerHTML = `
-            <p style="color:#014421;">✅ Scan ${prog.memberScans}/${state.totalMembers} recorded! Pass to next member.</p>
+          persistSquadState();
+          renderAll();
+          document.getElementById('modalCounter').innerText =
+            `Members Scanned: ${prog.memberScans} / ${squadState.totalMembers}`;
+          resultEl.innerHTML = `
+            <p class="text-[#014421]">✅ Scan ${prog.memberScans}/${squadState.totalMembers} recorded! Pass to next member.</p>
           `;
-          setTimeout(() => { scanCooldown = false; }, 2000);
+          setTimeout(() => {
+            scanCooldown = false;
+          }, 2000);
         }
       } else {
-        document.getElementById('result').innerHTML = `
-          <p style="color:#7b1113;">❌ Wrong QR! Scanned: ${decodedText}</p>
+        resultEl.innerHTML = `
+          <p class="text-[#7b1113]">❌ Wrong QR! Expected <code>${activeLandmark.qrValue}</code>, got: ${trimmed}</p>
         `;
       }
     }
 
-    function onScanError(err) {
-      // Keeps console clean during normal scanning frames
+    function onScanError(_err) {
+      // Intentionally quiet during continuous camera frame scanning
     }
 
-    function closeModal() {
+    function simulateValidScan() {
+      if (!activeLandmark) return;
+      onScanSuccess(activeLandmark.qrValue);
+    }
+
+    function closeScanModal() {
       if (scanner) {
         scanner.clear().catch(() => {});
+        scanner = null;
       }
-      document.getElementById("scanModal").style.display = "none";
+      const modal = document.getElementById('scanModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeLandmark = null;
+      scanCooldown = false;
     }
 
-    function resetAll() {
-      if (confirm("Reset all saved progress?")) {
-        localStorage.removeItem(STORAGE_KEY);
-        location.reload();
+    /**
+     * Open Reward & QR Voucher Modal.
+     */
+    function openRewardModal() {
+      const { total, collectedCount } = getPassportMetrics();
+      const allCollected = collectedCount === total;
+      const showVoucher = allCollected || appState.previewVoucherOverride;
+
+      const tag = document.getElementById('rewardModalTag');
+      const body = document.getElementById('rewardModalBody');
+
+      if (showVoucher) {
+        tag.className = 'inline-flex items-center gap-1 rounded-full bg-[#fef6df] px-2.5 py-0.5 text-[11px] font-extrabold text-[#9a6700] border border-[#f7e6ba]';
+        tag.textContent = allCollected ? `VOUCHER UNLOCKED • ${total}/${total} STAMPS` : 'VOUCHER PREVIEW MODE';
+
+        body.innerHTML = `
+          <div class="rounded-2xl border border-[#ebd7b0] bg-[#fffdf8] p-4 text-center">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#9a6700]">${squadState.teamName} • ${squadState.totalMembers} Pax</p>
+            <p class="mt-0.5 text-xs text-slate-500">Present this QR code at the Orientation Booth</p>
+
+            <!-- Generated Crisp SVG QR Voucher -->
+            <div class="mx-auto my-3.5 flex h-40 w-40 items-center justify-center rounded-2xl border-2 border-[#7b1113]/20 bg-white p-2.5 shadow-inner">
+              <svg class="h-full w-full text-[#680a12]" viewBox="0 0 100 100" fill="currentColor">
+                <rect x="4" y="4" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6" />
+                <rect x="12" y="12" width="10" height="10" rx="1.5" />
+                <rect x="70" y="4" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6" />
+                <rect x="78" y="12" width="10" height="10" rx="1.5" />
+                <rect x="4" y="70" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6" />
+                <rect x="12" y="78" width="10" height="10" rx="1.5" />
+                <rect x="38" y="8" width="6" height="6" />
+                <rect x="50" y="8" width="6" height="12" />
+                <rect x="38" y="20" width="12" height="6" />
+                <rect x="8" y="38" width="12" height="6" />
+                <rect x="26" y="38" width="6" height="12" />
+                <rect x="38" y="38" width="14" height="14" rx="2" />
+                <rect x="58" y="38" width="8" height="6" />
+                <rect x="74" y="38" width="18" height="6" />
+                <rect x="84" y="48" width="8" height="12" />
+                <rect x="38" y="58" width="8" height="10" />
+                <rect x="52" y="58" width="16" height="6" />
+                <rect x="72" y="68" width="8" height="8" />
+                <rect x="40" y="74" width="10" height="8" />
+                <rect x="56" y="74" width="8" height="18" />
+                <rect x="70" y="84" width="22" height="8" />
+                <rect x="38" y="88" width="12" height="6" />
+              </svg>
+            </div>
+
+            <div class="inline-block rounded-lg bg-[#fcecee] px-3 py-1 font-mono text-xs font-extrabold tracking-widest text-[#7b1113]">
+              UPV-CQ26-ISKOLAR-G7
+            </div>
+            <p class="mt-2 text-[11px] text-slate-500">Includes: UPV Freshman Welcome Kit + 1 Iced Coffee</p>
+          </div>
+
+          <div class="mt-3.5 flex flex-col gap-2">
+            ${
+              !allCollected
+                ? `<button type="button" onclick="toggleVoucherPreview(false)" class="w-full rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">Exit Voucher Preview</button>`
+                : ''
+            }
+            <button
+              type="button"
+              onclick="closeRewardModal()"
+              class="w-full rounded-xl bg-[#014421] py-3 text-sm font-bold text-white shadow-sm hover:bg-[#025a2c]"
+            >
+              Done
+            </button>
+          </div>
+        `;
+      } else {
+        tag.className = 'inline-flex items-center gap-1 rounded-full bg-[#fcecee] px-2.5 py-0.5 text-[11px] font-bold text-[#7b1113]';
+        tag.textContent = `LOCKED REWARD (${collectedCount}/${total} COLLECTED)`;
+
+        const remaining = total - collectedCount;
+        const pct = Math.round((collectedCount / total) * 100);
+
+        body.innerHTML = `
+          <div class="rounded-2xl bg-[#fcf6f5] p-4 border border-[#f3e4e2]">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-800">
+              <span>Passport Progress</span>
+              <span class="text-[#7b1113]">${collectedCount} of ${total} Stamps (${pct}%)</span>
+            </div>
+            <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#f3d8db]">
+              <div class="h-full rounded-full bg-[#7b1113]" style="width: ${pct}%;"></div>
+            </div>
+            <p class="mt-2.5 text-xs leading-relaxed text-slate-600">
+              Collect <strong class="text-slate-900">${remaining} more ${remaining === 1 ? 'stamp' : 'stamps'}</strong> across campus stops to unlock your QR voucher for the <strong>UPV Welcome Kit &amp; Free Iced Coffee</strong>.
+            </p>
+          </div>
+
+          <div class="mt-4 flex flex-col gap-2.5">
+            <button
+              type="button"
+              onclick="toggleVoucherPreview(true)"
+              class="w-full rounded-xl bg-[#7b1113] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#680a12] active:scale-[0.99]"
+            >
+              Preview Unlocked Voucher
+            </button>
+            <button
+              type="button"
+              onclick="closeRewardModal()"
+              class="w-full rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+            >
+              Keep Exploring Stops
+            </button>
+          </div>
+        `;
+      }
+
+      const backdrop = document.getElementById('rewardModalBackdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function toggleVoucherPreview(enable) {
+      appState.previewVoucherOverride = enable;
+      openRewardModal();
+    }
+
+    function closeRewardModal() {
+      const backdrop = document.getElementById('rewardModalBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function handleBackdropClick(event, backdropId) {
+      if (event.target.id === backdropId) {
+        if (backdropId === 'stampModalBackdrop') closeStampModal();
+        if (backdropId === 'scanModal') closeScanModal();
+        if (backdropId === 'rewardModalBackdrop') closeRewardModal();
       }
     }
 
-    renderUI();
+    /**
+     * Render all dynamic UI components.
+     */
+    function renderAll() {
+      renderSummaryCard();
+      renderStampGrid();
+      renderRewardCard();
+      if (appState.activeTab === 'map') renderMapView();
+      if (appState.activeTab === 'leaderboard') renderLeaderboardView();
+    }
+
+    // Initialize app on load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
   </script>
 </body>
 </html>
