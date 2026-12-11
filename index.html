@@ -374,7 +374,7 @@
       font-size: 0.75rem;
       font-weight: 800;
       cursor: pointer;
-      shrink: 0;
+      flex-shrink: 0;
     }
     .form-group {
       margin-bottom: 1rem;
@@ -700,7 +700,7 @@
         <div class="setup-fields-row">
           <div class="form-group team-name-group">
             <label for="teamName">TEAM NAME</label>
-            <input type="text" id="teamName" placeholder="Enter your team name (or ADMIN-RESET-2026)" required />
+            <input type="text" id="teamName" placeholder="Enter your team name" required />
           </div>
 
           <div class="form-group members-group">
@@ -1010,7 +1010,7 @@
                 Team Iskolar <span class="text-xs font-semibold text-slate-500">(TEAM-ISKOLAR)</span>
               </h2>
               <p id="passport-member-subtitle" class="text-xs text-slate-600 mt-0.5">
-                You are <strong class="text-maroon-800">Member 1</strong> • Waiting for teammate...
+                You are <strong class="text-maroon-800">Member 1</strong> • <strong id="passport-required-pax">4</strong> scans required per stop
               </p>
             </div>
 
@@ -1030,7 +1030,7 @@
             <input
               id="passport-group-input"
               type="text"
-              placeholder="Switch squad name or type ADMIN-RESET-2026 to reset..."
+              placeholder="Switch squad name..."
               class="flex-1 px-3.5 py-2 rounded-full border border-maroon-200 text-xs focus:outline-none focus:border-maroon-800 bg-maroon-50/40"
             />
             <button type="button" onclick="handlePassportGroupSubmit()" class="px-4 py-2 rounded-full bg-maroon-100 hover:bg-maroon-200 text-maroon-900 text-xs font-bold transition">
@@ -1042,8 +1042,8 @@
         <div class="bg-white rounded-3xl shadow-sm border border-maroon-100 p-5 flex items-center justify-between gap-3">
           <div>
             <h2 class="font-display text-lg font-extrabold text-maroon-900">Digital Stamp Passport</h2>
-            <p class="text-xs text-slate-600 mt-0.5">
-              Both teammates must scan each landmark QR (2/2) to stamp &amp; earn placement points.
+            <p id="passport-rule-caption" class="text-xs text-slate-600 mt-0.5">
+              All 4 team members must scan each landmark QR to stamp &amp; earn placement points.
             </p>
           </div>
           <span id="passport-progress-badge" class="px-3.5 py-1.5 rounded-full bg-maroon-100 text-maroon-800 font-display text-sm font-extrabold shrink-0">
@@ -1067,7 +1067,7 @@
                 USC Hub Completion Reward QR
               </h3>
               <p id="reward-helper-text" class="text-xs text-slate-600">
-                Complete all 11 UPV campus stops (2/2 team scans each) to unlock your redeemable Reward QR voucher.
+                Complete all 11 UPV campus stops with full team scans to unlock your redeemable Reward QR voucher.
               </p>
             </div>
 
@@ -1252,6 +1252,21 @@
     leaderboardRows: []
   };
 
+  function getSelectedPaxCount() {
+    const selectEl = document.getElementById("teamMembers");
+    const parsed = selectEl ? parseInt(selectEl.value, 10) : 4;
+    return Number.isFinite(parsed) && parsed >= 1 ? parsed : 4;
+  }
+
+  function getRequiredScansForGroup(groupData = passportState.groupDoc) {
+    const docPax = groupData && Number.isFinite(Number(groupData.requiredScans))
+      ? Number(groupData.requiredScans)
+      : groupData && Number.isFinite(Number(groupData.teamSize))
+        ? Number(groupData.teamSize)
+        : null;
+    return docPax && docPax >= 1 ? docPax : getSelectedPaxCount();
+  }
+
   function showToast(message) {
     const toast = document.getElementById("cq-toast");
     if (!toast) return;
@@ -1301,20 +1316,24 @@
     localStorage.setItem(LOCAL_OFFLINE_DB_KEY, JSON.stringify(data));
   }
 
-  function ensureLocalGroupDoc(groupCode, displayName, memberId) {
+  function ensureLocalGroupDoc(groupCode, displayName, memberId, requiredScans = getSelectedPaxCount()) {
     const all = readOfflineGroups();
     if (!all[groupCode]) {
       all[groupCode] = {
         groupCode,
         groupName: displayName || groupCode,
         points: 0,
+        requiredScans,
         members: [memberId],
         landmarks: {}
       };
-    } else if (!Array.isArray(all[groupCode].members)) {
-      all[groupCode].members = [memberId];
-    } else if (!all[groupCode].members.includes(memberId)) {
-      all[groupCode].members.push(memberId);
+    } else {
+      all[groupCode].requiredScans = requiredScans;
+      if (!Array.isArray(all[groupCode].members)) {
+        all[groupCode].members = [memberId];
+      } else if (!all[groupCode].members.includes(memberId)) {
+        all[groupCode].members.push(memberId);
+      }
     }
     writeOfflineGroups(all);
     return all[groupCode];
@@ -1335,13 +1354,16 @@
 
   function getLandmarkScanInfo(landmarkId) {
     const groupData = passportState.groupDoc || {};
+    const requiredScans = getRequiredScansForGroup(groupData);
     const lmData = (groupData.landmarks && groupData.landmarks[landmarkId]) || {};
     const scannedBy = lmData.scannedBy && typeof lmData.scannedBy === "object" ? lmData.scannedBy : {};
-    const scanCount = Math.min(2, Object.keys(scannedBy).length);
-    const completed = Boolean(lmData.completed) || scanCount >= 2;
+    const rawCount = Object.keys(scannedBy).length;
+    const completed = Boolean(lmData.completed) || rawCount >= requiredScans;
+    const scanCount = completed ? requiredScans : Math.min(requiredScans, rawCount);
     const alreadyScannedByMe = Boolean(passportState.memberId && scannedBy[passportState.memberId]);
     return {
       scanCount,
+      requiredScans,
       completed,
       alreadyScannedByMe,
       placeLabel: lmData.placeLabel || null,
@@ -1362,6 +1384,8 @@
       const arrivalsForStop = passportState.arrivalsByLandmark[matchedLandmark.id] || [];
       cp.teamsFinishedBefore = arrivalsForStop.length;
       cp.unlocked = info.completed;
+      cp.scanCount = info.scanCount;
+      cp.requiredScans = info.requiredScans;
       if (info.completed) {
         cp.earnedPlaceLabel = info.placeLabel || "Stamped";
         cp.earnedPoints = info.pointsEarned || 0;
@@ -1392,7 +1416,7 @@
       icon.className = "fa-solid fa-lock";
       statusText.textContent = `Locked (${completedCount}/${LANDMARKS.length} Stamps)`;
 
-      helperText.textContent = `Complete all ${LANDMARKS.length} UPV campus stops (2/2 team scans each) to unlock your redeemable Reward QR voucher.`;
+      helperText.textContent = `Complete all ${LANDMARKS.length} UPV campus stops with full team scans to unlock your redeemable Reward QR voucher.`;
 
       btn.disabled = true;
       btn.setAttribute("aria-disabled", "true");
@@ -1428,20 +1452,27 @@
     const pointsEl = document.getElementById("passport-total-points");
     const titleEl = document.getElementById("passport-squad-title");
     const memberSubEl = document.getElementById("passport-member-subtitle");
+    const ruleCaptionEl = document.getElementById("passport-rule-caption");
 
     if (!grid) return;
 
     const groupData = passportState.groupDoc || {};
+    const requiredScans = getRequiredScansForGroup(groupData);
     const members = Array.isArray(groupData.members) ? groupData.members : [];
     const memberIndex = passportState.memberId ? members.indexOf(passportState.memberId) : 0;
-    passportState.memberLabel = memberIndex === 1 ? "Member 2" : "Member 1";
+    passportState.memberLabel = `Member ${memberIndex >= 0 ? memberIndex + 1 : 1}`;
 
     if (titleEl) {
       titleEl.innerHTML = `${escapeHtml(groupData.groupName || passportState.groupName)} <span class="text-xs font-semibold text-slate-500">(${escapeHtml(passportState.groupCode)})</span>`;
     }
     if (memberSubEl) {
-      const mateText = members.length >= 2 ? "Teammate connected" : "Waiting for teammate...";
-      memberSubEl.innerHTML = `You are <strong class="text-maroon-800">${passportState.memberLabel}</strong> • ${mateText}`;
+      memberSubEl.innerHTML = `You are <strong class="text-maroon-800">${passportState.memberLabel}</strong> • <strong>${requiredScans}</strong> ${requiredScans === 1 ? "scan" : "scans"} required per stop`;
+    }
+    if (ruleCaptionEl) {
+      ruleCaptionEl.textContent =
+        requiredScans === 1
+          ? "1 squad scan stamps each landmark QR & earns placement points."
+          : `All ${requiredScans} team members must scan each landmark QR to stamp & earn placement points.`;
     }
     if (pointsEl) {
       pointsEl.textContent = `${Number(groupData.points || 0)} pts`;
@@ -1459,12 +1490,13 @@
 
       const statusBadge = info.completed
         ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase">✓ ${escapeHtml(info.placeLabel || "Stamped")} (+${info.pointsEarned || 0})</span>`
-        : `<span class="px-2.5 py-0.5 rounded-full bg-maroon-100 text-maroon-800 text-[10px] font-extrabold uppercase">${info.scanCount}/2 Scans</span>`;
+        : `<span class="px-2.5 py-0.5 rounded-full bg-maroon-100 text-maroon-800 text-[10px] font-extrabold uppercase">${info.scanCount}/${info.requiredScans} Scans</span>`;
 
+      const remaining = Math.max(0, info.requiredScans - info.scanCount);
       const actionNote = info.completed
         ? "Checkpoint stamped for your squad"
         : info.alreadyScannedByMe
-          ? "You scanned • Waiting for teammate's scan"
+          ? `Recorded • ${remaining} more ${remaining === 1 ? "scan" : "scans"} needed`
           : "Tap to scan QR code";
 
       return `
@@ -1566,6 +1598,15 @@
     );
   }
 
+  function getNextScanSlotKey(scannedBy, memberId, requiredScans) {
+    if (!scannedBy[memberId]) return memberId;
+    for (let i = 1; i <= requiredScans; i++) {
+      const slotKey = `scan_slot_${i}`;
+      if (!scannedBy[slotKey]) return slotKey;
+    }
+    return null;
+  }
+
   async function processCheckpointScan(rawPayload) {
     const feedbackEl = document.getElementById("scanner-feedback");
     const landmark = matchLandmarkFromPayload(rawPayload);
@@ -1581,6 +1622,7 @@
     const groupCode = passportState.groupCode;
     const memberId = passportState.memberId || getOrCreateMemberId(groupCode);
     passportState.memberId = memberId;
+    const requiredScans = getRequiredScansForGroup();
 
     if (isCloudConnected && db) {
       try {
@@ -1597,10 +1639,12 @@
                 groupCode,
                 groupName: passportState.groupName || groupCode,
                 points: 0,
+                requiredScans,
                 members: [memberId],
                 landmarks: {}
               };
 
+          const activeRequired = getRequiredScansForGroup(groupData);
           const members = Array.isArray(groupData.members) ? [...groupData.members] : [];
           if (!members.includes(memberId)) members.push(memberId);
 
@@ -1608,24 +1652,26 @@
           const lmEntry = { ...(landmarksMap[landmark.id] || {}) };
           const scannedBy = { ...(lmEntry.scannedBy || {}) };
 
-          if (lmEntry.completed) {
+          if (lmEntry.completed || Object.keys(scannedBy).length >= activeRequired) {
             return `${landmark.name} is already stamped (${lmEntry.placeLabel || "Completed"})!`;
           }
 
-          if (scannedBy[memberId]) {
-            return `You already scanned ${landmark.name}. Waiting for your teammate's scan!`;
+          const slotKey = getNextScanSlotKey(scannedBy, memberId, activeRequired);
+          if (!slotKey) {
+            return `${activeRequired}/${activeRequired} scans already recorded for ${landmark.name}.`;
           }
 
-          scannedBy[memberId] = {
+          scannedBy[slotKey] = {
             uid: currentUid || memberId,
             scannedAt: new Date().toISOString()
           };
 
           const scanCount = Object.keys(scannedBy).length;
 
-          if (scanCount < 2) {
+          if (scanCount < activeRequired) {
             lmEntry.scannedBy = scannedBy;
             lmEntry.scanCount = scanCount;
+            lmEntry.requiredScans = activeRequired;
             lmEntry.completed = false;
             landmarksMap[landmark.id] = lmEntry;
 
@@ -1635,6 +1681,7 @@
                 ...groupData,
                 groupCode,
                 groupName: groupData.groupName || passportState.groupName || groupCode,
+                requiredScans: activeRequired,
                 members,
                 landmarks: landmarksMap,
                 updatedAt: serverTimestamp()
@@ -1642,7 +1689,7 @@
               { merge: true }
             );
 
-            return `1/2 scan recorded for ${landmark.name}! Second teammate scan needed to lock placement.`;
+            return `${scanCount}/${activeRequired} scan recorded for ${landmark.name}! ${activeRequired - scanCount} more needed.`;
           }
 
           const arrivalData = arrivalSnap.exists() ? arrivalSnap.data() : { finishedGroups: [] };
@@ -1655,7 +1702,8 @@
           }
 
           lmEntry.scannedBy = scannedBy;
-          lmEntry.scanCount = 2;
+          lmEntry.scanCount = activeRequired;
+          lmEntry.requiredScans = activeRequired;
           lmEntry.completed = true;
           lmEntry.place = reward.place;
           lmEntry.placeLabel = reward.label;
@@ -1681,6 +1729,7 @@
               ...groupData,
               groupCode,
               groupName: groupData.groupName || passportState.groupName || groupCode,
+              requiredScans: activeRequired,
               members,
               landmarks: landmarksMap,
               points: newTotalPoints,
@@ -1704,36 +1753,40 @@
     }
 
     const all = readOfflineGroups();
-    const g = ensureLocalGroupDoc(groupCode, passportState.groupName, memberId);
+    const g = ensureLocalGroupDoc(groupCode, passportState.groupName, memberId, requiredScans);
+    const activeRequired = getRequiredScansForGroup(g);
     g.landmarks = g.landmarks || {};
     const lmEntry = g.landmarks[landmark.id] || { scannedBy: {} };
     lmEntry.scannedBy = lmEntry.scannedBy || {};
 
-    if (lmEntry.completed) {
+    if (lmEntry.completed || Object.keys(lmEntry.scannedBy).length >= activeRequired) {
       const msg = `${landmark.name} is already stamped!`;
       if (feedbackEl) feedbackEl.textContent = msg;
       showToast(msg);
       return;
     }
 
-    if (lmEntry.scannedBy[memberId]) {
-      const msg = `1/2 scan already recorded for ${landmark.name}.`;
+    const slotKey = getNextScanSlotKey(lmEntry.scannedBy, memberId, activeRequired);
+    if (!slotKey) {
+      const msg = `${activeRequired}/${activeRequired} scans already recorded for ${landmark.name}.`;
       if (feedbackEl) feedbackEl.textContent = msg;
       showToast(msg);
       return;
     }
 
-    lmEntry.scannedBy[memberId] = { scannedAt: new Date().toISOString() };
+    lmEntry.scannedBy[slotKey] = { scannedAt: new Date().toISOString() };
     const count = Object.keys(lmEntry.scannedBy).length;
 
     let msg = "";
-    if (count < 2) {
+    if (count < activeRequired) {
       lmEntry.scanCount = count;
+      lmEntry.requiredScans = activeRequired;
       lmEntry.completed = false;
-      msg = `1/2 scan recorded for ${landmark.name}. Scan once more to complete stamp!`;
+      msg = `${count}/${activeRequired} scan recorded for ${landmark.name}. ${activeRequired - count} more needed to stamp!`;
     } else {
       const reward = getPlacementReward(0);
-      lmEntry.scanCount = 2;
+      lmEntry.scanCount = activeRequired;
+      lmEntry.requiredScans = activeRequired;
       lmEntry.completed = true;
       lmEntry.place = reward.place;
       lmEntry.placeLabel = reward.label;
@@ -1778,7 +1831,7 @@
 
   window.adminResetAllData = adminResetAllData;
 
-  async function bindSquadSession(rawGroupName) {
+  async function bindSquadSession(rawGroupName, explicitPax = null) {
     const trimmed = String(rawGroupName || "").trim();
     if (trimmed === "ADMIN-RESET-2026") {
       if (confirm("Reset ALL groups and checkpoint arrivals for a new orientation batch?")) {
@@ -1790,6 +1843,9 @@
     const groupCode = toGroupCode(trimmed || passportState.groupName || "TEAM-ISKOLAR");
     const displayName = trimmed || passportState.groupName || "Team Iskolar";
     const memberId = getOrCreateMemberId(groupCode);
+    const requiredScans = Number.isFinite(Number(explicitPax)) && Number(explicitPax) >= 1
+      ? Number(explicitPax)
+      : getSelectedPaxCount();
 
     passportState.groupCode = groupCode;
     passportState.groupName = displayName;
@@ -1802,7 +1858,7 @@
       unsubscribeGroup = null;
     }
 
-    const localDoc = ensureLocalGroupDoc(groupCode, displayName, memberId);
+    const localDoc = ensureLocalGroupDoc(groupCode, displayName, memberId, requiredScans);
     passportState.groupDoc = { ...localDoc };
     renderPassportGrid();
 
@@ -1815,6 +1871,7 @@
             groupCode,
             groupName: displayName,
             points: 0,
+            requiredScans,
             members: [memberId],
             landmarks: {},
             createdAt: serverTimestamp(),
@@ -1823,16 +1880,17 @@
         } else {
           const existingData = existingSnap.data();
           const members = Array.isArray(existingData.members) ? existingData.members : [];
-          if (!members.includes(memberId)) {
-            await setDoc(
-              groupRef,
-              {
-                members: [...members, memberId],
-                updatedAt: serverTimestamp()
-              },
-              { merge: true }
-            );
-          }
+          const nextMembers = members.includes(memberId) ? members : [...members, memberId];
+          const resolvedPax = explicitPax ? requiredScans : getRequiredScansForGroup(existingData);
+          await setDoc(
+            groupRef,
+            {
+              requiredScans: resolvedPax,
+              members: nextMembers,
+              updatedAt: serverTimestamp()
+            },
+            { merge: true }
+          );
         }
 
         unsubscribeGroup = onSnapshot(groupRef, (snap) => {
@@ -2006,8 +2064,27 @@
     showToast(`Synced to squad: ${passportState.groupName}`);
   };
 
-  window.syncSquadFromRegistration = async function (teamName) {
-    await bindSquadSession(teamName);
+  window.syncSquadFromRegistration = async function (teamName, paxCount) {
+    await bindSquadSession(teamName, paxCount);
+  };
+
+  window.updateGroupRequiredScans = async function (paxCount) {
+    const cleanPax = Number.isFinite(Number(paxCount)) && Number(paxCount) >= 1 ? Number(paxCount) : 4;
+    if (passportState.groupDoc) {
+      passportState.groupDoc = { ...passportState.groupDoc, requiredScans: cleanPax };
+      renderPassportGrid();
+    }
+    if (isCloudConnected && db && passportState.groupCode) {
+      try {
+        await setDoc(
+          doc(db, "groups", passportState.groupCode),
+          { requiredScans: cleanPax, updatedAt: serverTimestamp() },
+          { merge: true }
+        );
+      } catch {}
+    } else if (passportState.groupCode) {
+      ensureLocalGroupDoc(passportState.groupCode, passportState.groupName, passportState.memberId || getOrCreateMemberId(passportState.groupCode), cleanPax);
+    }
   };
 
   populateSimulatorDropdown();
@@ -2027,6 +2104,8 @@
       teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
+      scanCount: 0,
+      requiredScans: 4,
       riddle: "Located near the Ybiernas St. & General Luna corner, where Grade 7–12 scholars have their homeroom classes.",
       hint: "Northwest corner building next to the General Luna St. exit, housing Junior and Senior High School classrooms.",
       unlocked: false
@@ -2040,6 +2119,8 @@
       teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
+      scanCount: 0,
+      requiredScans: 4,
       riddle: "Right beside the JHS/SHS wing where school leadership, visitor passes, and student permits are signed.",
       hint: "Located in the extension wing directly east of the JHS/SHS Building along the northern walkway.",
       unlocked: false
@@ -2053,6 +2134,8 @@
       teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
+      scanCount: 0,
+      requiredScans: 4,
       riddle: "Hungry between classes or campus tours? Follow the aroma of fresh snacks along the northern Ybiernas St. walkway.",
       hint: "Situated along the northern Ybiernas St. perimeter beside the Coop & Garage strip.",
       unlocked: false
@@ -2066,6 +2149,8 @@
       teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
+      scanCount: 0,
+      requiredScans: 4,
       riddle: "Find the Administrative Services Building tucked northeast of the Main Building lawn.",
       hint: "Administrative Services Building located northeast of the Main Building near Balay Ilonggo.",
       unlocked: false
@@ -2079,6 +2164,8 @@
       teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
+      scanCount: 0,
+      requiredScans: 4,
       riddle: "Arms stretched wide toward the Delgado St. entrance—the iconic symbol of selfless service and favorite visitor photo spot.",
       hint: "Central plaza landmark directly in front of the Main Building facing the Delgado St. driveway.",
       unlocked: false
@@ -2092,6 +2179,8 @@
       teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
+      scanCount: 0,
+      requiredScans: 4,
       riddle: "Standing parallel to General Luna St. right behind the western drop-off arc.",
       hint: "Western perimeter academic building directly behind the General Luna St. drop-off area.",
       unlocked: false
@@ -2105,6 +2194,8 @@
       teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
+      scanCount: 0,
+      requiredScans: 4,
       riddle: "Where PE classes, indoor court games, and school assemblies echo across the west side of campus.",
       hint: "Multi-purpose gymnasium complex located east of GCEB and north of the Auditorium.",
       unlocked: false
@@ -2118,6 +2209,8 @@
       teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
+      scanCount: 0,
+      requiredScans: 4,
       riddle: "The grand venue for student orientations, cultural shows, and campus events near Infante Ave.",
       hint: "Southwest corner hall accessible from the Infante Ave. and General Luna St. intersection.",
       unlocked: false
@@ -2131,6 +2224,8 @@
       teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
+      scanCount: 0,
+      requiredScans: 4,
       riddle: "A must-visit stop for guests! Preserving Western Visayas culture, local history, and university archives.",
       hint: "Located northwest of the Main Building in the heritage building cluster.",
       unlocked: false
@@ -2144,6 +2239,8 @@
       teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
+      scanCount: 0,
+      requiredScans: 4,
       riddle: "Where official class records, enrollment forms, and student credentials are processed near the southern wing.",
       hint: "Located along the southern edge of the Main Building near the Infante Ave. faculty parking area.",
       unlocked: false
@@ -2157,6 +2254,8 @@
       teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
+      scanCount: 0,
+      requiredScans: 4,
       riddle: "Need your incoming student medical clearance or first-aid assistance? Head to the eastern clinic wing.",
       hint: "Campus clinic situated on the northeast side past Balay Ilonggo toward Delgado St.",
       unlocked: false
@@ -2192,9 +2291,16 @@
   }
 
   function updateMemberRule() {
-    const members = document.getElementById("teamMembers").value;
+    const members = parseInt(document.getElementById("teamMembers").value, 10) || 4;
     const el = document.getElementById("memberCountText");
     if (el) el.textContent = members;
+    mapState.checkpoints.forEach((cp) => {
+      cp.requiredScans = members;
+    });
+    if (typeof window.updateGroupRequiredScans === "function") {
+      window.updateGroupRequiredScans(members);
+    }
+    updateMapDetails();
   }
 
   function showQuestScreen() {
@@ -2216,8 +2322,9 @@
     if (!form.reportValidity()) return;
     const teamNameInput = document.getElementById("teamName");
     const teamName = teamNameInput ? teamNameInput.value.trim() : "Team Iskolar";
+    const paxCount = parseInt(document.getElementById("teamMembers").value, 10) || 4;
     if (typeof window.syncSquadFromRegistration === "function") {
-      await window.syncSquadFromRegistration(teamName);
+      await window.syncSquadFromRegistration(teamName, paxCount);
     }
     showQuestScreen();
   }
@@ -2384,7 +2491,7 @@
             : { label: "4th+ Place", points: 75, badge: "🏅 4th+ Place" };
 
     set("clue-badge-status", cp.unlocked ? `Finished ${cp.earnedPlaceLabel} (+${cp.earnedPoints} pts)` : `${reward.badge} (+${reward.points} pts)`);
-    set("placement-teams-ahead", `${cp.teamsFinishedBefore} teams scanned so far — arrive complete for ${reward.label}!`);
+    set("placement-teams-ahead", `${cp.teamsFinishedBefore} teams scanned so far — ${cp.scanCount || 0}/${cp.requiredScans || 4} squad scans`);
     set("placement-potential-pts", `+${reward.points} pts`);
 
     const done = document.getElementById("tour-complete-banner");
@@ -2396,7 +2503,7 @@
     if (scan) {
       scan.innerHTML = cp.unlocked
         ? `<i class="fa-solid fa-circle-check"></i><span>Completed (${cp.earnedPlaceLabel})</span>`
-        : '<i class="fa-solid fa-qrcode text-gold-300"></i><span>Gather Team &amp; Scan QR</span>';
+        : `<i class="fa-solid fa-qrcode text-gold-300"></i><span>Gather Team &amp; Scan QR (${cp.scanCount || 0}/${cp.requiredScans || 4})</span>`;
     }
   }
 
