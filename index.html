@@ -1,2174 +1,2434 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Viewport configuration for responsive mobile-first design -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UPV CampusQuest — Digital Stamp Passport</title>
+  <title>UPV CampusQuest — Digital Stamp Passport &amp; Quest</title>
 
-  <!-- Load Inter font family -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Load html5-qrcode scanner library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.4/html5-qrcode.min.js" integrity="sha512-k/KAe4Yff9EUdYI5/IAHlwUswqeipP+Cp5qnrsUjTPCgl51La2/JhyyjNciztD7mWNKLSXci48m7cctATKfLlQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-  <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Configure Tailwind theme tokens for UPV CampusQuest -->
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-          },
           colors: {
             maroon: {
-              900: '#5e0b0d',
+              50: '#FDF2F4',
+              100: '#FCE7EC',
+              200: '#F8D0DA',
+              600: '#9B1C24',
+              700: '#88131B',
               800: '#7B1113',
-              700: '#941619',
-              100: '#fdf2f3',
-              50: '#fcf6f5',
-            },
-            forest: {
-              800: '#00573F',
-              700: '#006e50',
-              100: '#e6f4f0',
+              900: '#5C0B0E',
+              950: '#3D0608'
             },
             gold: {
-              600: '#9a6700',
-              500: '#c89116',
-              200: '#f7e6ba',
-              100: '#fef6df',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706'
             }
-          },
-          boxShadow: {
-            card: '0 4px 18px -4px rgba(123, 17, 19, 0.07), 0 1px 4px -1px rgba(0, 0, 0, 0.04)',
-            sheet: '0 -10px 30px -8px rgba(123, 17, 19, 0.18)',
-            nav: '0 -4px 20px -4px rgba(15, 23, 42, 0.09)',
           }
         }
       }
     };
   </script>
 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+
   <style>
-    /* Base app background and smooth scrolling */
-    html, body {
-      background-color: #fcf6f5;
-      color: #1e293b;
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
       font-family: 'Inter', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
+      background: #FDF8F9;
+      color: #1e293b;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .app-container {
+      max-width: 920px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+    .screen.hidden,
+    .tab-page.hidden,
+    .hidden {
+      display: none !important;
     }
 
-    /* Custom stamp seal pop animation */
-    @keyframes stampPop {
-      0% { transform: scale(0.72) rotate(-14deg); opacity: 0; }
-      70% { transform: scale(1.07) rotate(-3deg); opacity: 1; }
-      100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+    /* Homepage & Rules */
+    .intro-section {
+      min-height: 100vh;
+      padding: 2rem 1.25rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(180deg, #fff9fa 0%, #fce7ec 100%);
     }
-
-    .stamp-verified-badge {
-      animation: stampPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .top-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid #f8d0da;
+      color: #7b1113;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
     }
-
-    /* Gentle pulse for the next active checkpoint */
-    @keyframes activeQuestPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(123, 17, 19, 0.22); }
-      50% { box-shadow: 0 0 0 6px rgba(123, 17, 19, 0); }
+    .logo-circle {
+      width: 3.5rem;
+      height: 3.5rem;
+      margin: 1.1rem auto 0.6rem;
+      border-radius: 9999px;
+      background: #7b1113;
+      color: #fcd34d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 10px 24px -8px rgba(123, 17, 19, 0.45);
     }
-
-    .active-quest-tile {
-      animation: activeQuestPulse 2.4s infinite;
+    .intro-content h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 800;
+      color: #5c0b0e;
+      margin: 0;
     }
-
-    /* Modal slide-up transition */
-    @keyframes sheetSlideUp {
-      from { transform: translateY(24px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+    .intro-content h1 span {
+      color: #d97706;
     }
-
-    .sheet-animate {
-      animation: sheetSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .intro-description {
+      max-width: 32rem;
+      margin: 0.65rem auto 0;
+      color: #475569;
+      font-size: 0.98rem;
     }
-
-    /* Style html5-qrcode internal controls cleanly for mobile */
-    #reader {
-      width: 100%;
-      border: none !important;
-      border-radius: 16px;
-      overflow: hidden;
+    .illustration {
+      position: relative;
+      width: 7.5rem;
+      height: 7.5rem;
+      margin: 1.5rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-
-    #reader button {
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
+    .illustration-circle {
+      width: 6rem;
+      height: 6rem;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 2px solid #f8d0da;
+      color: #7b1113;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.18);
+    }
+    .decor {
+      position: absolute;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid #f8d0da;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+    .decor-one { top: 0; right: 0.25rem; color: #dc2626; }
+    .decor-two { bottom: 0.4rem; left: 0; color: #d97706; }
+    .decor-three { bottom: 0.2rem; right: 0.5rem; color: #7b1113; }
+    .intro-content h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 0.25rem 0 0.5rem;
+    }
+    .welcome-text {
+      max-width: 30rem;
+      margin: 0 auto;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+    .primary-button {
+      margin-top: 1.35rem;
+      padding: 0.9rem 1.75rem;
+      border: none;
+      border-radius: 9999px;
+      background: #7b1113;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      box-shadow: 0 10px 20px -8px rgba(123, 17, 19, 0.55);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .primary-button:hover {
+      background: #5c0b0e;
+      transform: translateY(-1px);
+    }
+    .floating-scroll {
+      margin-top: 0.9rem;
+      background: transparent;
+      border: none;
+      color: #7b1113;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
       cursor: pointer;
     }
-
-    /* Toast banner transition */
-    @keyframes toastDrop {
-      from { transform: translateY(-14px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+    .footer-text {
+      margin-top: 1.5rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #94a3b8;
+      text-align: center;
     }
 
-    .toast-animate {
-      animation: toastDrop 0.22s ease-out forwards;
+    .rules-section {
+      padding: 3rem 1.25rem 4rem;
+      background: #ffffff;
+      border-top: 1px solid #fce7ec;
+    }
+    .rules-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .rules-heading h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #5c0b0e;
+      margin: 0;
+    }
+    .rules-tag {
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      background: #fce7ec;
+      color: #7b1113;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .rules-intro {
+      color: #475569;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .rule-card {
+      margin-top: 1rem;
+      padding: 1.15rem;
+      border-radius: 1.25rem;
+      border: 1px solid #f1f5f9;
+      background: #fdf8f9;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .rule-icon {
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.05rem;
+    }
+    .red-icon { background: #fee2e2; color: #b91c1c; }
+    .yellow-icon { background: #fef3c7; color: #b45309; }
+    .green-icon { background: #dcfce7; color: #15803d; }
+    .rule-content h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .rule-content p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .points-grid {
+      margin-top: 0.75rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .point-box {
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.75rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+    .point-box.first-place { border-color: #f59e0b; background: #fffbeb; }
+    .point-box.third-place { border-color: #cbd5e1; background: #f8fafc; }
+    .rules-bottom-note {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #7b1113;
+    }
+    .rules-button {
+      width: 100%;
+    }
+
+    /* Registration Screen */
+    .registration-screen {
+      padding: 1.5rem 1.25rem 3rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .register-card {
+      background: #ffffff;
+      border: 1px solid #fce7ec;
+      border-radius: 1.75rem;
+      padding: 1.5rem;
+      box-shadow: 0 12px 30px -15px rgba(92, 11, 14, 0.16);
+    }
+    .setup-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+    .setup-back {
+      background: #fdf2f4;
+      border: 1px solid #f8d0da;
+      color: #7b1113;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .setup-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      color: #7b1113;
+    }
+    .setup-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .setup-title-row h2 {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #5c0b0e;
+    }
+    .setup-title-row p {
+      margin: 0.2rem 0 0;
+      font-size: 0.84rem;
+      color: #64748b;
+    }
+    .quick-fill {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 0.4rem 0.8rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      shrink: 0;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #475569;
+      margin-bottom: 0.35rem;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.85rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.88rem;
+      color: #0f172a;
+    }
+    .select-wrapper {
+      position: relative;
+    }
+    .select-wrapper select {
+      appearance: none;
+      padding-right: 2.2rem;
+    }
+    .select-wrapper i {
+      position: absolute;
+      right: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      pointer-events: none;
+      font-size: 0.78rem;
+    }
+    .setup-fields-row {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 0.75rem;
+    }
+    .verification-rule {
+      padding: 0.9rem 1rem;
+      border-radius: 1rem;
+      background: #fdf2f4;
+      border: 1px solid #f8d0da;
+      margin-bottom: 1rem;
+    }
+    .verification-rule h3 {
+      margin: 0 0 0.25rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #7b1113;
+    }
+    .verification-rule p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .start-button {
+      width: 100%;
+      margin-top: 0.25rem;
+    }
+    .directory-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 1rem 0;
+    }
+    .directory-only-button {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 9999px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    /* Quest Screen & Bottom Nav */
+    .quest-content {
+      padding: 1rem 1rem 6.5rem;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid #fce7ec;
+      display: flex;
+      justify-content: space-around;
+      padding: 0.5rem 0.75rem env(safe-area-inset-bottom, 0.5rem);
+    }
+    .nav-item {
+      flex: 1;
+      max-width: 140px;
+      padding: 0.45rem 0.5rem;
+      border-radius: 0.9rem;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      cursor: pointer;
+    }
+    .nav-item i {
+      font-size: 1.05rem;
+    }
+    .nav-item.active {
+      background: #fdf2f4;
+      color: #7b1113;
+    }
+
+    /* Map Styling */
+    #campusMapPage #tab-map {
+      min-height: 560px;
+    }
+    #campusMapPage #campus-svg {
+      display: block;
+      min-height: 324px;
+      aspect-ratio: 729 / 324;
+    }
+    #campusMapPage .cursor-pointer {
+      cursor: pointer;
+    }
+    @keyframes gpsPulse {
+      0% { r: 8; opacity: 0.65; }
+      100% { r: 20; opacity: 0; }
+    }
+    .gps-ring {
+      animation: gpsPulse 1.8s infinite;
     }
   </style>
 </head>
-<body class="min-h-screen bg-[#fcf6f5] text-slate-800 selection:bg-[#7B1113]/15 selection:text-[#7B1113]">
+<body>
 
-  <!-- Top Toast Notification Banner (No alert() or confirm() used anywhere) -->
-  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none hidden">
-    <div id="toastInner" class="toast-animate pointer-events-auto flex items-center justify-between gap-3 rounded-2xl bg-[#7B1113] px-4 py-3 text-white shadow-lg border border-white/15">
-      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-medium">
-        <span id="toastIcon" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-amber-200">
-          <!-- Icon injected via JS -->
+<main class="app-container">
+
+  <!-- HOMEPAGE -->
+  <section id="homeScreen" class="screen home-screen">
+    <section class="intro-section">
+      <div class="top-label">
+        <span class="label-icon">
+          <i class="fa-solid fa-compass"></i>
         </span>
-        <span id="toastMessage">Stamp collected!</span>
+        FRESHMAN ORIENTATION 2026
       </div>
-      <button type="button" onclick="hideToast()" aria-label="Dismiss notification" class="p-1 text-white/70 hover:text-white rounded-lg">
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-  </div>
 
-  <!-- Centered Mobile-First App Shell -->
-  <div class="mx-auto min-h-screen w-full max-w-md bg-[#fcf6f5] pb-28 shadow-xl sm:my-4 sm:min-h-[calc(100vh-2rem)] sm:rounded-[28px] sm:border sm:border-[#f1e2e0] sm:pb-28 relative overflow-x-hidden">
+      <div class="intro-content">
+        <div class="logo-circle">
+          <i class="fa-solid fa-compass"></i>
+        </div>
 
-    <!-- Deep UPV Maroon Header -->
-    <header class="sticky top-0 z-30 flex items-center justify-between bg-gradient-to-r from-[#5e0b0d] to-[#7B1113] px-4 py-3.5 text-white shadow-sm sm:rounded-t-[27px]">
-      <div>
-        <h1 class="text-[17px] sm:text-lg font-extrabold tracking-tight text-white">
-          UPV CampusQuest
-        </h1>
-        <p class="text-[10px] font-medium text-white/80 tracking-wide">
-          Miagao Campus &bull; Digital Stamp Passport
+        <h1>Campus<span>Quest</span></h1>
+
+        <p class="intro-description">
+          Explore landmarks, solve riddles, scan QR checkpoints,
+          and earn campus rewards!
+        </p>
+
+        <div class="illustration">
+          <div class="illustration-circle">
+            <i class="fa-solid fa-map-location-dot"></i>
+          </div>
+          <span class="decor decor-one"><i class="fa-solid fa-location-dot"></i></span>
+          <span class="decor decor-two"><i class="fa-solid fa-star"></i></span>
+          <span class="decor decor-three"><i class="fa-solid fa-compass"></i></span>
+        </div>
+
+        <h2>Your Campus Adventure<br>Starts Here!</h2>
+
+        <p class="welcome-text">
+          Discover your new campus, find exciting places,
+          and make your freshman experience unforgettable.
         </p>
       </div>
 
-      <!-- Live Cloud Sync Status Pill -->
-      <span id="syncStatusPill" class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm border border-white/20">
-        <span id="syncStatusDot" class="h-2 w-2 rounded-full bg-amber-300 animate-pulse"></span>
-        <span id="syncStatusText">Connecting...</span>
-      </span>
-    </header>
+      <button type="button" class="primary-button" onclick="showRegistration()">
+        Get Started
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
 
-    <!-- Main Passport View Container -->
-    <main id="appContent" class="space-y-3.5 px-3.5 pt-3.5">
+      <button type="button" class="floating-scroll" onclick="scrollToRules()">
+        <span>Explore More</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
 
-      <!-- =========================================================
-           SQUAD / GROUP HEADER & PROGRESS CARD
-      ========================================================== -->
-      <section class="rounded-2xl bg-white p-4 shadow-card border border-[#f3e6e4]">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="min-w-0 flex-1">
-            <h2 id="squadHeadingText" class="text-[15px] font-extrabold text-slate-900 truncate">
-              Team Iskolar <span class="text-slate-400 font-semibold">&bull;</span> 2 Pax
-            </h2>
-            <p class="text-[11px] font-semibold text-slate-500">
-              Group Code: <span id="activeGroupCodeText" class="font-mono font-bold text-[#7B1113]">TEAM-ISKOLAR</span>
-            </p>
+      <p class="footer-text">
+        YOUR JOURNEY. YOUR CAMPUS. YOUR QUEST.
+      </p>
+    </section>
+
+    <section class="rules-section" id="rulesSection">
+      <div class="rules-heading">
+        <h2>Team Quest Rules &amp; Point Mechanics</h2>
+        <span class="rules-tag">Team Rules</span>
+      </div>
+
+      <p class="rules-intro">
+        Teams race across 11 campus landmarks. Follow these three rules to earn maximum points:
+      </p>
+
+      <article class="rule-card">
+        <div class="rule-icon red-icon">
+          <i class="fa-solid fa-users-viewfinder"></i>
+        </div>
+        <div class="rule-content">
+          <h3>1. Full Team Must Be Complete at the QR</h3>
+          <p>
+            No solo runners! Every member of your team must arrive together at the checkpoint and verify on the
+            <strong>Team Assembly Counter</strong> before scanning the QR code.
+          </p>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <div class="rule-icon yellow-icon">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <div class="rule-content">
+          <h3>2. Points Based on Arrival Placement</h3>
+          <p>
+            The faster your complete team scans each landmark QR code, the higher your checkpoint reward:
+          </p>
+          <div class="points-grid">
+            <div class="point-box first-place">
+              <span>1ST PLACE</span>
+              <strong>+150 pts</strong>
+            </div>
+            <div class="point-box">
+              <span>2ND PLACE</span>
+              <strong>+125 pts</strong>
+            </div>
+            <div class="point-box third-place">
+              <span>3RD PLACE</span>
+              <strong>+100 pts</strong>
+            </div>
+            <div class="point-box">
+              <span>4TH+ FINISHER</span>
+              <strong>+75 pts</strong>
+            </div>
           </div>
-          <button
-            type="button"
-            onclick="openGroupModal()"
-            class="rounded-full bg-[#fdf2f3] px-3 py-1.5 text-[11px] font-bold text-[#7B1113] border border-[#f2cfd3] hover:bg-[#fce4e6] active:scale-95 transition"
-          >
-            Create / Join Group
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <div class="rule-icon green-icon">
+          <i class="fa-solid fa-map-location-dot"></i>
+        </div>
+        <div class="rule-content">
+          <h3>3. Free Campus Map Directory After Tour</h3>
+          <p>
+            Once your team completes all 11 checkpoints, unlock <strong>Map Directory</strong> mode anytime
+            to look up buildings and campus directions.
+          </p>
+        </div>
+      </article>
+
+      <p class="rules-bottom-note">
+        <i class="fa-solid fa-compass"></i>
+        Ready to explore? Your campus quest awaits!
+      </p>
+
+      <button type="button" class="primary-button rules-button" onclick="showRegistration()">
+        Register Your Team
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </section>
+  </section>
+
+  <!-- REGISTRATION PAGE -->
+  <section id="registrationScreen" class="screen registration-screen hidden">
+    <div class="register-card">
+      <div class="setup-topbar">
+        <button class="setup-back" type="button" onclick="showHome()">
+          <i class="fa-solid fa-arrow-left"></i>
+          Back to Home
+        </button>
+
+        <div class="setup-brand">
+          <i class="fa-solid fa-compass"></i>
+          <span>CampusQuest</span>
+        </div>
+      </div>
+
+      <div class="setup-title-row">
+        <div>
+          <h2>Squad Setup</h2>
+          <p>Set your grade level, team name, and total members.</p>
+        </div>
+        <button class="quick-fill" type="button" onclick="quickFill()">Quick Fill</button>
+      </div>
+
+      <form id="teamForm" onsubmit="startQuest(event)">
+        <div class="form-group">
+          <label for="participantType">GRADE LEVEL / PARTICIPANT GROUP</label>
+          <div class="select-wrapper">
+            <select id="participantType" required>
+              <option value="" disabled>Select participant group</option>
+              <option value="Incoming Grade 7 (JHS)" selected>Incoming Grade 7 (JHS)</option>
+              <option value="Grade 11 Transferee">Grade 11 Transferee</option>
+              <option value="Visitor">Visitor</option>
+            </select>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+        </div>
+
+        <div class="setup-fields-row">
+          <div class="form-group team-name-group">
+            <label for="teamName">TEAM NAME</label>
+            <input type="text" id="teamName" placeholder="Enter your team name (or ADMIN-RESET-2026)" required />
+          </div>
+
+          <div class="form-group members-group">
+            <label for="teamMembers">MEMBERS</label>
+            <div class="select-wrapper">
+              <select id="teamMembers" onchange="updateMemberRule()">
+                <option value="2">2 Pax</option>
+                <option value="3">3 Pax</option>
+                <option value="4" selected>4 Pax</option>
+                <option value="5">5 Pax</option>
+                <option value="6">6 Pax</option>
+              </select>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="verification-rule">
+          <h3>Full-Team QR Verification Rule</h3>
+          <p>
+            All <strong id="memberCountText">4</strong> team members must be physically present
+            at each checkpoint before scanning the QR code to lock in your finish placement!
+          </p>
+        </div>
+
+        <button type="submit" class="primary-button start-button">
+          Lock Team &amp; Start Quest
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <div class="directory-divider"></div>
+
+        <button type="button" class="directory-only-button" onclick="openMapDirectory()">
+          Skip quest &amp; open Campus Map Directory only
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+    </div>
+
+    <p class="footer-text register-footer">YOUR JOURNEY. YOUR CAMPUS. YOUR QUEST.</p>
+  </section>
+
+  <!-- MAIN QUEST SCREEN -->
+  <section id="questScreen" class="screen quest-screen hidden pb-28">
+    <div class="quest-content">
+
+      <!-- TAB 1: CAMPUS MAP -->
+      <div id="campusMapPage" class="tab-page">
+        <section id="tab-map" class="flex-1 grid grid-cols-1 gap-5 items-start">
+          <div class="w-full bg-white rounded-3xl shadow-sm border border-maroon-100 overflow-hidden flex flex-col min-h-[380px] sm:min-h-[460px] relative">
+            <div class="absolute top-3.5 left-3.5 right-3.5 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <div class="pointer-events-auto bg-white/95 backdrop-blur shadow-sm border border-maroon-100 px-3.5 py-1.5 rounded-full flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-maroon-600 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-maroon-800"></span>
+                </span>
+                <span id="live-gps-label">Live GPS: Main Building Quad</span>
+              </div>
+
+              <div class="pointer-events-auto flex items-center gap-1.5">
+                <div class="bg-white/95 backdrop-blur p-1 rounded-full border border-maroon-200 shadow-sm flex items-center gap-1">
+                  <button type="button" id="mode-btn-quest" onclick="setMapMode('quest')" class="px-3 py-1 rounded-full bg-maroon-800 text-white text-[11px] font-bold transition">
+                    Quest Mode
+                  </button>
+                  <button type="button" id="mode-btn-directory" onclick="setMapMode('directory')" class="px-3 py-1 rounded-full text-maroon-800 hover:bg-maroon-50 text-[11px] font-bold transition">
+                    Map Directory
+                  </button>
+                </div>
+
+                <button type="button" onclick="simulateWalkToSelected()" class="px-3 py-1.5 rounded-full bg-maroon-800 hover:bg-maroon-900 text-white text-[11px] font-bold shadow-sm flex items-center gap-1.5 transition" title="Simulate Walking to Selected Landmark">
+                  <i class="fa-solid fa-person-walking text-gold-300"></i>
+                  <span class="hidden sm:inline">Walk Here</span>
+                </button>
+
+                <button type="button" onclick="centerOnUser()" class="w-8 h-8 rounded-full bg-white/95 shadow-sm border border-maroon-100 text-maroon-800 flex items-center justify-center hover:bg-maroon-50 active:scale-95 transition" title="Recenter GPS">
+                  <i class="fa-solid fa-location-crosshairs text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <svg id="campus-svg" viewBox="0 0 729 324" class="w-full h-full flex-1 object-contain bg-[#F6EEF0]" role="img" aria-label="Campus map">
+              <rect width="729" height="324" fill="#F6EEF0"/>
+              <rect x="67" y="0" width="585" height="324" fill="#F2E8EA"/>
+              <rect x="92" y="15" width="535" height="279" rx="13" fill="#FFF" stroke="#CBD5E1" stroke-width="3.5"/>
+
+              <g fill="#7B1113" font-size="8" font-weight="800" letter-spacing=".8">
+                <text x="359" y="8" text-anchor="middle">YBIERNAS ST.</text>
+                <text x="359" y="311" text-anchor="middle">INFANTE AVE.</text>
+                <text x="81" y="156" text-anchor="middle" transform="rotate(-90 81 156)">GENERAL LUNA ST.</text>
+                <text x="642" y="156" text-anchor="middle" transform="rotate(90 642 156)">DELGADO ST.</text>
+              </g>
+
+              <path d="M94 48 H220 V47 H459 V162 H625" fill="none" stroke="#F1E5E8" stroke-width="25"/>
+              <path d="M220 47 V262 H458 V162" fill="none" stroke="#F1E5E8" stroke-width="25"/>
+              <path d="M458 162 V264" fill="none" stroke="#F1E5E8" stroke-width="16"/>
+              <path d="M458 162 H625" fill="none" stroke="#F1E5E8" stroke-width="16"/>
+              <rect x="90" y="98" width="7" height="38" rx="2" fill="#7B1113"/>
+              <rect x="623" y="138" width="7" height="34" rx="2" fill="#7B1113"/>
+              <rect x="416" y="290" width="49" height="7" rx="2" fill="#7B1113"/>
+
+              <rect x="291" y="71" width="150" height="169" rx="12" fill="#ECFDF5" opacity=".78" stroke="#A7CDBD" stroke-width="1.8"/>
+              <path d="M315 102 H409 V124 H383 V184 H409 V206 H315 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+              <text x="362" y="157" text-anchor="middle" fill="#334155" font-size="10" font-weight="800">MUSEUM</text>
+
+              <g class="cursor-pointer" onclick="selectCheckpoint(0)">
+                <rect x="114" y="25" width="92" height="66" rx="8" fill="#FFF" stroke="#7B1113" stroke-width="3"/>
+                <text x="160" y="42" text-anchor="middle" fill="#29252A" font-size="9" font-weight="800">JHS / SHS</text>
+                <text x="160" y="52" text-anchor="middle" fill="#555" font-size="6.5" font-weight="700">BUILDING</text>
+              </g>
+              <g class="cursor-pointer" onclick="selectCheckpoint(1)">
+                <rect x="127" y="58" width="66" height="25" rx="3" fill="#FFF" stroke="#AEB9C4" stroke-width="2"/>
+                <text x="160" y="69" text-anchor="middle" fill="#444" font-size="6.2" font-weight="700">PRINCIPAL'S</text>
+                <text x="160" y="77" text-anchor="middle" fill="#444" font-size="6.2" font-weight="700">OFFICE</text>
+              </g>
+              <g class="cursor-pointer" onclick="selectCheckpoint(2)">
+                <rect x="287" y="25" width="48" height="23" rx="5" fill="#FFF4D7" stroke="#D89A20" stroke-width="2.5"/>
+                <text x="311" y="40" text-anchor="middle" fill="#76500D" font-size="7.5" font-weight="800">CANTEEN</text>
+              </g>
+              <g class="cursor-pointer" onclick="selectCheckpoint(10)">
+                <rect x="461" y="45" width="41" height="45" rx="5" fill="#FFF" stroke="#7B1113" stroke-width="2.7"/>
+                <text x="481.5" y="64" text-anchor="middle" fill="#29252A" font-size="9" font-weight="800">HSU</text>
+                <text x="481.5" y="73" text-anchor="middle" fill="#555" font-size="6.5" font-weight="700">CLINIC</text>
+              </g>
+              <rect x="536" y="71" width="50" height="35" rx="5" fill="#F1F5F9" stroke="#A3AFBC" stroke-width="2.5"/>
+              <text x="561" y="86" text-anchor="middle" fill="#596575" font-size="7" font-weight="800">BALAY</text>
+              <text x="561" y="94" text-anchor="middle" fill="#596575" font-size="6" font-weight="700">ILONGGO</text>
+              <g class="cursor-pointer" onclick="selectCheckpoint(5)">
+                <rect x="114" y="120" width="35" height="77" rx="5" fill="#FFF" stroke="#7B1113" stroke-width="2.7"/>
+                <text x="131.5" y="160" text-anchor="middle" fill="#29252A" font-size="8" font-weight="800">GCEB</text>
+              </g>
+              <g class="cursor-pointer" onclick="selectCheckpoint(6)">
+                <rect x="160" y="120" width="48" height="77" rx="6" fill="#FFF4D7" stroke="#D89A20" stroke-width="2.7"/>
+                <text x="184" y="154" text-anchor="middle" fill="#76500D" font-size="9" font-weight="800">GYM</text>
+                <text x="184" y="164" text-anchor="middle" fill="#946A1A" font-size="5.7" font-weight="700">MULTI-PURPOSE</text>
+              </g>
+              <g class="cursor-pointer" onclick="selectCheckpoint(7)">
+                <rect x="114" y="226" width="89" height="41" rx="6" fill="#FFF" stroke="#7B1113" stroke-width="2.8"/>
+                <text x="158.5" y="249" text-anchor="middle" fill="#29252A" font-size="9" font-weight="800">AUDITORIUM</text>
+              </g>
+              <g class="cursor-pointer" onclick="selectCheckpoint(4)">
+                <ellipse cx="451" cy="155" rx="17" ry="28" fill="#FFF" stroke="#7B1113" stroke-width="3"/>
+                <text x="451" y="158" text-anchor="middle" fill="#7B1113" font-size="6.2" font-weight="800">OBLATION</text>
+              </g>
+              <g class="cursor-pointer" onclick="selectCheckpoint(3)">
+                <rect x="512" y="202" width="96" height="48" fill="#F1F5F9" stroke="#A3AFBC" stroke-width="2"/>
+                <text x="560" y="214" text-anchor="middle" fill="#596575" font-size="6.2" font-weight="700">COLLEGE OF MANAGEMENT</text>
+              </g>
+              <g class="cursor-pointer" onclick="selectCheckpoint(9)">
+                <rect x="519" y="220" width="40" height="27" rx="2" fill="#FFF" stroke="#A3AFBC" stroke-width="2"/>
+                <text x="539" y="237" text-anchor="middle" fill="#555" font-size="6" font-weight="700">REGISTRAR</text>
+              </g>
+              <g class="cursor-pointer" onclick="selectCheckpoint(3)">
+                <rect x="563" y="220" width="40" height="27" rx="2" fill="#FFF" stroke="#A3AFBC" stroke-width="2"/>
+                <text x="583" y="237" text-anchor="middle" fill="#555" font-size="6.2" font-weight="700">ADMIN</text>
+              </g>
+
+              <g id="map-pins-layer"></g>
+              <g id="user-locator-group" transform="translate(392,176)">
+                <circle cx="0" cy="0" r="14" fill="#2563EB" class="gps-ring"/>
+                <circle cx="0" cy="0" r="8" fill="#2563EB" stroke="#FFF" stroke-width="2.5"/>
+                <rect x="-22" y="-23" width="44" height="13" rx="6" fill="#1E293B"/>
+                <text x="0" y="-14" text-anchor="middle" fill="#FFF" font-size="7" font-weight="700">YOU</text>
+              </g>
+            </svg>
+
+            <div class="bg-maroon-50/60 border-t border-maroon-100 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+              <div class="flex flex-wrap items-center gap-4">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Selected</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span> Visited</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-maroon-800 inline-block"></span> Landmark</span>
+              </div>
+              <span class="text-[11px] text-slate-500 font-medium">Tap any building on the map to view details</span>
+            </div>
+          </div>
+
+          <div id="mapDetailsPanel" class="w-full bg-white rounded-3xl shadow-sm border border-maroon-100 p-5 sm:p-6 flex flex-col justify-between">
+            <div id="panel-quest-mode" class="flex-1 flex flex-col justify-between">
+              <div>
+                <div id="tour-complete-banner" class="hidden mb-4 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase text-emerald-800">
+                      <i class="fa-solid fa-circle-check mr-1"></i> Campus Tour Done!
+                    </span>
+                    <button type="button" onclick="setMapMode('directory')" class="px-3 py-1 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold transition">
+                      Open Map Directory →
+                    </button>
+                  </div>
+                  <p class="text-[11px] text-emerald-800 mt-1">
+                    All 11 landmarks completed! Switch to <strong>Map Directory</strong> anytime to inspect buildings and directions.
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span id="clue-badge-status" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-maroon-100 text-maroon-800">
+                    🥇 1st Place (+150 pts)
+                  </span>
+                  <span id="clue-distance-pill" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+                    <i class="fa-solid fa-person-walking mr-1 text-maroon-800"></i>24m away
+                  </span>
+                </div>
+
+                <h2 id="clue-title" class="font-display text-xl font-extrabold text-maroon-800">
+                  The Oblation
+                </h2>
+
+                <p id="clue-riddle" class="mt-3 text-sm text-slate-600 leading-relaxed bg-maroon-50/60 p-4 rounded-2xl border border-maroon-100">
+                  "Arms stretched wide toward the Delgado St. entrance—the iconic symbol of selfless service to the nation."
+                </p>
+
+                <div id="placement-reward-strip" class="mt-3 p-3 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex items-center justify-between text-xs">
+                  <div>
+                    <span class="font-bold text-amber-900 block">Checkpoint Arrival Race</span>
+                    <span id="placement-teams-ahead" class="text-[11px] text-amber-800">0 teams scanned so far — arrive complete for 1st Place!</span>
+                  </div>
+                  <span id="placement-potential-pts" class="px-2.5 py-1 rounded-xl bg-maroon-800 text-gold-300 font-display font-extrabold text-xs shrink-0">
+                    +150 pts
+                  </span>
+                </div>
+
+                <div id="clue-hint-box" class="hidden mt-3 px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                  <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>
+                  <span id="clue-hint-text">Directly in front of the east facade of the Main Building.</span>
+                </div>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-maroon-100 space-y-2.5">
+                <button type="button" id="btn-scan-qr" onclick="openScannerForSelectedCheckpoint()" class="w-full py-3.5 px-4 rounded-full bg-maroon-800 hover:bg-maroon-900 active:scale-[0.99] text-white text-sm font-display font-bold shadow-sm flex items-center justify-center gap-2 transition">
+                  <i class="fa-solid fa-qrcode text-gold-300"></i>
+                  <span>Gather Team &amp; Scan QR</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="btn-selfie" onclick="openScannerForSelectedCheckpoint()" class="py-2.5 px-3 rounded-full bg-maroon-100 hover:bg-maroon-200 text-maroon-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Verify Stamp</span>
+                  </button>
+
+                  <button type="button" onclick="toggleHint()" class="py-2.5 px-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                    <span>Location Hint</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="panel-directory-mode" class="hidden flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-maroon-100 text-maroon-800">
+                    <i class="fa-solid fa-map-pin mr-1"></i> Map Directory
+                  </span>
+                  <span id="dir-distance-pill" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+                    <i class="fa-solid fa-person-walking mr-1 text-maroon-800"></i>24m away
+                  </span>
+                </div>
+
+                <h2 id="dir-title" class="font-display text-xl font-extrabold text-maroon-800">
+                  The Oblation
+                </h2>
+
+                <p id="dir-directions" class="mt-3 text-sm text-slate-700 leading-relaxed bg-maroon-50/60 p-4 rounded-2xl border border-maroon-100">
+                  Directly in front of the east facade of the Main Building.
+                </p>
+
+                <div class="mt-4">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Jump to Building</p>
+                  <div id="directory-chips" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1"></div>
+                </div>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-maroon-100 space-y-2">
+                <button type="button" onclick="simulateWalkToSelected()" class="w-full py-3 px-4 rounded-full bg-maroon-800 hover:bg-maroon-900 text-white text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition">
+                  <i class="fa-solid fa-person-walking text-gold-300"></i>
+                  <span>Move GPS Pin to Selected Building</span>
+                </button>
+                <button type="button" onclick="setMapMode('quest')" class="w-full py-2.5 px-4 rounded-full bg-maroon-50 hover:bg-maroon-100 text-maroon-800 text-xs font-bold transition">
+                  Switch Back to Quest Clues
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="directoryBackWrap" class="hidden w-full mt-4">
+          <button type="button" onclick="backToTeamSetup()" class="w-full py-3 px-5 rounded-full bg-maroon-800 hover:bg-maroon-900 text-white font-bold shadow-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Team Setup
           </button>
         </div>
+      </div>
 
-        <!-- Real-Time Teammate Status Strip (Member 1 & Member 2) -->
-        <div class="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-[#fcf6f5] px-3 py-2 text-[11px] text-slate-700 border border-[#f3e4e2]">
-          <span id="teammateLiveText" class="truncate font-medium">
-            <strong class="text-[#7B1113]">Member 1:</strong> Ready for checkpoint check-ins
-          </span>
-          <span id="memberCountBadge" class="shrink-0 rounded-full bg-[#e6f4f0] px-2 py-0.5 text-[10px] font-bold text-[#00573F] border border-[#00573F]/20">
-            1/2 Active
-          </span>
-        </div>
+      <!-- TAB 2: DIGITAL STAMP PASSPORT -->
+      <div id="passportPage" class="tab-page hidden space-y-5">
+        <div class="bg-white rounded-3xl shadow-sm border border-maroon-100 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-maroon-100 text-maroon-800 text-[11px] font-extrabold uppercase">
+                  UPV CampusQuest
+                </span>
+                <span id="sync-status-pill" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
+                  Connecting Cloud...
+                </span>
+              </div>
+              <h2 id="passport-squad-title" class="font-display text-xl font-extrabold text-maroon-900 mt-1.5">
+                Team Iskolar <span class="text-xs font-semibold text-slate-500">(TEAM-ISKOLAR)</span>
+              </h2>
+              <p id="passport-member-subtitle" class="text-xs text-slate-600 mt-0.5">
+                You are <strong class="text-maroon-800">Member 1</strong> • Waiting for teammate...
+              </p>
+            </div>
 
-        <!-- Points & Completion Summary Row -->
-        <div class="mt-3 flex items-center justify-between gap-2">
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-[#fef6df] px-3 py-1 text-xs font-bold text-[#9a6700] border border-[#f7e6ba]">
-            <svg class="h-3.5 w-3.5 text-[#c89116] shrink-0" viewBox="0 0 24 24" fill="currentColor">
-              <path fill-rule="evenodd" d="M5.166 2.621v.858c-1.035.148-2.059.33-3.071.543a.75.75 0 0 0-.584.859 6.753 6.753 0 0 0 6.138 5.6 6.73 6.73 0 0 0 2.743 1.346A6.707 6.707 0 0 1 9.27 15l-3.42 1.71a.75.75 0 0 0-.336 1.007l.67 1.34a.75.75 0 0 0 1.006.335L10.5 18.23l2.31 1.162a.75.75 0 0 0 1.006-.335l.67-1.34a.75.75 0 0 0-.335-1.006L10.73 15a6.707 6.707 0 0 1-1.163-2.314 6.73 6.73 0 0 0 2.743-1.346 6.753 6.753 0 0 0 6.138-5.6.75.75 0 0 0-.585-.858 47.077 47.077 0 0 0-3.07-.543V2.62a.75.75 0 0 0-.658-.744 49.22 49.22 0 0 0-6.093 0 .75.75 0 0 0-.658.744Z" clip-rule="evenodd" />
-            </svg>
-            <span id="summaryCollectedText">0 of 11 Stamps</span>
-          </span>
-
-          <span id="summaryPointsAndPct" class="text-xs font-extrabold text-[#7B1113]">
-            0 PTS &bull; 0%
-          </span>
-        </div>
-
-        <!-- Horizontal Progress Bar -->
-        <div class="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[#f6e4e6]">
-          <div
-            id="progressBarFill"
-            class="h-full rounded-full bg-gradient-to-r from-[#7B1113] to-[#00573F] transition-all duration-500 ease-out"
-            style="width: 0%;"
-          ></div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           ARRIVAL PLACEMENT POINTS TIERS CARD
-      ========================================================== -->
-      <section class="rounded-2xl bg-white p-4 shadow-card border border-[#f3e6e4]">
-        <div class="flex items-start gap-3">
-          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e6f4f0] text-[#00573F] border border-[#00573F]/20">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-              <path fill-rule="evenodd" d="M5.166 2.621v.858c-1.035.148-2.059.33-3.071.543a.75.75 0 0 0-.584.859 6.753 6.753 0 0 0 6.138 5.6 6.73 6.73 0 0 0 2.743 1.346A6.707 6.707 0 0 1 9.27 15l-3.42 1.71a.75.75 0 0 0-.336 1.007l.67 1.34a.75.75 0 0 0 1.006.335L10.5 18.23l2.31 1.162a.75.75 0 0 0 1.006-.335l.67-1.34a.75.75 0 0 0-.335-1.006L10.73 15a6.707 6.707 0 0 1-1.163-2.314 6.73 6.73 0 0 0 2.743-1.346 6.753 6.753 0 0 0 6.138-5.6.75.75 0 0 0-.585-.858 47.077 47.077 0 0 0-3.07-.543V2.62a.75.75 0 0 0-.658-.744 49.22 49.22 0 0 0-6.093 0 .75.75 0 0 0-.658.744Z" clip-rule="evenodd" />
-            </svg>
+            <div class="flex items-center gap-2">
+              <div class="px-3.5 py-2 rounded-2xl bg-maroon-50 border border-maroon-200 text-center">
+                <span class="block text-[10px] font-bold uppercase text-slate-500">Total Points</span>
+                <strong id="passport-total-points" class="font-display text-lg font-extrabold text-maroon-800">0 pts</strong>
+              </div>
+              <button type="button" onclick="openQrScannerModal()" class="px-4 py-2.5 rounded-full bg-maroon-800 hover:bg-maroon-900 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-qrcode text-gold-300"></i>
+                <span>Scan QR</span>
+              </button>
+            </div>
           </div>
+
+          <div class="mt-4 pt-3.5 border-t border-maroon-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input
+              id="passport-group-input"
+              type="text"
+              placeholder="Switch squad name or type ADMIN-RESET-2026 to reset..."
+              class="flex-1 px-3.5 py-2 rounded-full border border-maroon-200 text-xs focus:outline-none focus:border-maroon-800 bg-maroon-50/40"
+            />
+            <button type="button" onclick="handlePassportGroupSubmit()" class="px-4 py-2 rounded-full bg-maroon-100 hover:bg-maroon-200 text-maroon-900 text-xs font-bold transition">
+              Update / Sync Squad
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm border border-maroon-100 p-5 flex items-center justify-between gap-3">
           <div>
-            <h3 class="text-sm font-extrabold text-slate-900">
-              Arrival Placement Rewards
-            </h3>
-            <p class="mt-0.5 text-xs leading-relaxed text-slate-500">
-              Both squad members (2 Pax) scan each landmark QR code to lock in your arrival tier:
+            <h2 class="font-display text-lg font-extrabold text-maroon-900">Digital Stamp Passport</h2>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Both teammates must scan each landmark QR (2/2) to stamp &amp; earn placement points.
             </p>
           </div>
-        </div>
-
-        <div class="mt-3 grid grid-cols-4 gap-1.5 text-center">
-          <div class="rounded-xl border border-[#f7e6ba] bg-[#fffdf8] px-1.5 py-2">
-            <span class="block text-[9.5px] font-extrabold tracking-wide text-[#c89116] uppercase">1ST</span>
-            <span class="mt-0.5 block text-xs font-extrabold text-[#7B1113]">+150</span>
-          </div>
-          <div class="rounded-xl border border-slate-200 bg-white px-1.5 py-2">
-            <span class="block text-[9.5px] font-extrabold tracking-wide text-slate-600 uppercase">2ND</span>
-            <span class="mt-0.5 block text-xs font-extrabold text-[#7B1113]">+125</span>
-          </div>
-          <div class="rounded-xl border border-slate-200 bg-white px-1.5 py-2">
-            <span class="block text-[9.5px] font-extrabold tracking-wide text-[#9a6700] uppercase">3RD</span>
-            <span class="mt-0.5 block text-xs font-extrabold text-[#7B1113]">+100</span>
-          </div>
-          <div class="rounded-xl border border-slate-200 bg-white px-1.5 py-2">
-            <span class="block text-[9.5px] font-extrabold tracking-wide text-slate-400 uppercase">4TH+</span>
-            <span class="mt-0.5 block text-xs font-extrabold text-[#7B1113]">+75</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           11-STOP UPV MIAGAO DIGITAL STAMP PASSPORT GRID
-      ========================================================== -->
-      <section class="rounded-2xl bg-white p-4 shadow-card border border-[#f3e6e4]">
-        <div class="mb-4 flex items-center justify-between">
-          <div>
-            <h2 class="text-base font-extrabold tracking-tight text-slate-900">
-              Digital Stamp Passport
-            </h2>
-            <p class="text-[11px] text-slate-500">Tap any landmark seal to inspect or scan QR</p>
-          </div>
-          <span id="passportCounterBadge" class="inline-flex items-center rounded-full bg-[#fcecee] px-2.5 py-1 text-xs font-extrabold text-[#7B1113]">
+          <span id="passport-progress-badge" class="px-3.5 py-1.5 rounded-full bg-maroon-100 text-maroon-800 font-display text-sm font-extrabold shrink-0">
             0/11
           </span>
         </div>
 
-        <!-- 3-Column Stamp Grid -->
-        <div id="stampGrid" class="grid grid-cols-3 gap-x-2.5 gap-y-5">
-          <!-- Stamp tiles dynamically rendered via JavaScript -->
-        </div>
-      </section>
+        <div id="passport-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
 
-      <!-- =========================================================
-           COMPLETION REWARD VOUCHER CARD
-      ========================================================== -->
-      <section
-        id="rewardCard"
-        class="rounded-2xl border-[1.5px] border-dashed border-[#e8cfd2] bg-white p-4 shadow-sm transition-all"
-      >
-        <div class="flex items-start justify-between gap-3">
-          <div class="min-w-0 flex-1">
-            <div id="rewardStatusLabel" class="flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-slate-500 uppercase">
-              <!-- Lock or Unlocked icon + text rendered dynamically -->
+        <!-- Locked / Unlocked Reward Voucher QR Card -->
+        <div id="reward-voucher-card" class="rounded-3xl border p-5 transition bg-slate-100 border-slate-200 opacity-80" aria-disabled="true">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span id="reward-lock-badge" class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-extrabold uppercase flex items-center gap-1">
+                  <i id="reward-lock-icon" class="fa-solid fa-lock"></i>
+                  <span id="reward-status-text">Locked (0/11 Stamps)</span>
+                </span>
+              </div>
+              <h3 class="font-display text-lg font-extrabold text-slate-800">
+                USC Hub Completion Reward QR
+              </h3>
+              <p id="reward-helper-text" class="text-xs text-slate-600">
+                Complete all 11 UPV campus stops (2/2 team scans each) to unlock your redeemable Reward QR voucher.
+              </p>
             </div>
-            <h3 class="mt-1 text-sm font-bold text-slate-900 leading-snug">
-              UPV Welcome Kit &amp; Free Iced Coffee
-            </h3>
-            <p id="rewardSubtitle" class="mt-0.5 text-xs text-slate-500">
-              Complete all 11 stamps to unlock your USC Hub QR voucher.
-            </p>
-            <div id="rewardCardExtras" class="mt-2.5 flex flex-wrap items-center gap-2">
-              <!-- Dynamic voucher action buttons injected via JS -->
+
+            <button
+              type="button"
+              id="reward-qr-btn"
+              disabled
+              aria-disabled="true"
+              tabindex="-1"
+              onclick="openRewardModal()"
+              class="px-4 py-3 rounded-2xl bg-slate-300 text-slate-500 text-xs font-extrabold uppercase flex items-center gap-2 cursor-not-allowed pointer-events-none shrink-0 transition"
+            >
+              <i class="fa-solid fa-lock"></i>
+              <span>Reward QR Locked</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: LEADERBOARD -->
+      <div id="leaderboardPage" class="tab-page hidden space-y-4">
+        <div class="bg-white rounded-3xl shadow-sm border border-maroon-100 p-5 flex items-center justify-between">
+          <div>
+            <h2 class="font-display text-lg font-extrabold text-maroon-900">Live Squad Leaderboard</h2>
+            <p class="text-xs text-slate-600 mt-0.5">Ranked by total arrival placement points across all 11 campus stops.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-maroon-100 text-maroon-800 text-xs font-bold">
+            <i class="fa-solid fa-trophy mr-1 text-gold-600"></i> Live
+          </span>
+        </div>
+
+        <div id="leaderboard-list" class="space-y-2.5">
+          <div class="bg-white rounded-2xl border border-maroon-100 p-4 text-xs text-slate-500">
+            Waiting for squad scores from Firestore...
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav id="mainBottomNav" class="bottom-nav" aria-label="Main navigation">
+      <button type="button" class="nav-item active" onclick="switchTab('campusMap')" aria-label="Campus Map">
+        <i class="fa-regular fa-map"></i>
+        <span>Campus Map</span>
+      </button>
+      <button type="button" class="nav-item" onclick="switchTab('passport')" aria-label="Passport">
+        <i class="fa-solid fa-passport"></i>
+        <span>Passport</span>
+      </button>
+      <button type="button" class="nav-item" onclick="switchTab('leaderboard')" aria-label="Leaderboard">
+        <i class="fa-solid fa-trophy"></i>
+        <span>Leaderboard</span>
+      </button>
+    </nav>
+  </section>
+
+</main>
+
+<!-- QR SCANNER MODAL -->
+<div id="qr-scanner-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-maroon-100 space-y-4">
+    <div class="flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-lg font-extrabold text-maroon-900">Scan Checkpoint QR</h3>
+        <p id="scanner-target-hint" class="text-xs text-slate-500">Point camera at a UPV CampusQuest QR code</p>
+      </div>
+      <button type="button" onclick="closeQrScannerModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div id="qr-reader" class="w-full rounded-2xl overflow-hidden bg-slate-900 min-h-[220px]"></div>
+
+    <div class="p-3.5 rounded-2xl bg-maroon-50 border border-maroon-100 space-y-2">
+      <label for="sim-landmark-select" class="block text-[11px] font-extrabold uppercase text-maroon-800">
+        Quick Test Simulator (No Camera Needed)
+      </label>
+      <div class="flex gap-2">
+        <select id="sim-landmark-select" class="flex-1 px-3 py-2 rounded-xl border border-maroon-200 bg-white text-xs font-semibold text-slate-800"></select>
+        <button type="button" onclick="runSimulatedScan()" class="px-3.5 py-2 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white text-xs font-bold shrink-0 transition">
+          Simulate Scan
+        </button>
+      </div>
+    </div>
+
+    <p id="scanner-feedback" class="text-xs font-semibold text-center text-slate-600 min-h-[1rem]"></p>
+  </div>
+</div>
+
+<!-- REWARD QR MODAL (STRICTLY UNLOCKS AT 11/11) -->
+<div id="reward-qr-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-gold-400 text-center space-y-4">
+    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-300/30 text-maroon-900 text-xs font-extrabold uppercase">
+      <i class="fa-solid fa-award text-gold-600"></i>
+      11/11 Stamps Completed
+    </div>
+
+    <h3 class="font-display text-xl font-extrabold text-maroon-900">
+      CampusQuest Reward Voucher
+    </h3>
+    <p class="text-xs text-slate-600">
+      Present this completion code at the USC Hub / Orientation Desk to claim your squad reward.
+    </p>
+
+    <div id="reward-voucher-code-box" class="p-4 rounded-2xl bg-maroon-50 border border-maroon-200 font-mono text-sm font-extrabold text-maroon-900 select-all"></div>
+
+    <button type="button" onclick="closeRewardModal()" class="w-full py-3 rounded-full bg-maroon-800 hover:bg-maroon-900 text-white text-xs font-bold transition">
+      Done
+    </button>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="cq-toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg max-w-[90vw] text-center"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+  import {
+    initializeFirestore,
+    persistentLocalCache,
+    persistentMultipleTabManager,
+    doc,
+    getDoc,
+    setDoc,
+    onSnapshot,
+    runTransaction,
+    serverTimestamp,
+    collection,
+    getDocs,
+    writeBatch,
+    query,
+    orderBy
+  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA-PLACEHOLDER-KEY",
+    authDomain: "campusquest-940da.firebaseapp.com",
+    projectId: "campusquest-940da",
+    storageBucket: "campusquest-940da.appspot.com",
+    messagingSenderId: "000000000000",
+    appId: "1:000000000000:web:0000000000000000"
+  };
+
+  const LANDMARKS = [
+    { id: "hsu", name: "HSU", qrCode: "UPV-CQ-HSU", mapIndex: 10, keywords: ["hsu", "health services", "clinic"] },
+    { id: "admin-office", name: "Admin Office", qrCode: "UPV-CQ-ADMIN", mapIndex: 3, keywords: ["admin", "administration"] },
+    { id: "principals-office", name: "Principal's Office", qrCode: "UPV-CQ-PRINCIPAL", mapIndex: 1, keywords: ["principal", "principals"] },
+    { id: "registrar", name: "Registrar", qrCode: "UPV-CQ-REGISTRAR", mapIndex: 9, keywords: ["registrar"] },
+    { id: "oblation", name: "Oblation", qrCode: "UPV-CQ-OBLATION", mapIndex: 4, keywords: ["oblation"] },
+    { id: "museum", name: "Museum", qrCode: "UPV-CQ-MUSEUM", mapIndex: 8, keywords: ["museum"] },
+    { id: "gym", name: "Gym", qrCode: "UPV-CQ-GYM", mapIndex: 6, keywords: ["gym", "gymnasium"] },
+    { id: "auditorium", name: "Auditorium", qrCode: "UPV-CQ-AUDITORIUM", mapIndex: 7, keywords: ["auditorium"] },
+    { id: "gceb", name: "GCEB", qrCode: "UPV-CQ-GCEB", mapIndex: 5, keywords: ["gceb", "gelia castillo"] },
+    { id: "jhs-shs-building", name: "JHS/SHS Building", qrCode: "UPV-CQ-JHS-SHS", mapIndex: 0, keywords: ["jhs", "shs", "high school"] },
+    { id: "canteen", name: "Canteen", qrCode: "UPV-CQ-CANTEEN", mapIndex: 2, keywords: ["canteen", "cafeteria"] }
+  ];
+
+  const LOCAL_GROUP_KEY = "upv_cq_group_code";
+  const LOCAL_MEMBER_KEY = "upv_cq_member_id";
+  const LOCAL_OFFLINE_DB_KEY = "upv_cq_offline_groups_v1";
+
+  let app = null;
+  let auth = null;
+  let db = null;
+  let isCloudConnected = false;
+  let currentUid = null;
+  let unsubscribeGroup = null;
+  let unsubscribeArrivals = null;
+  let unsubscribeLeaderboard = null;
+  let html5QrScanner = null;
+  let isScannerRunning = false;
+
+  const passportState = {
+    groupCode: localStorage.getItem(LOCAL_GROUP_KEY) || "TEAM-ISKOLAR",
+    groupName: localStorage.getItem(LOCAL_GROUP_KEY) || "Team Iskolar",
+    memberId: null,
+    memberLabel: "Member 1",
+    groupDoc: null,
+    arrivalsByLandmark: {},
+    leaderboardRows: []
+  };
+
+  function showToast(message) {
+    const toast = document.getElementById("cq-toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.remove("hidden");
+    clearTimeout(window.__cqToastTimer);
+    window.__cqToastTimer = setTimeout(() => {
+      toast.classList.add("hidden");
+    }, 3200);
+  }
+
+  function toGroupCode(rawName) {
+    const cleaned = String(rawName || "")
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    return cleaned || "TEAM-ISKOLAR";
+  }
+
+  function getOrCreateMemberId(groupCode) {
+    const storageKey = `${LOCAL_MEMBER_KEY}_${groupCode}`;
+    let existing = localStorage.getItem(storageKey);
+    if (!existing) {
+      existing = "mem_" + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem(storageKey, existing);
+    }
+    return existing;
+  }
+
+  function getPlacementReward(arrivalsCount) {
+    if (arrivalsCount === 0) return { place: 1, label: "1ST PLACE", points: 150 };
+    if (arrivalsCount === 1) return { place: 2, label: "2ND PLACE", points: 125 };
+    if (arrivalsCount === 2) return { place: 3, label: "3RD PLACE", points: 100 };
+    return { place: arrivalsCount + 1, label: "4TH PLACE", points: 75 };
+  }
+
+  function readOfflineGroups() {
+    try {
+      return JSON.parse(localStorage.getItem(LOCAL_OFFLINE_DB_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function writeOfflineGroups(data) {
+    localStorage.setItem(LOCAL_OFFLINE_DB_KEY, JSON.stringify(data));
+  }
+
+  function ensureLocalGroupDoc(groupCode, displayName, memberId) {
+    const all = readOfflineGroups();
+    if (!all[groupCode]) {
+      all[groupCode] = {
+        groupCode,
+        groupName: displayName || groupCode,
+        points: 0,
+        members: [memberId],
+        landmarks: {}
+      };
+    } else if (!Array.isArray(all[groupCode].members)) {
+      all[groupCode].members = [memberId];
+    } else if (!all[groupCode].members.includes(memberId)) {
+      all[groupCode].members.push(memberId);
+    }
+    writeOfflineGroups(all);
+    return all[groupCode];
+  }
+
+  function updateSyncPill(online) {
+    isCloudConnected = online;
+    const pill = document.getElementById("sync-status-pill");
+    if (!pill) return;
+    if (online) {
+      pill.className = "px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1.5";
+      pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span> Live Cloud Sync';
+    } else {
+      pill.className = "px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold flex items-center gap-1.5";
+      pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Offline / Local Mode';
+    }
+  }
+
+  function getLandmarkScanInfo(landmarkId) {
+    const groupData = passportState.groupDoc || {};
+    const lmData = (groupData.landmarks && groupData.landmarks[landmarkId]) || {};
+    const scannedBy = lmData.scannedBy && typeof lmData.scannedBy === "object" ? lmData.scannedBy : {};
+    const scanCount = Math.min(2, Object.keys(scannedBy).length);
+    const completed = Boolean(lmData.completed) || scanCount >= 2;
+    const alreadyScannedByMe = Boolean(passportState.memberId && scannedBy[passportState.memberId]);
+    return {
+      scanCount,
+      completed,
+      alreadyScannedByMe,
+      placeLabel: lmData.placeLabel || null,
+      pointsEarned: lmData.pointsEarned || 0
+    };
+  }
+
+  function getCompletedStampsCount() {
+    return LANDMARKS.filter((lm) => getLandmarkScanInfo(lm.id).completed).length;
+  }
+
+  function syncMapWithPassport() {
+    if (!Array.isArray(window.mapState?.checkpoints)) return;
+    window.mapState.checkpoints.forEach((cp, idx) => {
+      const matchedLandmark = LANDMARKS.find((l) => l.mapIndex === idx);
+      if (!matchedLandmark) return;
+      const info = getLandmarkScanInfo(matchedLandmark.id);
+      const arrivalsForStop = passportState.arrivalsByLandmark[matchedLandmark.id] || [];
+      cp.teamsFinishedBefore = arrivalsForStop.length;
+      cp.unlocked = info.completed;
+      if (info.completed) {
+        cp.earnedPlaceLabel = info.placeLabel || "Stamped";
+        cp.earnedPoints = info.pointsEarned || 0;
+      }
+    });
+    if (typeof window.renderMapPins === "function") window.renderMapPins();
+    if (typeof window.updateMapDetails === "function") window.updateMapDetails();
+  }
+
+  function renderRewardVoucherState(completedCount) {
+    const isUnlocked = completedCount >= LANDMARKS.length;
+    const card = document.getElementById("reward-voucher-card");
+    const badge = document.getElementById("reward-lock-badge");
+    const icon = document.getElementById("reward-lock-icon");
+    const statusText = document.getElementById("reward-status-text");
+    const helperText = document.getElementById("reward-helper-text");
+    const btn = document.getElementById("reward-qr-btn");
+    const modal = document.getElementById("reward-qr-modal");
+    const codeBox = document.getElementById("reward-voucher-code-box");
+
+    if (!card || !badge || !icon || !statusText || !helperText || !btn) return;
+
+    if (!isUnlocked) {
+      card.className = "rounded-3xl border p-5 transition bg-slate-100 border-slate-200 opacity-80";
+      card.setAttribute("aria-disabled", "true");
+
+      badge.className = "px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-extrabold uppercase flex items-center gap-1";
+      icon.className = "fa-solid fa-lock";
+      statusText.textContent = `Locked (${completedCount}/${LANDMARKS.length} Stamps)`;
+
+      helperText.textContent = `Complete all ${LANDMARKS.length} UPV campus stops (2/2 team scans each) to unlock your redeemable Reward QR voucher.`;
+
+      btn.disabled = true;
+      btn.setAttribute("aria-disabled", "true");
+      btn.setAttribute("tabindex", "-1");
+      btn.className = "px-4 py-3 rounded-2xl bg-slate-300 text-slate-500 text-xs font-extrabold uppercase flex items-center gap-2 cursor-not-allowed pointer-events-none shrink-0 transition";
+      btn.innerHTML = '<i class="fa-solid fa-lock"></i><span>Reward QR Locked</span>';
+
+      if (modal && !modal.classList.contains("hidden")) {
+        modal.classList.add("hidden");
+      }
+      if (codeBox) codeBox.textContent = "";
+    } else {
+      card.className = "rounded-3xl border-2 p-5 transition bg-gradient-to-r from-amber-50 via-yellow-50 to-maroon-50 border-gold-400 shadow-sm";
+      card.removeAttribute("aria-disabled");
+
+      badge.className = "px-2.5 py-0.5 rounded-full bg-gold-300/40 text-maroon-900 text-[11px] font-extrabold uppercase flex items-center gap-1";
+      icon.className = "fa-solid fa-unlock text-gold-600";
+      statusText.textContent = `Unlocked (${completedCount}/${LANDMARKS.length} Stamps)`;
+
+      helperText.textContent = "All 11 campus stops completed! Tap to open your redeemable USC Hub Reward QR code.";
+
+      btn.disabled = false;
+      btn.removeAttribute("aria-disabled");
+      btn.removeAttribute("tabindex");
+      btn.className = "px-4 py-3 rounded-2xl bg-maroon-800 hover:bg-maroon-900 active:scale-[0.98] text-gold-300 text-xs font-extrabold uppercase flex items-center gap-2 shadow-sm cursor-pointer shrink-0 transition";
+      btn.innerHTML = '<i class="fa-solid fa-qrcode"></i><span>Open Reward QR</span>';
+    }
+  }
+
+  function renderPassportGrid() {
+    const grid = document.getElementById("passport-grid");
+    const badge = document.getElementById("passport-progress-badge");
+    const pointsEl = document.getElementById("passport-total-points");
+    const titleEl = document.getElementById("passport-squad-title");
+    const memberSubEl = document.getElementById("passport-member-subtitle");
+
+    if (!grid) return;
+
+    const groupData = passportState.groupDoc || {};
+    const members = Array.isArray(groupData.members) ? groupData.members : [];
+    const memberIndex = passportState.memberId ? members.indexOf(passportState.memberId) : 0;
+    passportState.memberLabel = memberIndex === 1 ? "Member 2" : "Member 1";
+
+    if (titleEl) {
+      titleEl.innerHTML = `${escapeHtml(groupData.groupName || passportState.groupName)} <span class="text-xs font-semibold text-slate-500">(${escapeHtml(passportState.groupCode)})</span>`;
+    }
+    if (memberSubEl) {
+      const mateText = members.length >= 2 ? "Teammate connected" : "Waiting for teammate...";
+      memberSubEl.innerHTML = `You are <strong class="text-maroon-800">${passportState.memberLabel}</strong> • ${mateText}`;
+    }
+    if (pointsEl) {
+      pointsEl.textContent = `${Number(groupData.points || 0)} pts`;
+    }
+
+    let completedCount = 0;
+
+    grid.innerHTML = LANDMARKS.map((lm, idx) => {
+      const info = getLandmarkScanInfo(lm.id);
+      if (info.completed) completedCount += 1;
+
+      const cardStyle = info.completed
+        ? "bg-emerald-50/70 border-emerald-300"
+        : "bg-white border-maroon-100 hover:border-maroon-300";
+
+      const statusBadge = info.completed
+        ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase">✓ ${escapeHtml(info.placeLabel || "Stamped")} (+${info.pointsEarned || 0})</span>`
+        : `<span class="px-2.5 py-0.5 rounded-full bg-maroon-100 text-maroon-800 text-[10px] font-extrabold uppercase">${info.scanCount}/2 Scans</span>`;
+
+      const actionNote = info.completed
+        ? "Checkpoint stamped for your squad"
+        : info.alreadyScannedByMe
+          ? "You scanned • Waiting for teammate's scan"
+          : "Tap to scan QR code";
+
+      return `
+        <button
+          type="button"
+          onclick="openQrScannerModal('${lm.id}')"
+          class="text-left rounded-2xl border p-4 shadow-2xs transition flex flex-col justify-between gap-3 ${cardStyle}"
+        >
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-slate-400">#${idx + 1} • ${lm.qrCode}</span>
+              <h3 class="font-display text-base font-extrabold text-slate-900 mt-0.5">${escapeHtml(lm.name)}</h3>
             </div>
+            ${statusBadge}
           </div>
 
-          <!-- QR Voucher Badge Button -->
-          <button
-            type="button"
-            id="rewardQrBadge"
-            onclick="openRewardModal()"
-            aria-label="Open QR voucher modal"
-            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fcecee] text-[#7B1113] transition-transform hover:scale-105 active:scale-95"
-          >
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10 0h2v2h-2v-2zm4 0h2v4h-2v-4zm-4 4h2v2h-2v-2zm4 2h2v2h-2v-2z" />
-            </svg>
-          </button>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- =========================================================
-         STICKY BOTTOM NAVIGATION CONTROL PANEL
-    ========================================================== -->
-    <nav
-      aria-label="Primary Bottom Control Panel"
-      class="fixed bottom-0 left-1/2 z-40 flex w-full max-w-md -translate-x-1/2 items-center justify-between border-t border-[#f1e2e0] bg-white/95 px-3 py-1.5 backdrop-blur-md shadow-nav sm:bottom-4 sm:rounded-2xl sm:border"
-    >
-      <!-- Campus Map Module Trigger (Built on separate laptop) -->
-      <button
-        type="button"
-        onclick="handleExternalModuleLink('Campus Map')"
-        class="group flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 px-2 text-slate-400 transition-colors hover:text-[#7B1113] active:scale-95"
-      >
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-        </svg>
-        <span class="text-[10.5px] font-bold tracking-tight">Campus Map</span>
-      </button>
-
-      <!-- Active Passport Tab -->
-      <button
-        type="button"
-        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-        class="group relative flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 px-2 text-[#7B1113] transition-colors"
-      >
-        <div class="relative">
-          <svg class="h-5 w-5 text-[#7B1113]" viewBox="0 0 24 24" fill="currentColor">
-            <rect x="5" y="2.5" width="14" height="19" rx="2" fill="currentColor" />
-            <circle cx="12" cy="10" r="3" stroke="#ffffff" stroke-width="1.3" fill="none" />
-            <path d="M9 10h6M12 7v6M8.5 16.5h7" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" />
-          </svg>
-          <span class="absolute -top-1 -right-1.5 h-2.5 w-2.5 rounded-full bg-[#00573F] ring-2 ring-white"></span>
-        </div>
-        <span class="text-[10.5px] font-extrabold tracking-tight">Passport</span>
-      </button>
-
-      <!-- Central Floating QR Scan Button -->
-      <div class="relative -mt-6 flex flex-col items-center px-2">
-        <button
-          type="button"
-          onclick="openQuickScanner()"
-          aria-label="Scan Landmark QR Code"
-          class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7B1113] to-[#5e0b0d] text-white shadow-lg ring-4 ring-[#fcf6f5] transition-transform hover:scale-105 active:scale-95"
-        >
-          <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10" />
-          </svg>
+          <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+            <span class="font-semibold ${info.completed ? "text-emerald-700" : "text-slate-600"}">${actionNote}</span>
+            <i class="fa-solid ${info.completed ? "fa-circle-check text-emerald-600" : "fa-qrcode text-maroon-800"}"></i>
+          </div>
         </button>
-        <span class="mt-1 text-[10px] font-extrabold text-[#7B1113] tracking-tight">Scan QR</span>
-      </div>
+      `;
+    }).join("");
 
-      <!-- Leaderboard Preview Modal Trigger -->
-      <button
-        type="button"
-        onclick="openLeaderboardModal()"
-        class="group flex flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 px-2 text-slate-400 transition-colors hover:text-[#00573F] active:scale-95"
-      >
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-8a5 5 0 01-3-4.58V6h3m10 7a5 5 0 003-4.58V6h-3M7 4h10v5a5 5 0 01-10 0V4z" />
-        </svg>
-        <span class="text-[10.5px] font-bold tracking-tight">Leaderboard</span>
-      </button>
-
-    </nav>
-
-  </div>
-
-  <!-- =========================================================
-       MODAL 1: STAMP DETAILS & QR SCANNER LAUNCH SHEET
-  ========================================================== -->
-  <div
-    id="stampModalBackdrop"
-    onclick="handleBackdropClick(event, 'stampModalBackdrop')"
-    class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
-  >
-    <div class="sheet-animate w-full max-w-md rounded-t-3xl bg-white p-5 shadow-sheet sm:rounded-3xl border border-[#f1e2e0]">
-      <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
-
-      <div class="flex items-start justify-between gap-3">
-        <div id="modalStampPreview" class="flex items-center gap-3.5">
-          <!-- Stamp icon + title injected via JS -->
-        </div>
-        <button
-          type="button"
-          onclick="closeStampModal()"
-          aria-label="Close modal"
-          class="rounded-full bg-slate-100 p-2 text-slate-500 hover:bg-slate-200 hover:text-slate-700"
-        >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Location & Quest Clue Box -->
-      <div class="mt-4 rounded-2xl bg-[#fcf6f5] p-3.5 border border-[#f3e4e2]">
-        <div class="flex items-center justify-between text-xs font-bold text-[#7B1113]">
-          <span id="modalZoneLabel">CHECKPOINT QR</span>
-          <span id="modalPointsBadge" class="rounded-full bg-white px-2.5 py-0.5 text-[#9a6700] border border-[#f7e6ba]">+150 PTS</span>
-        </div>
-        <p id="modalHintText" class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-700">
-          <!-- Clue text injected via JS -->
-        </p>
-        <div id="modalScanProgressBar" class="mt-2.5 text-xs font-bold text-[#00573F]">
-          <!-- Squad scan counter injected via JS -->
-        </div>
-      </div>
-
-      <!-- Action Buttons -->
-      <div id="modalActions" class="mt-4 flex flex-col gap-2.5">
-        <!-- Populated dynamically based on unlocked/locked state -->
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 2: LIVE HTML5 QR SCANNER MODAL (#scanModal)
-  ========================================================== -->
-  <div
-    id="scanModal"
-    onclick="handleBackdropClick(event, 'scanModal')"
-    class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/65 p-0 backdrop-blur-[2px] sm:items-center sm:p-4 overflow-y-auto"
-  >
-    <div class="sheet-animate w-full max-w-md rounded-t-3xl bg-white p-5 shadow-sheet sm:rounded-3xl border border-[#f1e2e0] my-auto">
-      <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
-
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <span class="inline-flex items-center rounded-full bg-[#e6f4f0] px-2.5 py-0.5 text-[11px] font-bold text-[#00573F]">
-            QR CHECKPOINT SCANNER
-          </span>
-          <h2 id="modalTitle" class="mt-1 text-base font-extrabold text-slate-900">Scan Checkpoint QR</h2>
-          <p id="modalCounter" class="mt-0.5 text-xs font-bold text-[#7B1113]">Members Scanned: 0 / 2</p>
-        </div>
-        <button
-          type="button"
-          onclick="closeScanModal()"
-          aria-label="Close scanner"
-          class="rounded-full bg-slate-100 p-2 text-slate-500 hover:bg-slate-200 hover:text-slate-700"
-        >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Html5QrcodeScanner renders inside #reader -->
-      <div class="mt-3.5 rounded-2xl bg-[#fcf6f5] p-2.5 border border-[#f3e4e2]">
-        <div id="reader"></div>
-      </div>
-
-      <!-- Scan Result Feedback -->
-      <div id="result" class="mt-3 min-h-[1.5rem] text-center text-xs sm:text-sm font-bold"></div>
-
-      <!-- Test / Simulate Helper & Close Controls -->
-      <div class="mt-3.5 flex flex-col gap-2">
-        <button
-          type="button"
-          onclick="simulateValidScan()"
-          class="w-full rounded-xl bg-[#00573F] py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#006e50] active:scale-[0.99]"
-        >
-          Simulate QR Scan (Test Without Camera)
-        </button>
-        <button
-          type="button"
-          onclick="closeScanModal()"
-          class="w-full rounded-xl bg-slate-700 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800 active:scale-[0.99]"
-        >
-          Close Scanner
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 3: REWARD & QR VOUCHER SHEET
-  ========================================================== -->
-  <div
-    id="rewardModalBackdrop"
-    onclick="handleBackdropClick(event, 'rewardModalBackdrop')"
-    class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
-  >
-    <div class="sheet-animate w-full max-w-md rounded-t-3xl bg-white p-5 shadow-sheet sm:rounded-3xl border border-[#f1e2e0]">
-      <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
-
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <span id="rewardModalTag" class="inline-flex items-center gap-1 rounded-full bg-[#fcecee] px-2.5 py-0.5 text-[11px] font-bold text-[#7B1113]">
-            LOCKED REWARD (11/11 NEEDED)
-          </span>
-          <h3 class="mt-1.5 text-base font-extrabold text-slate-900">
-            UPV Welcome Kit &amp; Free Iced Coffee
-          </h3>
-        </div>
-        <button
-          type="button"
-          onclick="closeRewardModal()"
-          aria-label="Close reward modal"
-          class="rounded-full bg-slate-100 p-2 text-slate-500 hover:bg-slate-200 hover:text-slate-700"
-        >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div id="rewardModalBody" class="mt-4">
-        <!-- Populated dynamically via JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 4: CREATE / JOIN GROUP & ORGANIZER RESET SHEET
-  ========================================================== -->
-  <div
-    id="groupModalBackdrop"
-    onclick="handleBackdropClick(event, 'groupModalBackdrop')"
-    class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
-  >
-    <div class="sheet-animate w-full max-w-md rounded-t-3xl bg-white p-5 shadow-sheet sm:rounded-3xl border border-[#f1e2e0]">
-      <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
-
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <span class="inline-flex items-center rounded-full bg-[#fef6df] px-2.5 py-0.5 text-[11px] font-bold text-[#9a6700] border border-[#f7e6ba]">
-            REAL-TIME SQUAD SYNC
-          </span>
-          <h3 class="mt-1.5 text-base font-extrabold text-slate-900">
-            Create or Join Group by Name
-          </h3>
-          <p class="mt-0.5 text-xs text-slate-500">
-            Enter a group name—if it doesn't exist yet, it is created automatically. Teammates entering the same name join your 2-pax squad immediately.
-          </p>
-        </div>
-        <button
-          type="button"
-          onclick="closeGroupModal()"
-          aria-label="Close group modal"
-          class="rounded-full bg-slate-100 p-2 text-slate-500 hover:bg-slate-200 hover:text-slate-700"
-        >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="mt-4 space-y-3">
-        <div>
-          <label for="groupNameInput" class="block text-xs font-bold text-slate-700">Group Name</label>
-          <input
-            id="groupNameInput"
-            type="text"
-            placeholder="e.g., Team Iskolar"
-            class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-[#7B1113] focus:outline-none focus:ring-2 focus:ring-[#7B1113]/20"
-          />
-          <p class="mt-1 text-[11px] text-slate-500">
-            Group Code: <span id="previewGroupCode" class="font-mono font-bold text-[#7B1113]">TEAM-ISKOLAR</span> &bull; Fixed 2 Pax
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onclick="handleGroupSubmit()"
-          class="w-full rounded-xl bg-[#7B1113] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#5e0b0d] active:scale-[0.99]"
-        >
-          Sync Group Live
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 5: ORGANIZER RESET CONFIRMATION SHEET (No confirm())
-  ========================================================== -->
-  <div
-    id="resetConfirmModal"
-    onclick="handleBackdropClick(event, 'resetConfirmModal')"
-    class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/60 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
-  >
-    <div class="sheet-animate w-full max-w-md rounded-t-3xl bg-white p-5 shadow-sheet sm:rounded-3xl border border-[#f1e2e0]">
-      <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
-      <span class="inline-flex items-center rounded-full bg-[#fcecee] px-2.5 py-0.5 text-[11px] font-extrabold text-[#7B1113]">
-        ORGANIZER ADMIN ACTION
-      </span>
-      <h3 class="mt-1.5 text-base font-extrabold text-slate-900">
-        Reset All Orientation Data?
-      </h3>
-      <p class="mt-1 text-xs leading-relaxed text-slate-600">
-        This will permanently delete all documents in Firestore <strong>groups</strong> and <strong>checkpointArrivals</strong>, clear local browser storage, and reload the passport for a fresh batch.
-      </p>
-      <div class="mt-4 flex flex-col gap-2">
-        <button
-          type="button"
-          id="confirmResetBtn"
-          onclick="executeAdminReset()"
-          class="w-full rounded-xl bg-[#7B1113] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#5e0b0d] active:scale-[0.99]"
-        >
-          Yes, Wipe &amp; Restart Database
-        </button>
-        <button
-          type="button"
-          onclick="closeResetConfirmModal()"
-          class="w-full rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
-        >
-          Cancel
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       MODAL 6: LIVE LEADERBOARD PREVIEW SHEET
-  ========================================================== -->
-  <div
-    id="leaderboardModalBackdrop"
-    onclick="handleBackdropClick(event, 'leaderboardModalBackdrop')"
-    class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
-  >
-    <div class="sheet-animate w-full max-w-md rounded-t-3xl bg-white p-5 shadow-sheet sm:rounded-3xl border border-[#f1e2e0] max-h-[82vh] flex flex-col">
-      <div class="mx-auto mb-3 h-1.5 w-11 rounded-full bg-slate-200 sm:hidden"></div>
-
-      <div class="flex items-start justify-between gap-3 shrink-0">
-        <div>
-          <span class="inline-flex items-center rounded-full bg-[#e6f4f0] px-2.5 py-0.5 text-[11px] font-bold text-[#00573F]">
-            LIVE CLOUD STANDINGS
-          </span>
-          <h3 class="mt-1 text-base font-extrabold text-slate-900">
-            UPV CampusQuest Leaderboard
-          </h3>
-          <p class="text-xs text-slate-500">Ranked by real-time checkpoint placement points</p>
-        </div>
-        <button
-          type="button"
-          onclick="closeLeaderboardModal()"
-          aria-label="Close leaderboard"
-          class="rounded-full bg-slate-100 p-2 text-slate-500 hover:bg-slate-200 hover:text-slate-700"
-        >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div id="leaderboardList" class="mt-3.5 space-y-2.5 overflow-y-auto pr-1">
-        <!-- Populated dynamically via Firestore onSnapshot -->
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       FIREBASE v13.5.0 MODULAR SDK & PASSPORT LOGIC
-  ========================================================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
-    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-    import {
-      initializeFirestore,
-      persistentLocalCache,
-      persistentMultipleTabManager,
-      doc,
-      getDoc,
-      setDoc,
-      updateDoc,
-      onSnapshot,
-      collection,
-      getDocs,
-      writeBatch,
-      runTransaction,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-
-    // Firebase configuration for project campusquest-940da
-    const firebaseConfig = {
-      apiKey: "AIzaSyDamX0UVklqAi2p7pJFmFRvSsSaU-AO1sc",
-      authDomain: "campusquest-940da.firebaseapp.com",
-      projectId: "campusquest-940da",
-      storageBucket: "campusquest-940da.firebasestorage.app",
-      messagingSenderId: "854347358092",
-      appId: "1:854347358092:web:5601739ae91f10d87100a9",
-      measurementId: "G-68HRQZKNSV"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    try {
-      getAnalytics(app);
-    } catch (_e) {
-      // Optional analytics ignored if blocked or offline
+    if (badge) {
+      badge.textContent = `${completedCount}/${LANDMARKS.length}`;
     }
 
-    const auth = getAuth(app);
+    renderRewardVoucherState(completedCount);
+    syncMapWithPassport();
+  }
 
-    // Enable Firestore offline persistence for spotty campus Wi-Fi
-    const db = initializeFirestore(app, {
-      localCache: persistentLocalCache({
-        tabManager: persistentMultipleTabManager()
-      })
-    });
+  function renderLeaderboard() {
+    const listEl = document.getElementById("leaderboard-list");
+    if (!listEl) return;
 
-    const STORAGE_KEY = 'campusquest_upv_passport_v1';
+    const rows = passportState.leaderboardRows || [];
+    if (!rows.length) {
+      listEl.innerHTML = `
+        <div class="bg-white rounded-2xl border border-maroon-100 p-4 text-xs text-slate-500">
+          No squads recorded yet. Scan a checkpoint QR code to appear on the leaderboard!
+        </div>
+      `;
+      return;
+    }
 
-    const PLACEMENT_TIERS = [
-      { placementLabel: '1ST PLACE', points: 150 },
-      { placementLabel: '2ND PLACE', points: 125 },
-      { placementLabel: '3RD PLACE', points: 100 },
-      { placementLabel: '4TH PLACE', points: 75 }
-    ];
+    listEl.innerHTML = rows.map((row, index) => {
+      const isCurrent = row.groupCode === passportState.groupCode;
+      const stamps = LANDMARKS.filter((lm) => row.landmarks && row.landmarks[lm.id] && row.landmarks[lm.id].completed).length;
+      return `
+        <div class="rounded-2xl border p-4 flex items-center justify-between gap-3 ${
+          isCurrent ? "bg-maroon-50 border-maroon-300" : "bg-white border-maroon-100"
+        }">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center font-display font-extrabold text-xs ${
+              index === 0 ? "bg-gold-400 text-maroon-950" : "bg-maroon-100 text-maroon-800"
+            }">
+              #${index + 1}
+            </span>
+            <div>
+              <p class="font-display font-extrabold text-sm text-slate-900">
+                ${escapeHtml(row.groupName || row.groupCode)}
+                ${isCurrent ? '<span class="ml-1.5 text-[10px] px-2 py-0.5 rounded-full bg-maroon-800 text-white">YOUR SQUAD</span>' : ""}
+              </p>
+              <p class="text-[11px] text-slate-500">${stamps}/${LANDMARKS.length} stamps completed</p>
+            </div>
+          </div>
+          <span class="font-display font-extrabold text-base text-maroon-800">${Number(row.points || 0)} pts</span>
+        </div>
+      `;
+    }).join("");
+  }
 
-    // 11-Stop UPV Miagao Campus Landmarks
-    const INITIAL_STAMPS = [
-      {
-        id: 1,
-        slug: 'oblation-plaza',
-        name: 'Oblation Plaza',
-        fullName: 'UPV Oblation Plaza',
-        qrValue: 'CAMPUSQUEST-UPV-OBLATION',
-        defaultPlacement: '1ST PLACE',
-        defaultPoints: 150,
-        zone: 'Symbolic Landmark',
-        hint: 'Scan QR ID CAMPUSQUEST-UPV-OBLATION at the Oblation monument marker.'
-      },
-      {
-        id: 2,
-        slug: 'main-library',
-        name: 'Main Library',
-        fullName: 'UPV Main Library',
-        qrValue: 'CAMPUSQUEST-UPV-LIBRARY',
-        defaultPlacement: '1ST PLACE',
-        defaultPoints: 150,
-        zone: 'Knowledge & Learning Commons',
-        hint: 'Scan QR ID CAMPUSQUEST-UPV-LIBRARY near the Main Library lobby.'
-      },
-      {
-        id: 3,
-        slug: 'cas',
-        name: 'CAS Building',
-        fullName: 'College of Arts and Sciences (CAS)',
-        qrValue: 'CAMPUSQUEST-UPV-CAS',
-        defaultPlacement: '2ND PLACE',
-        defaultPoints: 125,
-        zone: 'Arts & Sciences Wing',
-        hint: 'Scan QR ID CAMPUSQUEST-UPV-CAS at the CAS main entrance.'
-      },
-      {
-        id: 4,
-        slug: 'gceb-admin',
-        name: 'GCEB / Admin',
-        fullName: 'GCEB / Administration Building',
-        qrValue: 'CAMPUSQUEST-UPV-GCEB',
-        defaultPlacement: '2ND PLACE',
-        defaultPoints: 125,
-        zone: 'Academic & Admin Hub',
-        hint: 'Scan QR ID CAMPUSQUEST-UPV-GCEB at the GCEB checkpoint.'
-      },
-      {
-        id: 5,
-        slug: 'cuban-court',
-        name: 'Covered Court',
-        fullName: 'Cuban / Covered Court',
-        qrValue: 'CAMPUSQUEST-UPV-CUBAN',
-        defaultPlacement: '3RD PLACE',
-        defaultPoints: 100,
-        zone: 'Sports & Student Assembly',
-        hint: 'Scan QR ID CAMPUSQUEST-UPV-CUBAN beside the Covered Court.'
-      },
-      {
-        id: 6,
-        slug: 'auditorium',
-        name: 'Auditorium',
-        fullName: 'New Admin / UPV Auditorium',
-        qrValue: 'CAMPUSQUEST-UPV-AUDITORIUM',
-        defaultPlacement: '3RD PLACE',
-        defaultPoints: 100,
-        zone: 'Convocation & Performing Arts',
-        hint: 'Scan QR ID CAMPUSQUEST-UPV-AUDITORIUM at the Auditorium foyer.'
-      },
-      {
-        id: 7,
-        slug: 'upv-museum',
-        name: 'UPV Museum',
-        fullName: 'UPV Museum & Cultural Center',
-        qrValue: 'CAMPUSQUEST-UPV-MUSEUM',
-        defaultPlacement: '4TH PLACE',
-        defaultPoints: 75,
-        zone: 'Heritage & Cultural Gallery',
-        hint: 'Scan QR ID CAMPUSQUEST-UPV-MUSEUM at the Cultural Center entrance.'
-      },
-      {
-        id: 8,
-        slug: 'cfos',
-        name: 'CFOS',
-        fullName: 'College of Fisheries and Ocean Sciences (CFOS)',
-        qrValue: 'CAMPUSQUEST-UPV-CFOS',
-        defaultPlacement: '4TH PLACE',
-        defaultPoints: 75,
-        zone: 'Marine & Fisheries Complex',
-        hint: 'Scan QR ID CAMPUSQUEST-UPV-CFOS at the CFOS checkpoint.'
-      },
-      {
-        id: 9,
-        slug: 'cm',
-        name: 'CM Building',
-        fullName: 'College of Management (CM)',
-        qrValue: 'CAMPUSQUEST-UPV-CM',
-        defaultPlacement: '4TH PLACE',
-        defaultPoints: 75,
-        zone: 'Management & Accountancy Hub',
-        hint: 'Scan QR ID CAMPUSQUEST-UPV-CM at the CM lobby.'
-      },
-      {
-        id: 10,
-        slug: 'sotech',
-        name: 'SoTech',
-        fullName: 'School of Technology (SoTech)',
-        qrValue: 'CAMPUSQUEST-UPV-SOTECH',
-        defaultPlacement: '4TH PLACE',
-        defaultPoints: 75,
-        zone: 'Engineering & Food Tech Wing',
-        hint: 'Scan QR ID CAMPUSQUEST-UPV-SOTECH at the SoTech entrance.'
-      },
-      {
-        id: 11,
-        slug: 'balay-ilonggo',
-        name: 'Balay-ilonggo',
-        fullName: 'Balay Ilonggo',
-        qrValue: 'CAMPUSQUEST-UPV-ILONGGO',
-        defaultPlacement: '4TH PLACE',
-        defaultPoints: 75,
-        zone: 'Coastal Dormitory & Sunset Blvd',
-        hint: 'Scan QR ID CAMPUSQUEST-UPV-LAMPIRONG near Balay Ilonggo.'
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function matchLandmarkFromPayload(rawText) {
+    const normalized = String(rawText || "").trim().toUpperCase();
+    if (!normalized) return null;
+
+    const exact = LANDMARKS.find((lm) => lm.qrCode.toUpperCase() === normalized);
+    if (exact) return exact;
+
+    const includesCode = LANDMARKS.find((lm) => normalized.includes(lm.qrCode.toUpperCase()));
+    if (includesCode) return includesCode;
+
+    const lower = normalized.toLowerCase();
+    return (
+      LANDMARKS.find(
+        (lm) =>
+          lower.includes(lm.name.toLowerCase()) ||
+          lm.keywords.some((kw) => lower.includes(kw))
+      ) || null
+    );
+  }
+
+  async function processCheckpointScan(rawPayload) {
+    const feedbackEl = document.getElementById("scanner-feedback");
+    const landmark = matchLandmarkFromPayload(rawPayload);
+
+    if (!landmark) {
+      if (feedbackEl) {
+        feedbackEl.className = "text-xs font-bold text-center text-rose-700";
+        feedbackEl.textContent = `Unrecognized QR code: "${rawPayload}"`;
       }
-    ];
-
-    /**
-     * Organizer Reset Function:
-     * Deletes all documents in Firestore `groups` and `checkpointArrivals`
-     * in batches of up to 500, clears localStorage, and reloads the app.
-     */
-    async function adminResetAllData() {
-      const refsToDelete = [];
-
-      const groupsSnap = await getDocs(collection(db, 'groups'));
-      groupsSnap.forEach((docSnap) => refsToDelete.push(docSnap.ref));
-
-      const arrivalsSnap = await getDocs(collection(db, 'checkpointArrivals'));
-      arrivalsSnap.forEach((docSnap) => refsToDelete.push(docSnap.ref));
-
-      const CHUNK_SIZE = 450;
-      for (let i = 0; i < refsToDelete.length; i += CHUNK_SIZE) {
-        const batch = writeBatch(db);
-        refsToDelete.slice(i, i + CHUNK_SIZE).forEach((ref) => batch.delete(ref));
-        await batch.commit();
-      }
-
-      localStorage.clear();
-      location.reload();
+      return;
     }
 
-    // Expose globally so organizers can also trigger via DevTools Console
-    window.adminResetAllData = adminResetAllData;
+    const groupCode = passportState.groupCode;
+    const memberId = passportState.memberId || getOrCreateMemberId(groupCode);
+    passportState.memberId = memberId;
 
-    function toGroupCode(groupName) {
-      return (
-        (groupName || 'Team Iskolar')
-          .trim()
-          .toUpperCase()
-          .replace(/[^A-Z0-9]+/g, '-')
-          .replace(/^-|-$/g, '') || 'TEAM-ISKOLAR'
-      );
-    }
-
-    function getOrCreateMemberId() {
-      const key = 'campusquest_upv_member_id';
-      let id = localStorage.getItem(key);
-      if (!id) {
-        id = 'mem_' + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem(key, id);
-      }
-      return id;
-    }
-
-    function normalizePlacementLabel(label, fallbackPoints) {
-      if (label === '1ST PLACE') return '1ST PLACE';
-      if (label === '2ND PLACE') return '2ND PLACE';
-      if (label === '3RD PLACE') return '3RD PLACE';
-      if (label === '4TH PLACE' || label === '4TH+ FINISHER') return '4TH PLACE';
-      if (fallbackPoints === 150) return '1ST PLACE';
-      if (fallbackPoints === 125) return '2ND PLACE';
-      if (fallbackPoints === 100) return '3RD PLACE';
-      return '4TH PLACE';
-    }
-
-    function getPlacementPoints(placementLabel) {
-      const normalized = normalizePlacementLabel(placementLabel);
-      const match = PLACEMENT_TIERS.find(t => t.placementLabel === normalized);
-      return match ? match.points : 75;
-    }
-
-    function placementFromOrder(orderNumber) {
-      if (orderNumber === 1) return { placement: '1ST PLACE', points: 150 };
-      if (orderNumber === 2) return { placement: '2ND PLACE', points: 125 };
-      if (orderNumber === 3) return { placement: '3RD PLACE', points: 100 };
-      return { placement: '4TH PLACE', points: 75 };
-    }
-
-    function loadSavedState() {
+    if (isCloudConnected && db) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const teamName = parsed.teamName || 'Team Iskolar';
-          const groupCode = parsed.groupCode || toGroupCode(teamName);
-          return {
-            teamName,
-            groupCode,
-            totalMembers: 2,
-            points: 0,
-            voucherClaimed: Boolean(parsed.voucherClaimed),
-            members: parsed.members || {},
-            progress: parsed.progress || {}
+        const groupRef = doc(db, "groups", groupCode);
+        const arrivalRef = doc(db, "checkpointArrivals", landmark.id);
+
+        const resultMessage = await runTransaction(db, async (transaction) => {
+          const groupSnap = await transaction.get(groupRef);
+          const arrivalSnap = await transaction.get(arrivalRef);
+
+          const groupData = groupSnap.exists()
+            ? groupSnap.data()
+            : {
+                groupCode,
+                groupName: passportState.groupName || groupCode,
+                points: 0,
+                members: [memberId],
+                landmarks: {}
+              };
+
+          const members = Array.isArray(groupData.members) ? [...groupData.members] : [];
+          if (!members.includes(memberId)) members.push(memberId);
+
+          const landmarksMap = { ...(groupData.landmarks || {}) };
+          const lmEntry = { ...(landmarksMap[landmark.id] || {}) };
+          const scannedBy = { ...(lmEntry.scannedBy || {}) };
+
+          if (lmEntry.completed) {
+            return `${landmark.name} is already stamped (${lmEntry.placeLabel || "Completed"})!`;
+          }
+
+          if (scannedBy[memberId]) {
+            return `You already scanned ${landmark.name}. Waiting for your teammate's scan!`;
+          }
+
+          scannedBy[memberId] = {
+            uid: currentUid || memberId,
+            scannedAt: new Date().toISOString()
           };
-        }
-      } catch (_err) {
-        // Ignore storage read errors
-      }
-      return {
-        teamName: 'Team Iskolar',
-        groupCode: 'TEAM-ISKOLAR',
-        totalMembers: 2,
-        points: 0,
-        voucherClaimed: false,
-        members: {},
-        progress: {}
-      };
-    }
 
-    let squadState = loadSavedState();
-    let currentMemberId = getOrCreateMemberId();
-    let unsubscribeGroup = null;
-    let unsubscribeLeaderboard = null;
-    let leaderboardGroups = [];
+          const scanCount = Object.keys(scannedBy).length;
 
-    let appState = {
-      stamps: INITIAL_STAMPS,
-      selectedStampId: null,
-      previewVoucherOverride: false,
-      toastTimer: null,
-      isOnlineSync: false,
-      syncLabel: 'Connecting...'
-    };
+          if (scanCount < 2) {
+            lmEntry.scannedBy = scannedBy;
+            lmEntry.scanCount = scanCount;
+            lmEntry.completed = false;
+            landmarksMap[landmark.id] = lmEntry;
 
-    let scanner = null;
-    let activeLandmark = null;
-    let scanCooldown = false;
+            transaction.set(
+              groupRef,
+              {
+                ...groupData,
+                groupCode,
+                groupName: groupData.groupName || passportState.groupName || groupCode,
+                members,
+                landmarks: landmarksMap,
+                updatedAt: serverTimestamp()
+              },
+              { merge: true }
+            );
 
-    function persistSquadState() {
-      squadState.totalMembers = 2;
-      const metrics = getPassportMetrics();
-      squadState.points = metrics.totalPoints;
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(squadState));
-      } catch (_err) {
-        // Ignore storage write errors
-      }
-    }
+            return `1/2 scan recorded for ${landmark.name}! Second teammate scan needed to lock placement.`;
+          }
 
-    function getLandmarkProgress(landmarkId) {
-      if (!squadState.progress[landmarkId]) {
-        squadState.progress[landmarkId] = {
-          memberScans: 0,
-          completed: false,
-          placementLabel: null,
-          pointsEarned: 0,
-          scannedBy: {}
-        };
-      }
-      const p = squadState.progress[landmarkId];
-      if (p.completed) {
-        p.placementLabel = normalizePlacementLabel(p.placementLabel, Number(p.pointsEarned));
-        p.pointsEarned = getPlacementPoints(p.placementLabel);
-      }
-      return p;
-    }
+          const arrivalData = arrivalSnap.exists() ? arrivalSnap.data() : { finishedGroups: [] };
+          const finishedGroups = Array.isArray(arrivalData.finishedGroups) ? [...arrivalData.finishedGroups] : [];
+          const priorCount = finishedGroups.filter((g) => g !== groupCode).length;
+          const reward = getPlacementReward(priorCount);
 
-    function getPassportMetrics() {
-      const total = appState.stamps.length;
-      const collectedCount = appState.stamps.filter(s => Boolean(squadState.progress[s.id]?.completed)).length;
-      const percent = Math.round((collectedCount / total) * 100);
-      const barWidth = (collectedCount / total) * 100;
-      const totalPoints = appState.stamps.reduce((sum, s) => {
-        const p = squadState.progress[s.id];
-        if (!p || !p.completed) return sum;
-        const label = normalizePlacementLabel(p.placementLabel, Number(p.pointsEarned));
-        return sum + getPlacementPoints(label);
-      }, 0);
-      squadState.points = totalPoints;
-      return { total, collectedCount, percent, barWidth, totalPoints };
-    }
+          if (!finishedGroups.includes(groupCode)) {
+            finishedGroups.push(groupCode);
+          }
 
-    function showToast(message, type = 'success') {
-      const banner = document.getElementById('toastBanner');
-      const inner = document.getElementById('toastInner');
-      const icon = document.getElementById('toastIcon');
-      const text = document.getElementById('toastMessage');
+          lmEntry.scannedBy = scannedBy;
+          lmEntry.scanCount = 2;
+          lmEntry.completed = true;
+          lmEntry.place = reward.place;
+          lmEntry.placeLabel = reward.label;
+          lmEntry.pointsEarned = reward.points;
+          landmarksMap[landmark.id] = lmEntry;
 
-      text.textContent = message;
+          const newTotalPoints = Number(groupData.points || 0) + reward.points;
 
-      if (type === 'gold') {
-        inner.className = 'toast-animate pointer-events-auto flex items-center justify-between gap-3 rounded-2xl bg-[#9a6700] px-4 py-3 text-white shadow-lg border border-amber-200/30';
-        icon.innerHTML = `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>`;
-      } else {
-        inner.className = 'toast-animate pointer-events-auto flex items-center justify-between gap-3 rounded-2xl bg-[#00573F] px-4 py-3 text-white shadow-lg border border-white/15';
-        icon.innerHTML = `<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
-      }
-
-      banner.classList.remove('hidden');
-
-      if (appState.toastTimer) clearTimeout(appState.toastTimer);
-      appState.toastTimer = setTimeout(() => {
-        hideToast();
-      }, 3200);
-    }
-
-    function hideToast() {
-      document.getElementById('toastBanner').classList.add('hidden');
-    }
-
-    /**
-     * Create or join a squad in Firestore by typing a Group Name.
-     * Automatically assigns Member 1 / Member 2 without requiring manual name inputs.
-     */
-    async function createOrJoinGroupByName(rawGroupName) {
-      const cleanName = (rawGroupName || '').trim() || 'Team Iskolar';
-      const groupCode = toGroupCode(cleanName);
-      const groupRef = doc(db, 'groups', groupCode);
-
-      try {
-        const snap = await getDoc(groupRef);
-        if (!snap.exists()) {
-          await setDoc(groupRef, {
-            groupName: cleanName,
-            groupCode,
-            pax: 2,
-            totalPoints: 0,
-            voucherClaimed: false,
-            createdAt: serverTimestamp(),
-            members: {
-              [currentMemberId]: {
-                label: 'Member 1',
-                status: 'Created group',
-                lastActiveAt: Date.now()
-              }
+          transaction.set(
+            arrivalRef,
+            {
+              landmarkId: landmark.id,
+              landmarkName: landmark.name,
+              finishedGroups,
+              updatedAt: serverTimestamp()
             },
-            stamps: {}
-          });
-        } else {
-          const data = snap.data() || {};
-          const existingMembers = data.members || {};
-          const isExisting = Boolean(existingMembers[currentMemberId]);
-          const memberLabel = isExisting
-            ? (existingMembers[currentMemberId].label || 'Member 1')
-            : `Member ${Object.keys(existingMembers).length + 1}`;
+            { merge: true }
+          );
 
-          await setDoc(
+          transaction.set(
             groupRef,
             {
-              members: {
-                [currentMemberId]: {
-                  label: memberLabel,
-                  status: isExisting ? 'Active in group' : 'Joined group',
-                  lastActiveAt: Date.now()
-                }
-              }
-            },
-            { merge: true }
-          );
-        }
-
-        squadState.teamName = cleanName;
-        squadState.groupCode = groupCode;
-        persistSquadState();
-        subscribeToGroup(groupCode);
-        appState.isOnlineSync = true;
-        appState.syncLabel = 'Live Cloud Sync';
-        renderAll();
-        showToast(`Synced with "${cleanName}" (${groupCode})`, 'success');
-      } catch (err) {
-        console.warn('Firestore group sync error, using offline cache:', err);
-        squadState.teamName = cleanName;
-        squadState.groupCode = groupCode;
-        persistSquadState();
-        appState.isOnlineSync = false;
-        appState.syncLabel = 'Offline / Local Mode';
-        renderAll();
-        showToast('Saved locally — will sync when signal returns', 'gold');
-      }
-    }
-
-    /**
-     * Real-time listener for the active squad document (`groups/{groupCode}`).
-     */
-    function subscribeToGroup(groupCode) {
-      if (unsubscribeGroup) {
-        unsubscribeGroup();
-        unsubscribeGroup = null;
-      }
-
-      const groupRef = doc(db, 'groups', groupCode);
-      unsubscribeGroup = onSnapshot(
-        groupRef,
-        (snap) => {
-          appState.isOnlineSync = !snap.metadata.fromCache;
-          appState.syncLabel = snap.metadata.fromCache ? 'Offline / Local Mode' : 'Live Cloud Sync';
-
-          if (!snap.exists()) {
-            renderAll();
-            return;
-          }
-
-          const data = snap.data() || {};
-          squadState.teamName = data.groupName || squadState.teamName;
-          squadState.groupCode = data.groupCode || groupCode;
-          squadState.totalMembers = 2;
-          squadState.voucherClaimed = Boolean(data.voucherClaimed);
-          squadState.members = data.members || {};
-
-          const remoteStamps = data.stamps || {};
-          const mergedProgress = {};
-          Object.keys(remoteStamps).forEach((key) => {
-            const s = remoteStamps[key] || {};
-            const isDone = Boolean(s.completed);
-            const place = isDone
-              ? normalizePlacementLabel(s.placement, Number(s.pointsEarned))
-              : null;
-            mergedProgress[key] = {
-              memberScans: Number(s.memberScans) || Object.keys(s.scannedBy || {}).length || 0,
-              completed: isDone,
-              placementLabel: place,
-              pointsEarned: isDone ? getPlacementPoints(place) : 0,
-              scannedBy: s.scannedBy || {}
-            };
-          });
-
-          squadState.progress = mergedProgress;
-          persistSquadState();
-          renderAll();
-        },
-        (err) => {
-          console.warn('Group snapshot error:', err);
-          appState.isOnlineSync = false;
-          appState.syncLabel = 'Offline / Local Mode';
-          renderSummaryCard();
-        }
-      );
-    }
-
-    /**
-     * Real-time listener for all groups in Firestore to power the Leaderboard sheet.
-     */
-    function subscribeToLeaderboard() {
-      if (unsubscribeLeaderboard) {
-        unsubscribeLeaderboard();
-        unsubscribeLeaderboard = null;
-      }
-
-      unsubscribeLeaderboard = onSnapshot(
-        collection(db, 'groups'),
-        (snapshot) => {
-          const list = [];
-          snapshot.forEach((docSnap) => {
-            const d = docSnap.data() || {};
-            const stampsMap = d.stamps || {};
-            const stampCount = Object.values(stampsMap).filter(st => Boolean(st && st.completed)).length;
-            const computedPts = Object.values(stampsMap).reduce((acc, st) => {
-              if (!st || !st.completed) return acc;
-              const lbl = normalizePlacementLabel(st.placement, Number(st.pointsEarned));
-              return acc + getPlacementPoints(lbl);
-            }, 0);
-            list.push({
-              groupCode: docSnap.id,
-              name: d.groupName || docSnap.id,
-              basePoints: computedPts > 0 ? computedPts : (Number(d.totalPoints) || 0),
-              stamps: stampCount
-            });
-          });
-          leaderboardGroups = list;
-          const modal = document.getElementById('leaderboardModalBackdrop');
-          if (modal && !modal.classList.contains('hidden')) {
-            renderLeaderboardList();
-          }
-        },
-        (_err) => {
-          // Handled cleanly in renderLeaderboardList
-        }
-      );
-    }
-
-    /**
-     * Atomic Firestore Transaction for Landmark QR Scans:
-     * - Blocks duplicate scans from the same memberId
-     * - Increments checkpointArrivals/{landmarkId} atomically when 2/2 pax complete
-     * - Assigns authoritative arrival tier (1st +150, 2nd +125, 3rd +100, 4th+ +75)
-     */
-    async function recordLandmarkScanTransaction(landmark) {
-      const groupRef = doc(db, 'groups', squadState.groupCode);
-      const checkpointRef = doc(db, 'checkpointArrivals', String(landmark.id));
-
-      return runTransaction(db, async (tx) => {
-        const groupSnap = await tx.get(groupRef);
-        const groupData = groupSnap.exists()
-          ? groupSnap.data()
-          : {
-              groupName: squadState.teamName,
-              groupCode: squadState.groupCode,
-              pax: 2,
-              totalPoints: 0,
-              voucherClaimed: false,
-              members: {
-                [currentMemberId]: { label: 'Member 1', status: 'Active', lastActiveAt: Date.now() }
-              },
-              stamps: {}
-            };
-
-        const paxRequired = 2;
-        const members = groupData.members || {};
-        const memberLabel = members[currentMemberId]?.label || `Member ${Object.keys(members).length + 1}`;
-        const stamps = groupData.stamps || {};
-        const currentStamp = stamps[landmark.id] || {
-          completed: false,
-          scannedBy: {},
-          placement: landmark.defaultPlacement,
-          pointsEarned: landmark.defaultPoints
-        };
-
-        if (currentStamp.completed) {
-          const normalized = normalizePlacementLabel(currentStamp.placement, Number(currentStamp.pointsEarned));
-          return {
-            status: 'ALREADY_COMPLETED',
-            placement: normalized,
-            pointsEarned: getPlacementPoints(normalized),
-            memberLabel
-          };
-        }
-
-        if (currentStamp.scannedBy && currentStamp.scannedBy[currentMemberId]) {
-          return {
-            status: 'DUPLICATE_MEMBER',
-            uniqueScans: Object.keys(currentStamp.scannedBy).length,
-            paxRequired,
-            memberLabel
-          };
-        }
-
-        const updatedScannedBy = { ...(currentStamp.scannedBy || {}), [currentMemberId]: true };
-        const uniqueScans = Object.keys(updatedScannedBy).length;
-
-        let completed = false;
-        let placement = currentStamp.placement || landmark.defaultPlacement;
-        let pointsEarned = currentStamp.pointsEarned || landmark.defaultPoints;
-
-        if (uniqueScans >= paxRequired) {
-          const arrivalSnap = await tx.get(checkpointRef);
-          const nextArrivalCount =
-            (arrivalSnap.exists() ? (arrivalSnap.data().completedCount || 0) : 0) + 1;
-          const reward = placementFromOrder(nextArrivalCount);
-
-          tx.set(
-            checkpointRef,
-            {
-              landmarkName: landmark.name,
-              completedCount: nextArrivalCount,
-              lastCompletedAt: serverTimestamp()
+              ...groupData,
+              groupCode,
+              groupName: groupData.groupName || passportState.groupName || groupCode,
+              members,
+              landmarks: landmarksMap,
+              points: newTotalPoints,
+              updatedAt: serverTimestamp()
             },
             { merge: true }
           );
 
-          completed = true;
-          placement = reward.placement;
-          pointsEarned = reward.points;
-        }
-
-        const nextTotalPoints = Object.entries({
-          ...stamps,
-          [landmark.id]: {
-            memberScans: uniqueScans,
-            completed,
-            placement,
-            pointsEarned,
-            scannedBy: updatedScannedBy
-          }
-        }).reduce((sum, [, st]) => {
-          if (!st || !st.completed) return sum;
-          const lbl = normalizePlacementLabel(st.placement, Number(st.pointsEarned));
-          return sum + getPlacementPoints(lbl);
-        }, 0);
-
-        tx.set(
-          groupRef,
-          {
-            groupName: groupData.groupName || squadState.teamName,
-            groupCode: squadState.groupCode,
-            pax: 2,
-            totalPoints: nextTotalPoints,
-            members: {
-              [currentMemberId]: {
-                label: memberLabel,
-                status: completed
-                  ? `Completed ${landmark.name} (${placement})`
-                  : `Scanned ${landmark.name} (${uniqueScans}/2)`,
-                lastActiveAt: Date.now()
-              }
-            },
-            stamps: {
-              [landmark.id]: {
-                memberScans: uniqueScans,
-                completed,
-                placement,
-                pointsEarned,
-                scannedBy: updatedScannedBy,
-                updatedAt: Date.now()
-              }
-            }
-          },
-          { merge: true }
-        );
-
-        return {
-          status: completed ? 'COMPLETED' : 'PARTIAL',
-          uniqueScans,
-          paxRequired,
-          placement,
-          pointsEarned,
-          memberLabel
-        };
-      });
-    }
-
-    function renderSummaryCard() {
-      const { total, collectedCount, percent, barWidth, totalPoints } = getPassportMetrics();
-
-      // Update Header Sync Pill
-      const pill = document.getElementById('syncStatusPill');
-      const dot = document.getElementById('syncStatusDot');
-      const syncText = document.getElementById('syncStatusText');
-
-      syncText.textContent = appState.syncLabel;
-      if (appState.isOnlineSync) {
-        pill.className = 'inline-flex items-center gap-1.5 rounded-full bg-[#00573F]/90 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm border border-emerald-300/30';
-        dot.className = 'h-2 w-2 rounded-full bg-emerald-300';
-      } else {
-        pill.className = 'inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm border border-white/20';
-        dot.className = 'h-2 w-2 rounded-full bg-amber-300 animate-pulse';
-      }
-
-      document.getElementById('squadHeadingText').innerHTML =
-        `${squadState.teamName} <span class="text-slate-400 font-semibold">&bull;</span> 2 Pax`;
-      document.getElementById('activeGroupCodeText').textContent = squadState.groupCode;
-
-      const memberEntries = Object.entries(squadState.members || {});
-      const activeCount = Math.min(2, Math.max(1, memberEntries.length));
-      document.getElementById('memberCountBadge').textContent = `${activeCount}/2 Active`;
-
-      let latestMember = null;
-      let latestTime = -1;
-      memberEntries.forEach(([_id, info]) => {
-        const ts = Number(info?.lastActiveAt || 0);
-        if (ts >= latestTime) {
-          latestTime = ts;
-          latestMember = info;
-        }
-      });
-
-      const teammateLiveText = document.getElementById('teammateLiveText');
-      if (latestMember) {
-        teammateLiveText.innerHTML = `<strong class="text-[#7B1113]">${latestMember.label || 'Member 1'}:</strong> ${latestMember.status || 'Active in group'}`;
-      } else {
-        teammateLiveText.innerHTML = `<strong class="text-[#7B1113]">Member 1:</strong> Ready for checkpoint check-ins`;
-      }
-
-      document.getElementById('summaryCollectedText').textContent = `${collectedCount} of ${total} Stamps`;
-      document.getElementById('summaryPointsAndPct').textContent = `${totalPoints} PTS • ${percent}%`;
-      document.getElementById('progressBarFill').style.width = `${barWidth}%`;
-      document.getElementById('passportCounterBadge').textContent = `${collectedCount}/${total}`;
-    }
-
-    function createVerifiedStampSvg(sizeClass = 'h-[78px] w-[78px]') {
-      return `
-        <div class="relative flex ${sizeClass} items-center justify-center pb-1.5">
-          <svg class="h-[68px] w-[68px]" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="45" fill="#fdf2f3" stroke="#7B1113" stroke-width="2.6" stroke-dasharray="5 3.5" />
-            <circle cx="50" cy="50" r="36" fill="#ffffff" stroke="#c88d92" stroke-width="1.3" />
-            <g transform="translate(32, 24)" fill="#7B1113">
-              <path d="M12 0h12a3 3 0 0 1 3 3v3h-3V3H12v3H9V3a3 3 0 0 1 3-3z" />
-              <rect x="2" y="6" width="32" height="22" rx="4" fill="#7B1113" />
-              <rect x="15.5" y="10.5" width="5" height="13" rx="1" fill="#ffffff" />
-              <rect x="11.5" y="14.5" width="13" height="5" rx="1" fill="#ffffff" />
-            </g>
-          </svg>
-          <span class="stamp-verified-badge -rotate-6 absolute bottom-0 rounded border border-[#c89116] bg-[#fef6df] px-1.5 py-[1px] text-[8.5px] font-extrabold tracking-wider text-[#7a4b00] shadow-sm whitespace-nowrap">
-            VERIFIED
-          </span>
-        </div>
-      `;
-    }
-
-    function createLockedTileSvg(isActiveQuest, hasPartialScan) {
-      let tileBg = 'bg-[#f1f3f6] border-[#e5e9ef]';
-      let iconColor = 'text-[#8c96a6]';
-
-      if (hasPartialScan) {
-        tileBg = 'bg-[#e6f4f0] border-[#00573F]/30';
-        iconColor = 'text-[#00573F]';
-      } else if (isActiveQuest) {
-        tileBg = 'bg-[#fdf1f2] border-[#f2cfd3] active-quest-tile';
-        iconColor = 'text-[#7B1113]';
-      }
-
-      return `
-        <div class="flex h-[78px] w-[78px] items-center justify-center rounded-2xl border ${tileBg} transition-transform group-hover:scale-[1.03] group-active:scale-95">
-          <svg class="h-7 w-7 ${iconColor}" viewBox="0 0 24 24" fill="currentColor">
-            <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd" />
-          </svg>
-        </div>
-      `;
-    }
-
-    function renderStampGrid() {
-      const grid = document.getElementById('stampGrid');
-      grid.innerHTML = '';
-
-      const firstIncomplete = appState.stamps.find(s => !Boolean(squadState.progress[s.id]?.completed));
-
-      appState.stamps.forEach((stamp) => {
-        const prog = squadState.progress[stamp.id] || {
-          memberScans: 0,
-          completed: false,
-          placementLabel: null,
-          pointsEarned: 0
-        };
-        const isCollected = Boolean(prog.completed);
-        const hasPartial = !isCollected && prog.memberScans > 0;
-        const isActive = !isCollected && firstIncomplete && firstIncomplete.id === stamp.id;
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.onclick = () => openStampModal(stamp.id);
-        btn.className = 'group flex flex-col items-center text-center focus:outline-none';
-
-        let visualHtml = '';
-        let subtitleHtml = '';
-
-        if (isCollected) {
-          const placeBadge = normalizePlacementLabel(prog.placementLabel, Number(prog.pointsEarned));
-          const earnedPts = getPlacementPoints(placeBadge);
-          visualHtml = createVerifiedStampSvg('h-[78px] w-[78px]');
-          subtitleHtml = `
-            <span class="mt-0.5 block text-[9px] font-extrabold tracking-tight text-[#00573F] uppercase">
-              ${placeBadge} (+${earnedPts})
-            </span>
-          `;
-        } else {
-          visualHtml = createLockedTileSvg(isActive, hasPartial);
-          if (hasPartial) {
-            subtitleHtml = `<span class="mt-0.5 block text-[9.5px] font-extrabold leading-tight text-[#00573F]">1/2 Scanned</span>`;
-          } else if (isActive) {
-            subtitleHtml = `<span class="mt-0.5 block text-[9.5px] font-bold leading-tight text-[#7B1113]">0/2 &bull; Next Stop</span>`;
-          } else {
-            subtitleHtml = `<span class="mt-0.5 block text-[10px] font-medium text-slate-400">0/2 &bull; Tap to scan</span>`;
-          }
-        }
-
-        btn.innerHTML = `
-          ${visualHtml}
-          <span class="mt-1.5 block text-xs font-bold leading-tight text-slate-800 group-hover:text-[#7B1113] transition-colors">
-            ${stamp.name}
-          </span>
-          ${subtitleHtml}
-        `;
-
-        grid.appendChild(btn);
-      });
-    }
-
-    function renderRewardCard() {
-      const { total, collectedCount } = getPassportMetrics();
-      const allCollected = collectedCount === total;
-
-      const statusLabel = document.getElementById('rewardStatusLabel');
-      const subtitle = document.getElementById('rewardSubtitle');
-      const extras = document.getElementById('rewardCardExtras');
-      const qrBadge = document.getElementById('rewardQrBadge');
-      const rewardCard = document.getElementById('rewardCard');
-
-      if (allCollected) {
-        const claimText = squadState.voucherClaimed ? 'CLAIMED AT USC HUB' : 'READY TO CLAIM';
-        const claimStyle = squadState.voucherClaimed
-          ? 'bg-[#e6f4f0] text-[#00573F] border-[#00573F]/25'
-          : 'bg-[#fef6df] text-[#9a6700] border-[#f7e6ba]';
-
-        rewardCard.className = 'rounded-2xl border-[1.5px] border-solid border-[#c89116] bg-gradient-to-r from-[#fffdf7] to-[#fef6df] p-4 shadow-card transition-all';
-        statusLabel.className = 'flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide text-[#00573F] uppercase';
-        statusLabel.innerHTML = `
-          <svg class="h-4 w-4 text-[#00573F] shrink-0" viewBox="0 0 24 24" fill="currentColor">
-            <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
-          </svg>
-          <span>ALL 11 STAMPS COMPLETE!</span>
-        `;
-        subtitle.textContent = 'Show this QR pass at the USC Hub to claim your welcome pack & coffee.';
-        extras.innerHTML = `
-          <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide uppercase ${claimStyle}">
-            ${claimText}
-          </span>
-          <button
-            type="button"
-            onclick="openRewardModal()"
-            class="inline-flex items-center gap-1 rounded-full bg-[#7B1113] px-3 py-1 text-[11px] font-bold text-white shadow-sm transition hover:bg-[#5e0b0d] active:scale-95"
-          >
-            <span>Open QR Voucher &rarr;</span>
-          </button>
-        `;
-        qrBadge.className = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#00573F] text-amber-200 shadow-sm transition-transform hover:scale-105 active:scale-95';
-      } else {
-        rewardCard.className = 'rounded-2xl border-[1.5px] border-dashed border-[#e8cfd2] bg-white p-4 shadow-sm transition-all';
-        statusLabel.className = 'flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-slate-500 uppercase';
-        statusLabel.innerHTML = `
-          <svg class="h-3.5 w-3.5 text-slate-500" viewBox="0 0 24 24" fill="currentColor">
-            <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd" />
-          </svg>
-          <span>LOCKED REWARD (${collectedCount}/${total} COLLECTED)</span>
-        `;
-        subtitle.textContent = 'Complete all 11 stamps to unlock your USC Hub QR voucher.';
-        extras.innerHTML = `
-          <button
-            type="button"
-            onclick="openRewardModal()"
-            class="inline-flex items-center gap-1 rounded-full bg-[#fdf2f3] px-3 py-1 text-[11px] font-bold text-[#7B1113] border border-[#f2cfd3] hover:bg-[#fce4e6]"
-          >
-            <span>View Reward Progress</span>
-          </button>
-        `;
-        qrBadge.className = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fcecee] text-[#7B1113] transition-transform hover:scale-105 active:scale-95';
-      }
-    }
-
-    function openStampModal(stampId) {
-      const stamp = appState.stamps.find(s => s.id === stampId);
-      if (!stamp) return;
-
-      appState.selectedStampId = stampId;
-      const prog = getLandmarkProgress(stamp.id);
-
-      const preview = document.getElementById('modalStampPreview');
-      const zoneLabel = document.getElementById('modalZoneLabel');
-      const pointsBadge = document.getElementById('modalPointsBadge');
-      const hintText = document.getElementById('modalHintText');
-      const scanProgressBar = document.getElementById('modalScanProgressBar');
-      const actions = document.getElementById('modalActions');
-
-      zoneLabel.textContent = `${stamp.zone.toUpperCase()} • ${stamp.qrValue}`;
-      hintText.textContent = stamp.hint;
-
-      if (prog.completed) {
-        const placeLabel = normalizePlacementLabel(prog.placementLabel, Number(prog.pointsEarned));
-        const earnedPts = getPlacementPoints(placeLabel);
-        pointsBadge.textContent = `${placeLabel} (+${earnedPts} PTS)`;
-        scanProgressBar.textContent = `Squad Scans: ${prog.memberScans} / 2 • ${placeLabel} (+${earnedPts} PTS)`;
-
-        preview.innerHTML = `
-          ${createVerifiedStampSvg('h-16 w-16 shrink-0')}
-          <div>
-            <span class="inline-flex items-center gap-1 rounded-full bg-[#e6f4f0] px-2.5 py-0.5 text-[11px] font-bold text-[#00573F]">
-              ${placeLabel} (+${earnedPts} PTS)
-            </span>
-            <h3 class="mt-1 text-base font-extrabold text-slate-900">${stamp.fullName}</h3>
-            <p class="text-xs font-semibold text-[#7B1113]">QR Verified: ${stamp.qrValue}</p>
-          </div>
-        `;
-
-        actions.innerHTML = `
-          <button
-            type="button"
-            onclick="closeStampModal()"
-            class="w-full rounded-xl bg-[#00573F] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#006e50] active:scale-[0.99]"
-          >
-            Back to Passport
-          </button>
-        `;
-      } else {
-        pointsBadge.textContent = 'UP TO +150 PTS';
-        scanProgressBar.textContent = `Squad Scans: ${prog.memberScans} / 2 • Placement assigned on completion`;
-
-        preview.innerHTML = `
-          <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border bg-[#fdf1f2] border-[#f2cfd3]">
-            <svg class="h-7 w-7 text-[#7B1113]" viewBox="0 0 24 24" fill="currentColor">
-              <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd" />
-            </svg>
-          </div>
-          <div>
-            <span class="inline-flex items-center gap-1 rounded-full bg-[#fcecee] px-2.5 py-0.5 text-[11px] font-bold text-[#7B1113]">
-              ${prog.memberScans}/2 PAX SCANNED
-            </span>
-            <h3 class="mt-1 text-base font-extrabold text-slate-900">${stamp.fullName}</h3>
-            <p class="text-xs text-slate-500">Both <strong class="text-slate-700">2 pax</strong> must scan to unlock stamp</p>
-          </div>
-        `;
-
-        actions.innerHTML = `
-          <button
-            type="button"
-            onclick="launchScannerForSelectedStamp()"
-            class="w-full rounded-xl bg-[#7B1113] py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#5e0b0d] active:scale-[0.99]"
-          >
-            Scan Landmark QR (${prog.memberScans}/2)
-          </button>
-          <button
-            type="button"
-            onclick="closeStampModal()"
-            class="w-full rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
-          >
-            Close
-          </button>
-        `;
-      }
-
-      const backdrop = document.getElementById('stampModalBackdrop');
-      backdrop.classList.remove('hidden');
-      backdrop.classList.add('flex');
-    }
-
-    function closeStampModal() {
-      const backdrop = document.getElementById('stampModalBackdrop');
-      backdrop.classList.add('hidden');
-      backdrop.classList.remove('flex');
-    }
-
-    function launchScannerForSelectedStamp() {
-      const id = appState.selectedStampId;
-      closeStampModal();
-      if (id) {
-        openScanner(id);
-      }
-    }
-
-    // Central floating button opens scanner for the next incomplete checkpoint
-    function openQuickScanner() {
-      const nextStop = appState.stamps.find(s => !Boolean(squadState.progress[s.id]?.completed)) || appState.stamps[0];
-      if (nextStop) {
-        openScanner(nextStop.id);
-      }
-    }
-
-    function openScanner(landmarkId) {
-      activeLandmark = appState.stamps.find(l => l.id === landmarkId);
-      if (!activeLandmark) return;
-
-      const prog = getLandmarkProgress(landmarkId);
-      scanCooldown = false;
-
-      document.getElementById('modalTitle').innerText = `Check In: ${activeLandmark.name}`;
-      document.getElementById('modalCounter').innerText = `Members Scanned: ${prog.memberScans} / 2`;
-      document.getElementById('result').innerHTML = '';
-
-      const modal = document.getElementById('scanModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      if (scanner) {
-        scanner.clear().catch(() => {});
-        scanner = null;
-      }
-
-      if (typeof Html5QrcodeScanner !== 'undefined') {
-        scanner = new Html5QrcodeScanner('reader', {
-          qrbox: { width: 240, height: 240 },
-          fps: 20,
-          videoConstraints: { facingMode: 'environment' }
+          return `STAMPED! ${landmark.name} — ${reward.label} (+${reward.points} pts)!`;
         });
-        scanner.render(onScanSuccess, onScanError);
-      } else {
-        document.getElementById('result').innerHTML =
-          `<p class="text-[#7B1113]">Scanner library unavailable. Use Simulate QR Scan below.</p>`;
-      }
-    }
 
-    async function onScanSuccess(decodedText) {
-      if (scanCooldown || !activeLandmark) return;
-
-      const trimmed = (decodedText || '').trim();
-      const resultEl = document.getElementById('result');
-
-      if (trimmed !== activeLandmark.qrValue) {
-        resultEl.innerHTML = `
-          <p class="text-[#7B1113]">Wrong QR! Expected <code>${activeLandmark.qrValue}</code>, scanned: ${trimmed}</p>
-        `;
+        if (feedbackEl) {
+          feedbackEl.className = "text-xs font-bold text-center text-emerald-700";
+          feedbackEl.textContent = resultMessage;
+        }
+        showToast(resultMessage);
         return;
-      }
-
-      scanCooldown = true;
-      const targetLandmark = activeLandmark;
-
-      try {
-        const outcome = await recordLandmarkScanTransaction(targetLandmark);
-
-        if (outcome.status === 'DUPLICATE_MEMBER') {
-          resultEl.innerHTML = `
-            <p class="text-[#9a6700]">${outcome.memberLabel} already scanned ${targetLandmark.name} (${outcome.uniqueScans}/2). Pass to teammate!</p>
-          `;
-          setTimeout(() => { scanCooldown = false; }, 1800);
-          return;
-        }
-
-        if (outcome.status === 'ALREADY_COMPLETED') {
-          resultEl.innerHTML = `
-            <p class="text-[#00573F]">${targetLandmark.name} already unlocked (${outcome.placement}, +${outcome.pointsEarned} pts)!</p>
-          `;
-          if (scanner) {
-            scanner.clear().catch(() => {});
-            scanner = null;
-          }
-          setTimeout(() => {
-            closeScanModal();
-            scanCooldown = false;
-          }, 1200);
-          return;
-        }
-
-        if (outcome.status === 'COMPLETED') {
-          resultEl.innerHTML = `
-            <p class="text-[#00573F]">${outcome.placement}! ${targetLandmark.name} Unlocked (+${outcome.pointsEarned} pts)!</p>
-          `;
-          if (scanner) {
-            scanner.clear().catch(() => {});
-            scanner = null;
-          }
-          setTimeout(() => {
-            closeScanModal();
-            scanCooldown = false;
-            const { collectedCount, total } = getPassportMetrics();
-            if (collectedCount === total) {
-              showToast('All 11 stamps complete! Ready to claim at USC Hub!', 'gold');
-            } else {
-              showToast(`${targetLandmark.name}: ${outcome.placement} (+${outcome.pointsEarned} pts)!`);
-            }
-          }, 1350);
-        } else {
-          document.getElementById('modalCounter').innerText =
-            `Members Scanned: ${outcome.uniqueScans} / 2`;
-          resultEl.innerHTML = `
-            <p class="text-[#00573F]">Scan ${outcome.uniqueScans}/2 by ${outcome.memberLabel} recorded! Waiting for teammate.</p>
-          `;
-          setTimeout(() => { scanCooldown = false; }, 1800);
-        }
       } catch (err) {
-        console.warn('Scan transaction error:', err);
-        resultEl.innerHTML = `<p class="text-[#7B1113]">Could not record scan. Check connection or Firestore rules.</p>`;
-        scanCooldown = false;
+        console.warn("Firestore transaction fallback:", err);
       }
     }
 
-    function onScanError(_err) {
-      // Quiet during continuous camera scanning
+    const all = readOfflineGroups();
+    const g = ensureLocalGroupDoc(groupCode, passportState.groupName, memberId);
+    g.landmarks = g.landmarks || {};
+    const lmEntry = g.landmarks[landmark.id] || { scannedBy: {} };
+    lmEntry.scannedBy = lmEntry.scannedBy || {};
+
+    if (lmEntry.completed) {
+      const msg = `${landmark.name} is already stamped!`;
+      if (feedbackEl) feedbackEl.textContent = msg;
+      showToast(msg);
+      return;
     }
 
-    function simulateValidScan() {
-      if (!activeLandmark) return;
-      onScanSuccess(activeLandmark.qrValue);
+    if (lmEntry.scannedBy[memberId]) {
+      const msg = `1/2 scan already recorded for ${landmark.name}.`;
+      if (feedbackEl) feedbackEl.textContent = msg;
+      showToast(msg);
+      return;
     }
 
-    function closeScanModal() {
-      if (scanner) {
-        scanner.clear().catch(() => {});
-        scanner = null;
+    lmEntry.scannedBy[memberId] = { scannedAt: new Date().toISOString() };
+    const count = Object.keys(lmEntry.scannedBy).length;
+
+    let msg = "";
+    if (count < 2) {
+      lmEntry.scanCount = count;
+      lmEntry.completed = false;
+      msg = `1/2 scan recorded for ${landmark.name}. Scan once more to complete stamp!`;
+    } else {
+      const reward = getPlacementReward(0);
+      lmEntry.scanCount = 2;
+      lmEntry.completed = true;
+      lmEntry.place = reward.place;
+      lmEntry.placeLabel = reward.label;
+      lmEntry.pointsEarned = reward.points;
+      g.points = Number(g.points || 0) + reward.points;
+      msg = `STAMPED! ${landmark.name} — ${reward.label} (+${reward.points} pts)!`;
+    }
+
+    g.landmarks[landmark.id] = lmEntry;
+    all[groupCode] = g;
+    writeOfflineGroups(all);
+    passportState.groupDoc = { ...g };
+    passportState.leaderboardRows = Object.values(all).sort((a, b) => (b.points || 0) - (a.points || 0));
+    renderPassportGrid();
+    renderLeaderboard();
+
+    if (feedbackEl) {
+      feedbackEl.className = "text-xs font-bold text-center text-emerald-700";
+      feedbackEl.textContent = msg;
+    }
+    showToast(msg);
+  }
+
+  async function adminResetAllData() {
+    if (isCloudConnected && db) {
+      const groupsSnap = await getDocs(collection(db, "groups"));
+      const arrivalsSnap = await getDocs(collection(db, "checkpointArrivals"));
+      const refsToDelete = [];
+      groupsSnap.forEach((d) => refsToDelete.push(d.ref));
+      arrivalsSnap.forEach((d) => refsToDelete.push(d.ref));
+
+      for (let i = 0; i < refsToDelete.length; i += 500) {
+        const batch = writeBatch(db);
+        refsToDelete.slice(i, i + 500).forEach((ref) => batch.delete(ref));
+        await batch.commit();
       }
-      const modal = document.getElementById('scanModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      activeLandmark = null;
-      scanCooldown = false;
     }
 
-    async function toggleVoucherClaimed() {
-      const nextClaimed = !squadState.voucherClaimed;
-      squadState.voucherClaimed = nextClaimed;
-      persistSquadState();
-      renderAll();
-      openRewardModal();
+    localStorage.clear();
+    location.reload();
+  }
 
-      try {
-        await updateDoc(doc(db, 'groups', squadState.groupCode), {
-          voucherClaimed: nextClaimed
-        });
-      } catch (_err) {
-        // Offline cache reconciles when back online
-      }
+  window.adminResetAllData = adminResetAllData;
 
-      showToast(
-        nextClaimed
-          ? 'Voucher marked as CLAIMED AT USC HUB.'
-          : 'Voucher status set back to READY TO CLAIM.',
-        nextClaimed ? 'success' : 'gold'
-      );
-    }
-
-    function openRewardModal() {
-      const { total, collectedCount, totalPoints } = getPassportMetrics();
-      const allCollected = collectedCount === total;
-      const showVoucher = allCollected || appState.previewVoucherOverride;
-
-      const tag = document.getElementById('rewardModalTag');
-      const body = document.getElementById('rewardModalBody');
-
-      if (showVoucher) {
-        const statusBadgeText = squadState.voucherClaimed ? 'CLAIMED AT USC HUB' : 'READY TO CLAIM';
-        const statusBadgeClass = squadState.voucherClaimed
-          ? 'bg-[#e6f4f0] text-[#00573F] border-[#00573F]/25'
-          : 'bg-[#fef6df] text-[#9a6700] border-[#f7e6ba]';
-
-        tag.className = `inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold uppercase ${statusBadgeClass}`;
-        tag.textContent = allCollected ? `ALL 11 STAMPS COMPLETE! • ${statusBadgeText}` : `VOUCHER PREVIEW • ${statusBadgeText}`;
-
-        body.innerHTML = `
-          <div class="rounded-2xl border border-[#ebd7b0] bg-[#fffdf8] p-4 text-center">
-            <div class="flex items-center justify-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-[#9a6700]">${squadState.teamName} • 2 Pax</span>
-              <span class="rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-[#7B1113] border border-[#f3e4e2]">${totalPoints} PTS</span>
-            </div>
-            <p class="mt-1 text-xs text-slate-600">Present this QR pass at the <strong>USC Hub</strong> to claim your welcome pack &amp; coffee.</p>
-
-            <div class="mx-auto my-3.5 flex h-40 w-40 items-center justify-center rounded-2xl border-2 border-[#7B1113]/20 bg-white p-2.5 shadow-inner">
-              <svg class="h-full w-full text-[#5e0b0d]" viewBox="0 0 100 100" fill="currentColor">
-                <rect x="4" y="4" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6" />
-                <rect x="12" y="12" width="10" height="10" rx="1.5" />
-                <rect x="70" y="4" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6" />
-                <rect x="78" y="12" width="10" height="10" rx="1.5" />
-                <rect x="4" y="70" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6" />
-                <rect x="12" y="78" width="10" height="10" rx="1.5" />
-                <rect x="38" y="8" width="6" height="6" />
-                <rect x="50" y="8" width="6" height="12" />
-                <rect x="38" y="20" width="12" height="6" />
-                <rect x="8" y="38" width="12" height="6" />
-                <rect x="26" y="38" width="6" height="12" />
-                <rect x="38" y="38" width="14" height="14" rx="2" />
-                <rect x="58" y="38" width="8" height="6" />
-                <rect x="74" y="38" width="18" height="6" />
-                <rect x="84" y="48" width="8" height="12" />
-                <rect x="38" y="58" width="8" height="10" />
-                <rect x="52" y="58" width="16" height="6" />
-                <rect x="72" y="68" width="8" height="8" />
-                <rect x="40" y="74" width="10" height="8" />
-                <rect x="56" y="74" width="8" height="18" />
-                <rect x="70" y="84" width="22" height="8" />
-                <rect x="38" y="88" width="12" height="6" />
-              </svg>
-            </div>
-
-            <div class="inline-block rounded-lg bg-[#fcecee] px-3 py-1 font-mono text-xs font-extrabold tracking-widest text-[#7B1113]">
-              UPV-CQ26-${squadState.groupCode}-USC
-            </div>
-            <p class="mt-2 text-[11px] font-semibold text-slate-600">Status: <span class="text-[#00573F]">${statusBadgeText}</span></p>
-          </div>
-
-          <div class="mt-3.5 flex flex-col gap-2">
-            <button
-              type="button"
-              onclick="toggleVoucherClaimed()"
-              class="w-full rounded-xl ${
-                squadState.voucherClaimed
-                  ? 'bg-amber-700 hover:bg-amber-800'
-                  : 'bg-[#00573F] hover:bg-[#006e50]'
-              } py-3 text-xs sm:text-sm font-bold text-white shadow-sm transition active:scale-[0.99]"
-            >
-              ${squadState.voucherClaimed ? 'Mark as READY TO CLAIM' : 'Mark as CLAIMED AT USC HUB'}
-            </button>
-            ${
-              !allCollected
-                ? `<button type="button" onclick="toggleVoucherPreview(false)" class="w-full rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">Exit Voucher Preview</button>`
-                : ''
-            }
-            <button
-              type="button"
-              onclick="closeRewardModal()"
-              class="w-full rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
-            >
-              Done
-            </button>
-          </div>
-        `;
-      } else {
-        tag.className = 'inline-flex items-center gap-1 rounded-full bg-[#fcecee] px-2.5 py-0.5 text-[11px] font-bold text-[#7B1113]';
-        tag.textContent = `LOCKED REWARD (${collectedCount}/${total} COLLECTED)`;
-
-        const remaining = total - collectedCount;
-        const pct = Math.round((collectedCount / total) * 100);
-
-        body.innerHTML = `
-          <div class="rounded-2xl bg-[#fcf6f5] p-4 border border-[#f3e4e2]">
-            <div class="flex items-center justify-between text-xs font-bold text-slate-800">
-              <span>Passport Progress</span>
-              <span class="text-[#7B1113]">${collectedCount} of ${total} Stamps (${pct}%)</span>
-            </div>
-            <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#f3d8db]">
-              <div class="h-full rounded-full bg-[#7B1113]" style="width: ${pct}%;"></div>
-            </div>
-            <p class="mt-2.5 text-xs leading-relaxed text-slate-600">
-              Collect <strong class="text-slate-900">${remaining} more ${remaining === 1 ? 'stamp' : 'stamps'}</strong> across UPV Miagao checkpoints to unlock your QR voucher for the <strong>UPV Welcome Kit &amp; Free Iced Coffee</strong>.
-            </p>
-          </div>
-
-          <div class="mt-4 flex flex-col gap-2.5">
-            <button
-              type="button"
-              onclick="toggleVoucherPreview(true)"
-              class="w-full rounded-xl bg-[#7B1113] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#5e0b0d] active:scale-[0.99]"
-            >
-              Preview Unlocked Voucher
-            </button>
-            <button
-              type="button"
-              onclick="closeRewardModal()"
-              class="w-full rounded-xl border border-slate-200 bg-white py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
-            >
-              Keep Exploring
-            </button>
-          </div>
-        `;
-      }
-
-      const backdrop = document.getElementById('rewardModalBackdrop');
-      backdrop.classList.remove('hidden');
-      backdrop.classList.add('flex');
-    }
-
-    function toggleVoucherPreview(enable) {
-      appState.previewVoucherOverride = enable;
-      openRewardModal();
-    }
-
-    function closeRewardModal() {
-      const backdrop = document.getElementById('rewardModalBackdrop');
-      backdrop.classList.add('hidden');
-      backdrop.classList.remove('flex');
-    }
-
-    function openGroupModal() {
-      const input = document.getElementById('groupNameInput');
-      const preview = document.getElementById('previewGroupCode');
-      input.value = squadState.teamName;
-      preview.textContent = toGroupCode(squadState.teamName);
-
-      input.oninput = () => {
-        const raw = input.value.trim();
-        preview.textContent = raw === 'ADMIN-RESET-2026' ? 'ADMIN-RESET-2026' : toGroupCode(raw);
-      };
-
-      const backdrop = document.getElementById('groupModalBackdrop');
-      backdrop.classList.remove('hidden');
-      backdrop.classList.add('flex');
-    }
-
-    function closeGroupModal() {
-      const backdrop = document.getElementById('groupModalBackdrop');
-      backdrop.classList.add('hidden');
-      backdrop.classList.remove('flex');
-    }
-
-    async function handleGroupSubmit() {
-      const val = (document.getElementById('groupNameInput').value || '').trim();
-      closeGroupModal();
-
-      // Secret organizer reset phrase (uses custom modal instead of browser confirm())
-      if (val === 'ADMIN-RESET-2026') {
-        openResetConfirmModal();
-        return;
-      }
-
-      await createOrJoinGroupByName(val);
-    }
-
-    function openResetConfirmModal() {
-      const modal = document.getElementById('resetConfirmModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeResetConfirmModal() {
-      const modal = document.getElementById('resetConfirmModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function executeAdminReset() {
-      const btn = document.getElementById('confirmResetBtn');
-      btn.disabled = true;
-      btn.textContent = 'Wiping Firestore Collections...';
-      try {
+  async function bindSquadSession(rawGroupName) {
+    const trimmed = String(rawGroupName || "").trim();
+    if (trimmed === "ADMIN-RESET-2026") {
+      if (confirm("Reset ALL groups and checkpoint arrivals for a new orientation batch?")) {
         await adminResetAllData();
-      } catch (err) {
-        console.error('Admin reset failed:', err);
-        btn.disabled = false;
-        btn.textContent = 'Yes, Wipe & Restart Database';
-        closeResetConfirmModal();
-        showToast('Could not reset Firestore. Check connection/rules.', 'gold');
       }
+      return;
     }
 
-    function openLeaderboardModal() {
-      renderLeaderboardList();
-      const backdrop = document.getElementById('leaderboardModalBackdrop');
-      backdrop.classList.remove('hidden');
-      backdrop.classList.add('flex');
+    const groupCode = toGroupCode(trimmed || passportState.groupName || "TEAM-ISKOLAR");
+    const displayName = trimmed || passportState.groupName || "Team Iskolar";
+    const memberId = getOrCreateMemberId(groupCode);
+
+    passportState.groupCode = groupCode;
+    passportState.groupName = displayName;
+    passportState.memberId = memberId;
+
+    localStorage.setItem(LOCAL_GROUP_KEY, groupCode);
+
+    if (unsubscribeGroup) {
+      unsubscribeGroup();
+      unsubscribeGroup = null;
     }
 
-    function closeLeaderboardModal() {
-      const backdrop = document.getElementById('leaderboardModalBackdrop');
-      backdrop.classList.add('hidden');
-      backdrop.classList.remove('flex');
-    }
+    const localDoc = ensureLocalGroupDoc(groupCode, displayName, memberId);
+    passportState.groupDoc = { ...localDoc };
+    renderPassportGrid();
 
-    function renderLeaderboardList() {
-      const { collectedCount, totalPoints } = getPassportMetrics();
-      const container = document.getElementById('leaderboardList');
-
-      const userEntry = {
-        groupCode: squadState.groupCode,
-        name: `${squadState.teamName} (You)`,
-        basePoints: totalPoints,
-        stamps: collectedCount,
-        isUser: true
-      };
-
-      const others = leaderboardGroups
-        .filter(g => g.groupCode !== squadState.groupCode)
-        .map(g => ({ ...g, isUser: false }));
-
-      const allTeams = [userEntry, ...others].sort((a, b) => b.basePoints - a.basePoints);
-      container.innerHTML = '';
-
-      allTeams.forEach((team, index) => {
-        const rank = index + 1;
-        const isUser = Boolean(team.isUser);
-        const card = document.createElement('div');
-        card.className = `flex items-center justify-between gap-3 rounded-xl p-3 border ${
-          isUser
-            ? 'bg-[#fdf2f3] border-[#7B1113]/30 ring-1 ring-[#7B1113]/15'
-            : 'bg-[#fcfaf9] border-slate-100'
-        }`;
-
-        let rankBadge = `<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-extrabold text-slate-700">#${rank}</span>`;
-        if (rank === 1) {
-          rankBadge = `<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#fef6df] text-xs font-extrabold text-[#9a6700] border border-[#f7e6ba]">1</span>`;
-        } else if (rank === 2) {
-          rankBadge = `<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-extrabold text-slate-600 border border-slate-300">2</span>`;
-        } else if (rank === 3) {
-          rankBadge = `<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-100/70 text-xs font-extrabold text-amber-800 border border-amber-200">3</span>`;
-        }
-
-        card.innerHTML = `
-          <div class="flex items-center gap-3 min-w-0">
-            ${rankBadge}
-            <div class="min-w-0">
-              <p class="truncate text-xs sm:text-sm font-bold ${isUser ? 'text-[#7B1113]' : 'text-slate-900'}">${team.name}</p>
-              <p class="text-[11px] text-slate-500">2 Pax Squad &bull; ${team.stamps}/11 Stamps</p>
-            </div>
-          </div>
-          <div class="text-right shrink-0">
-            <span class="block text-xs sm:text-sm font-extrabold text-slate-900">${team.basePoints}</span>
-            <span class="block text-[10px] font-semibold text-slate-400">PTS</span>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function handleExternalModuleLink(moduleName) {
-      showToast(`${moduleName} module is integrated from the companion team build.`, 'gold');
-    }
-
-    function handleBackdropClick(event, backdropId) {
-      if (event.target.id === backdropId) {
-        if (backdropId === 'stampModalBackdrop') closeStampModal();
-        if (backdropId === 'scanModal') closeScanModal();
-        if (backdropId === 'rewardModalBackdrop') closeRewardModal();
-        if (backdropId === 'groupModalBackdrop') closeGroupModal();
-        if (backdropId === 'resetConfirmModal') closeResetConfirmModal();
-        if (backdropId === 'leaderboardModalBackdrop') closeLeaderboardModal();
-      }
-    }
-
-    function renderAll() {
-      renderSummaryCard();
-      renderStampGrid();
-      renderRewardCard();
-    }
-
-    // Expose handlers for inline HTML event attributes
-    Object.assign(window, {
-      hideToast,
-      openStampModal,
-      closeStampModal,
-      launchScannerForSelectedStamp,
-      openQuickScanner,
-      openScanner,
-      simulateValidScan,
-      closeScanModal,
-      openRewardModal,
-      closeRewardModal,
-      toggleVoucherPreview,
-      toggleVoucherClaimed,
-      openGroupModal,
-      closeGroupModal,
-      handleGroupSubmit,
-      openResetConfirmModal,
-      closeResetConfirmModal,
-      executeAdminReset,
-      openLeaderboardModal,
-      closeLeaderboardModal,
-      handleExternalModuleLink,
-      handleBackdropClick
-    });
-
-    // Initialize Firebase Anonymous Auth & real-time group subscription on load
-    document.addEventListener('DOMContentLoaded', async () => {
-      renderAll();
-
-      onAuthStateChanged(auth, (user) => {
-        if (user && user.uid) {
-          currentMemberId = user.uid;
-        }
-      });
-
+    if (isCloudConnected && db) {
       try {
-        const cred = await signInAnonymously(auth);
-        if (cred?.user?.uid) {
-          currentMemberId = cred.user.uid;
+        const groupRef = doc(db, "groups", groupCode);
+        const existingSnap = await getDoc(groupRef);
+        if (!existingSnap.exists()) {
+          await setDoc(groupRef, {
+            groupCode,
+            groupName: displayName,
+            points: 0,
+            members: [memberId],
+            landmarks: {},
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        } else {
+          const existingData = existingSnap.data();
+          const members = Array.isArray(existingData.members) ? existingData.members : [];
+          if (!members.includes(memberId)) {
+            await setDoc(
+              groupRef,
+              {
+                members: [...members, memberId],
+                updatedAt: serverTimestamp()
+              },
+              { merge: true }
+            );
+          }
         }
-        subscribeToLeaderboard();
-        await createOrJoinGroupByName(squadState.teamName);
+
+        unsubscribeGroup = onSnapshot(groupRef, (snap) => {
+          if (snap.exists()) {
+            passportState.groupDoc = snap.data();
+            renderPassportGrid();
+          }
+        });
       } catch (err) {
-        console.warn('Anonymous auth fallback:', err);
-        appState.isOnlineSync = false;
-        appState.syncLabel = 'Offline / Local Mode';
-        renderSummaryCard();
+        console.warn("Squad cloud bind fallback:", err);
+        updateSyncPill(false);
+      }
+    }
+  }
+
+  async function initFirebaseSafely() {
+    try {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = initializeFirestore(app, {
+        localCache: persistentLocalCache({
+          tabManager: persistentMultipleTabManager()
+        })
+      });
+
+      await signInAnonymously(auth);
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          currentUid = user.uid;
+          updateSyncPill(true);
+          attachCloudListeners();
+          bindSquadSession(passportState.groupName);
+        }
+      });
+    } catch (err) {
+      console.warn("Firebase unavailable, running in offline/local mode:", err);
+      updateSyncPill(false);
+      bindSquadSession(passportState.groupName);
+    }
+  }
+
+  function attachCloudListeners() {
+    if (!db) return;
+
+    if (unsubscribeArrivals) unsubscribeArrivals();
+    unsubscribeArrivals = onSnapshot(collection(db, "checkpointArrivals"), (snapshot) => {
+      const map = {};
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        map[docSnap.id] = Array.isArray(data.finishedGroups) ? data.finishedGroups : [];
+      });
+      passportState.arrivalsByLandmark = map;
+      syncMapWithPassport();
+    });
+
+    if (unsubscribeLeaderboard) unsubscribeLeaderboard();
+    const lbQuery = query(collection(db, "groups"), orderBy("points", "desc"));
+    unsubscribeLeaderboard = onSnapshot(lbQuery, (snapshot) => {
+      const rows = [];
+      snapshot.forEach((docSnap) => rows.push(docSnap.data()));
+      passportState.leaderboardRows = rows;
+      renderLeaderboard();
+    });
+  }
+
+  function populateSimulatorDropdown() {
+    const select = document.getElementById("sim-landmark-select");
+    if (!select) return;
+    select.innerHTML = LANDMARKS.map(
+      (lm, idx) => `<option value="${lm.qrCode}">#${idx + 1} ${lm.name} (${lm.qrCode})</option>`
+    ).join("");
+  }
+
+  window.openQrScannerModal = async function (preferredLandmarkId = null) {
+    const modal = document.getElementById("qr-scanner-modal");
+    const feedback = document.getElementById("scanner-feedback");
+    const hint = document.getElementById("scanner-target-hint");
+    const select = document.getElementById("sim-landmark-select");
+
+    if (!modal) return;
+    if (feedback) feedback.textContent = "";
+
+    const matched = preferredLandmarkId ? LANDMARKS.find((l) => l.id === preferredLandmarkId) : null;
+    if (matched && select) {
+      select.value = matched.qrCode;
+    }
+    if (hint) {
+      hint.textContent = matched
+        ? `Target stop: ${matched.name} (${matched.qrCode})`
+        : "Point camera at any UPV CampusQuest landmark QR code";
+    }
+
+    modal.classList.remove("hidden");
+
+    if (window.Html5Qrcode && !isScannerRunning) {
+      try {
+        html5QrScanner = new window.Html5Qrcode("qr-reader");
+        await html5QrScanner.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 220, height: 220 } },
+          async (decodedText) => {
+            await processCheckpointScan(decodedText);
+          },
+          () => {}
+        );
+        isScannerRunning = true;
+      } catch {
+        if (feedback) {
+          feedback.textContent = "Camera unavailable on this device — use the Quick Test Simulator below.";
+        }
+      }
+    }
+  };
+
+  window.closeQrScannerModal = async function () {
+    const modal = document.getElementById("qr-scanner-modal");
+    if (html5QrScanner && isScannerRunning) {
+      try {
+        await html5QrScanner.stop();
+        await html5QrScanner.clear();
+      } catch {}
+      isScannerRunning = false;
+    }
+    if (modal) modal.classList.add("hidden");
+  };
+
+  window.runSimulatedScan = async function () {
+    const select = document.getElementById("sim-landmark-select");
+    if (!select || !select.value) return;
+    await processCheckpointScan(select.value);
+  };
+
+  window.openScannerForSelectedCheckpoint = function () {
+    const cp = Array.isArray(window.mapState?.checkpoints)
+      ? window.mapState.checkpoints[window.mapState.selectedId]
+      : null;
+    const matched = cp
+      ? LANDMARKS.find((l) => l.mapIndex === cp.id || l.name.toLowerCase() === cp.shortName.toLowerCase())
+      : null;
+    window.openQrScannerModal(matched ? matched.id : null);
+  };
+
+  window.openRewardModal = function () {
+    const completedCount = getCompletedStampsCount();
+    if (completedCount < LANDMARKS.length) {
+      renderRewardVoucherState(completedCount);
+      showToast(`Reward QR is locked (${completedCount}/${LANDMARKS.length} stamps completed).`);
+      return;
+    }
+
+    const modal = document.getElementById("reward-qr-modal");
+    const codeBox = document.getElementById("reward-voucher-code-box");
+    if (codeBox) {
+      codeBox.textContent = `UPV-CQ-REWARD-${passportState.groupCode}-11OF11`;
+    }
+    if (modal) modal.classList.remove("hidden");
+  };
+
+  window.closeRewardModal = function () {
+    const modal = document.getElementById("reward-qr-modal");
+    if (modal) modal.classList.add("hidden");
+  };
+
+  window.handlePassportGroupSubmit = async function () {
+    const input = document.getElementById("passport-group-input");
+    if (!input) return;
+    const val = input.value.trim();
+    if (!val) return;
+    await bindSquadSession(val);
+    input.value = "";
+    showToast(`Synced to squad: ${passportState.groupName}`);
+  };
+
+  window.syncSquadFromRegistration = async function (teamName) {
+    await bindSquadSession(teamName);
+  };
+
+  populateSimulatorDropdown();
+  renderPassportGrid();
+  renderLeaderboard();
+  initFirebaseSafely();
+</script>
+
+<script>
+  const mapCheckpoints = [
+    {
+      id: 0,
+      name: "JHS / SHS Building",
+      shortName: "JHS/SHS Bldg",
+      x: 160,
+      y: 58,
+      teamsFinishedBefore: 0,
+      earnedPoints: 0,
+      earnedPlaceLabel: null,
+      riddle: "Located near the Ybiernas St. & General Luna corner, where Grade 7–12 scholars have their homeroom classes.",
+      hint: "Northwest corner building next to the General Luna St. exit, housing Junior and Senior High School classrooms.",
+      unlocked: false
+    },
+    {
+      id: 1,
+      name: "Principal's Office",
+      shortName: "Principal's Office",
+      x: 160,
+      y: 72,
+      teamsFinishedBefore: 0,
+      earnedPoints: 0,
+      earnedPlaceLabel: null,
+      riddle: "Right beside the JHS/SHS wing where school leadership, visitor passes, and student permits are signed.",
+      hint: "Located in the extension wing directly east of the JHS/SHS Building along the northern walkway.",
+      unlocked: false
+    },
+    {
+      id: 2,
+      name: "Campus Canteen",
+      shortName: "Canteen",
+      x: 311,
+      y: 36,
+      teamsFinishedBefore: 0,
+      earnedPoints: 0,
+      earnedPlaceLabel: null,
+      riddle: "Hungry between classes or campus tours? Follow the aroma of fresh snacks along the northern Ybiernas St. walkway.",
+      hint: "Situated along the northern Ybiernas St. perimeter beside the Coop & Garage strip.",
+      unlocked: false
+    },
+    {
+      id: 3,
+      name: "Admin Office",
+      shortName: "Admin Office",
+      x: 583,
+      y: 233,
+      teamsFinishedBefore: 0,
+      earnedPoints: 0,
+      earnedPlaceLabel: null,
+      riddle: "Find the Administrative Services Building tucked northeast of the Main Building lawn.",
+      hint: "Administrative Services Building located northeast of the Main Building near Balay Ilonggo.",
+      unlocked: false
+    },
+    {
+      id: 4,
+      name: "The Oblation",
+      shortName: "Oblation",
+      x: 451,
+      y: 155,
+      teamsFinishedBefore: 0,
+      earnedPoints: 0,
+      earnedPlaceLabel: null,
+      riddle: "Arms stretched wide toward the Delgado St. entrance—the iconic symbol of selfless service and favorite visitor photo spot.",
+      hint: "Central plaza landmark directly in front of the Main Building facing the Delgado St. driveway.",
+      unlocked: false
+    },
+    {
+      id: 5,
+      name: "GCEB (Gelia Castillo Bldg)",
+      shortName: "GCEB",
+      x: 131,
+      y: 158,
+      teamsFinishedBefore: 0,
+      earnedPoints: 0,
+      earnedPlaceLabel: null,
+      riddle: "Standing parallel to General Luna St. right behind the western drop-off arc.",
+      hint: "Western perimeter academic building directly behind the General Luna St. drop-off area.",
+      unlocked: false
+    },
+    {
+      id: 6,
+      name: "Campus Gym",
+      shortName: "Gym",
+      x: 184,
+      y: 158,
+      teamsFinishedBefore: 0,
+      earnedPoints: 0,
+      earnedPlaceLabel: null,
+      riddle: "Where PE classes, indoor court games, and school assemblies echo across the west side of campus.",
+      hint: "Multi-purpose gymnasium complex located east of GCEB and north of the Auditorium.",
+      unlocked: false
+    },
+    {
+      id: 7,
+      name: "University Auditorium",
+      shortName: "Auditorium",
+      x: 159,
+      y: 246,
+      teamsFinishedBefore: 0,
+      earnedPoints: 0,
+      earnedPlaceLabel: null,
+      riddle: "The grand venue for student orientations, cultural shows, and campus events near Infante Ave.",
+      hint: "Southwest corner hall accessible from the Infante Ave. and General Luna St. intersection.",
+      unlocked: false
+    },
+    {
+      id: 8,
+      name: "Campus Museum",
+      shortName: "Museum",
+      x: 362,
+      y: 154,
+      teamsFinishedBefore: 0,
+      earnedPoints: 0,
+      earnedPlaceLabel: null,
+      riddle: "A must-visit stop for guests! Preserving Western Visayas culture, local history, and university archives.",
+      hint: "Located northwest of the Main Building in the heritage building cluster.",
+      unlocked: false
+    },
+    {
+      id: 9,
+      name: "Office of the Registrar",
+      shortName: "Registrar",
+      x: 539,
+      y: 234,
+      teamsFinishedBefore: 0,
+      earnedPoints: 0,
+      earnedPlaceLabel: null,
+      riddle: "Where official class records, enrollment forms, and student credentials are processed near the southern wing.",
+      hint: "Located along the southern edge of the Main Building near the Infante Ave. faculty parking area.",
+      unlocked: false
+    },
+    {
+      id: 10,
+      name: "HSU (Health Services Unit)",
+      shortName: "HSU",
+      x: 482,
+      y: 67,
+      teamsFinishedBefore: 0,
+      earnedPoints: 0,
+      earnedPlaceLabel: null,
+      riddle: "Need your incoming student medical clearance or first-aid assistance? Head to the eastern clinic wing.",
+      hint: "Campus clinic situated on the northeast side past Balay Ilonggo toward Delgado St.",
+      unlocked: false
+    }
+  ];
+
+  const mapState = {
+    checkpoints: mapCheckpoints,
+    selectedId: 4,
+    userPos: { x: 392, y: 176 },
+    mode: "quest"
+  };
+
+  function showRegistration() {
+    document.getElementById("homeScreen").classList.add("hidden");
+    document.getElementById("questScreen").classList.add("hidden");
+    document.getElementById("registrationScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function showHome() {
+    document.getElementById("registrationScreen").classList.add("hidden");
+    document.getElementById("questScreen").classList.add("hidden");
+    document.getElementById("homeScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function quickFill() {
+    document.getElementById("teamName").value = "Team Iskolar";
+    document.getElementById("participantType").value = "Incoming Grade 7 (JHS)";
+    document.getElementById("teamMembers").value = "4";
+    updateMemberRule();
+  }
+
+  function updateMemberRule() {
+    const members = document.getElementById("teamMembers").value;
+    const el = document.getElementById("memberCountText");
+    if (el) el.textContent = members;
+  }
+
+  function showQuestScreen() {
+    document.getElementById("homeScreen").classList.add("hidden");
+    document.getElementById("registrationScreen").classList.add("hidden");
+    document.getElementById("questScreen").classList.remove("hidden");
+
+    document.getElementById("mapDetailsPanel").classList.remove("hidden");
+    document.getElementById("mainBottomNav").classList.remove("hidden");
+    document.getElementById("directoryBackWrap").classList.add("hidden");
+    switchTab("campusMap");
+    setMapMode("quest");
+    window.scrollTo(0, 0);
+  }
+
+  async function startQuest(event) {
+    event.preventDefault();
+    const form = document.getElementById("teamForm");
+    if (!form.reportValidity()) return;
+    const teamNameInput = document.getElementById("teamName");
+    const teamName = teamNameInput ? teamNameInput.value.trim() : "Team Iskolar";
+    if (typeof window.syncSquadFromRegistration === "function") {
+      await window.syncSquadFromRegistration(teamName);
+    }
+    showQuestScreen();
+  }
+
+  function openMapDirectory() {
+    document.getElementById("homeScreen").classList.add("hidden");
+    document.getElementById("registrationScreen").classList.add("hidden");
+    document.getElementById("questScreen").classList.remove("hidden");
+
+    document.getElementById("mapDetailsPanel").classList.add("hidden");
+    document.getElementById("mainBottomNav").classList.add("hidden");
+    document.getElementById("directoryBackWrap").classList.remove("hidden");
+    switchTab("campusMap");
+    setMapMode("directory");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function backToTeamSetup() {
+    document.getElementById("questScreen").classList.add("hidden");
+    document.getElementById("homeScreen").classList.add("hidden");
+    document.getElementById("registrationScreen").classList.remove("hidden");
+
+    document.getElementById("mapDetailsPanel").classList.remove("hidden");
+    document.getElementById("mainBottomNav").classList.remove("hidden");
+    document.getElementById("directoryBackWrap").classList.add("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function switchTab(tab) {
+    const pages = {
+      campusMap: "campusMapPage",
+      passport: "passportPage",
+      leaderboard: "leaderboardPage"
+    };
+    if (!pages[tab]) return;
+
+    Object.values(pages).forEach((pageId) => {
+      document.getElementById(pageId).classList.add("hidden");
+    });
+    document.getElementById(pages[tab]).classList.remove("hidden");
+
+    document.querySelectorAll(".nav-item").forEach((button) => {
+      button.classList.remove("active");
+    });
+    const activeButton = document.querySelector(`.nav-item[onclick="switchTab('${tab}')"]`);
+    if (activeButton) activeButton.classList.add("active");
+  }
+
+  function scrollToRules() {
+    document.getElementById("rulesSection").scrollIntoView({ behavior: "smooth" });
+  }
+
+  window.addEventListener("scroll", () => {
+    const button = document.querySelector(".floating-scroll");
+    const rules = document.getElementById("rulesSection");
+    const home = document.getElementById("homeScreen");
+    if (!button || !rules || home.classList.contains("hidden")) return;
+    const rulesPosition = rules.getBoundingClientRect().top;
+    button.classList.toggle("hidden", rulesPosition <= window.innerHeight * 0.7);
+  });
+
+  function setMapMode(mode) {
+    mapState.mode = mode;
+    const quest = document.getElementById("panel-quest-mode");
+    const dir = document.getElementById("panel-directory-mode");
+    const qb = document.getElementById("mode-btn-quest");
+    const db = document.getElementById("mode-btn-directory");
+    if (!quest || !dir || !qb || !db) return;
+
+    quest.classList.toggle("hidden", mode === "directory");
+    dir.classList.toggle("hidden", mode !== "directory");
+
+    qb.className =
+      mode === "quest"
+        ? "px-3 py-1 rounded-full bg-maroon-800 text-white text-[11px] font-bold transition"
+        : "px-3 py-1 rounded-full text-maroon-800 hover:bg-maroon-50 text-[11px] font-bold transition";
+
+    db.className =
+      mode === "directory"
+        ? "px-3 py-1 rounded-full bg-maroon-800 text-white text-[11px] font-bold transition"
+        : "px-3 py-1 rounded-full text-maroon-800 hover:bg-maroon-50 text-[11px] font-bold transition";
+
+    updateMapDetails();
+  }
+
+  function renderMapPins() {
+    const layer = document.getElementById("map-pins-layer");
+    if (!layer) return;
+    layer.innerHTML = "";
+
+    mapState.checkpoints.forEach((cp) => {
+      const selected = cp.id === mapState.selectedId;
+      const color = cp.unlocked ? "#059669" : selected ? "#F59E0B" : "#7B1113";
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("transform", `translate(${cp.x}, ${cp.y - 16})`);
+      g.setAttribute("class", "cursor-pointer");
+      g.style.cursor = "pointer";
+      g.onclick = () => selectCheckpoint(cp.id);
+
+      g.innerHTML = `
+        ${selected && !cp.unlocked ? '<circle cx="0" cy="0" r="14" fill="#F59E0B" opacity=".3"/>' : ""}
+        <path d="M 0 11 C -7 3 -9 -2 -9 -6 A 9 9 0 1 1 9 -6 C 9 -2 7 3 0 11 Z" fill="${color}" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="0" y="-3.5" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="800">${cp.unlocked ? "✓" : cp.id + 1}</text>
+      `;
+      layer.appendChild(g);
+    });
+  }
+
+  function renderDirectoryChips() {
+    const box = document.getElementById("directory-chips");
+    if (!box) return;
+    box.innerHTML = mapState.checkpoints
+      .map(
+        (cp) => `
+          <button type="button" onclick="selectCheckpoint(${cp.id})" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${
+            cp.id === mapState.selectedId
+              ? "bg-maroon-800 text-white border-maroon-800"
+              : "bg-maroon-50/70 text-maroon-800 border-maroon-200 hover:bg-maroon-100"
+          }">${cp.shortName}</button>
+        `
+      )
+      .join("");
+  }
+
+  function selectCheckpoint(id) {
+    mapState.selectedId = id;
+    const hint = document.getElementById("clue-hint-box");
+    if (hint) hint.classList.add("hidden");
+    renderMapPins();
+    renderDirectoryChips();
+    updateMapDetails();
+  }
+
+  function updateMapDetails() {
+    const cp = mapState.checkpoints[mapState.selectedId];
+    if (!cp) return;
+
+    const dist = Math.max(8, Math.round(Math.hypot(cp.x - mapState.userPos.x, cp.y - mapState.userPos.y) * 0.95));
+    const set = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    set("clue-title", cp.name);
+    set("clue-riddle", `"${cp.riddle}"`);
+    set("clue-hint-text", cp.hint);
+    set("dir-title", cp.name);
+    set("dir-directions", cp.hint);
+
+    ["clue-distance-pill", "dir-distance-pill"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.innerHTML = `<i class="fa-solid fa-person-walking mr-1 text-maroon-800"></i>${dist}m away`;
       }
     });
-  </script>
+
+    const reward =
+      cp.teamsFinishedBefore === 0
+        ? { label: "1st Place", points: 150, badge: "🥇 1st Place" }
+        : cp.teamsFinishedBefore === 1
+          ? { label: "2nd Place", points: 125, badge: "🥈 2nd Place" }
+          : cp.teamsFinishedBefore === 2
+            ? { label: "3rd Place", points: 100, badge: "🥉 3rd Place" }
+            : { label: "4th+ Place", points: 75, badge: "🏅 4th+ Place" };
+
+    set("clue-badge-status", cp.unlocked ? `Finished ${cp.earnedPlaceLabel} (+${cp.earnedPoints} pts)` : `${reward.badge} (+${reward.points} pts)`);
+    set("placement-teams-ahead", `${cp.teamsFinishedBefore} teams scanned so far — arrive complete for ${reward.label}!`);
+    set("placement-potential-pts", `+${reward.points} pts`);
+
+    const done = document.getElementById("tour-complete-banner");
+    if (done) {
+      done.classList.toggle("hidden", !mapState.checkpoints.every((item) => item.unlocked));
+    }
+
+    const scan = document.getElementById("btn-scan-qr");
+    if (scan) {
+      scan.innerHTML = cp.unlocked
+        ? `<i class="fa-solid fa-circle-check"></i><span>Completed (${cp.earnedPlaceLabel})</span>`
+        : '<i class="fa-solid fa-qrcode text-gold-300"></i><span>Gather Team &amp; Scan QR</span>';
+    }
+  }
+
+  function toggleHint() {
+    const el = document.getElementById("clue-hint-box");
+    if (el) el.classList.toggle("hidden");
+  }
+
+  function moveMapUser(x, y, label) {
+    mapState.userPos = { x, y };
+    const pin = document.getElementById("user-locator-group");
+    if (pin) pin.setAttribute("transform", `translate(${x}, ${y})`);
+    const gps = document.getElementById("live-gps-label");
+    if (gps) gps.textContent = label;
+    updateMapDetails();
+  }
+
+  function centerOnUser() {
+    moveMapUser(mapState.userPos.x, mapState.userPos.y, "Live GPS: Centered on Your Squad");
+  }
+
+  function simulateWalkToSelected() {
+    const cp = mapState.checkpoints[mapState.selectedId];
+    moveMapUser(cp.x, cp.y + 12, `Live GPS: Arrived at ${cp.shortName}`);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderMapPins();
+    renderDirectoryChips();
+    updateMapDetails();
+  });
+</script>
+
 </body>
 </html>
