@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusQuest UPV — Solo Test</title>
+ <script src="https://unpkg.com"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 20px; max-width: 700px; margin: auto; background: #f9f9f9; }
+    .box { background: white; border: 1px solid #ddd; padding: 15px; border-radius: 10px; margin-bottom: 14px; }
+    .row { display: flex; justify-content: space-between; align-items: center; }
+    button { padding: 8px 14px; cursor: pointer; border-radius: 6px; border: none; background: #7b1113; color: white; font-weight: bold; }
+    button.secondary { background: #014421; }
+    button.gray { background: #555; }
+    input, select { padding: 8px; border-radius: 6px; border: 1px solid #ccc; margin-right: 8px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); padding: 20px; }
+    .modal-content { background: white; max-width: 450px; margin: 30px auto; padding: 20px; border-radius: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <div class="row">
+    <h1>CampusQuest UPV</h1>
+    <button class="gray" onclick="resetAll()">Reset All</button>
+  </div>
+
+  <!-- SQUAD SETUP -->
+  <div class="box">
+    <h3>Squad Setup</h3>
+    <input id="teamInput" type="text" placeholder="Team Name" value="Team Iskolar" />
+    <select id="paxSelect">
+      <option value="1" selected>1 Pax (Solo Test)</option>
+      <option value="2">2 Pax</option>
+      <option value="4">4 Pax</option>
+    </select>
+    <button class="secondary" onclick="saveSquad()">Save Squad</button>
+    <p id="statusBar" style="margin-top:10px; font-weight:bold;"></p>
+  </div>
+
+  <!-- 11 LANDMARKS LIST -->
+  <div id="landmarkList"></div>
+
+  <!-- CHECK-IN MODAL WITH BACK CAMERA -->
+  <div id="scanModal" class="modal">
+    <div class="modal-content">
+      <h2 id="modalTitle">Scan Checkpoint QR</h2>
+      <p id="modalCounter"></p>
+      <div id="qr-reader" style="width: 100%; max-width: 300px; margin: auto;"></div>
+      <br />
+      <button class="gray" onclick="closeModal()">Close Camera</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "campusquest_upv_solo_test";
+
+    const LANDMARKS = [
+      { id: 1, name: "HSU", qrValue: "CAMPUSQUEST-UPV-HSU" },
+      { id: 2, name: "Admin Office", qrValue: "CAMPUSQUEST-UPV-ADMIN" },
+      { id: 3, name: "Principal's Office", qrValue: "CAMPUSQUEST-UPV-PRINCIPAL" },
+      { id: 4, name: "Registrar", qrValue: "CAMPUSQUEST-UPV-REGISTRAR" },
+      { id: 5, name: "Oblation", qrValue: "CAMPUSQUEST-UPV-OBLATION" },
+      { id: 6, name: "Museum", qrValue: "CAMPUSQUEST-UPV-MUSEUM" },
+      { id: 7, name: "Gym", qrValue: "CAMPUSQUEST-UPV-GYM" },
+      { id: 8, name: "Auditorium", qrValue: "CAMPUSQUEST-UPV-AUDITORIUM" },
+      { id: 9, name: "GCEB", qrValue: "CAMPUSQUEST-UPV-GCEB" },
+      { id: 10, name: "JHS/SHS Building", qrValue: "CAMPUSQUEST-UPV-JHSSHS" },
+      { id: 11, name: "Canteen", qrValue: "CAMPUSQUEST-UPV-CANTEEN" }
+    ];
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      teamName: "Team Iskolar",
+      totalMembers: 1,
+      points: 0,
+      progress: {}
+    };
+
+    let html5QrCode = null;
+    let activeLandmark = null;
+    let scanCooldown = false;
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderUI();
+    }
+
+    function saveSquad() {
+      state.teamName = document.getElementById("teamInput").value || "Team Iskolar";
+      state.totalMembers = parseInt(document.getElementById("paxSelect").value, 10);
+      persist();
+      alert("Squad saved!");
+    }
+
+    function renderUI() {
+      document.getElementById("teamInput").value = state.teamName;
+      document.getElementById("paxSelect").value = state.totalMembers;
+
+      const completedCount = Object.values(state.progress).filter(p => p.completed).length;
+      document.getElementById("statusBar").innerText =
+        `${state.teamName} (${state.totalMembers} Pax) • ${state.points} pts • ${completedCount}/11 Stamps`;
+
+      const list = document.getElementById("landmarkList");
+      list.innerHTML = LANDMARKS.map(lm => {
+        const prog = state.progress[lm.id] || { memberScans: 0, completed: false };
+        return `
+          <div class="box row">
+            <div>
+              <strong>${lm.name}</strong><br />
+              <small>QR ID: <code>${lm.qrValue}</code></small>
+            </div>
+            <div>
+              ${prog.completed
+                ? `<span>✅ Unlocked (+150 pts)</span>`
+                : `<button onclick="openScanner(${lm.id})">📷 Scan (${prog.memberScans}/${state.totalMembers})</button>`}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openScanner(landmarkId) {
+      activeLandmark = LANDMARKS.find(l => l.id === landmarkId);
+      if (!state.progress[landmarkId]) {
+        state.progress[landmarkId] = { memberScans: 0, completed: false };
+      }
+
+      document.getElementById("modalTitle").innerText = `Check In: ${activeLandmark.name}`;
+      document.getElementById("modalCounter").innerText =
+        `Members Scanned: ${state.progress[landmarkId].memberScans} / ${state.totalMembers}`;
+      document.getElementById("scanModal").style.display = "block";
+
+      html5QrCode = new Html5Qrcode("qr-reader");
+      html5QrCode.start(
+        { facingMode: "environment" }, // Uses back camera on mobile
+        { fps: 10, qrbox: { width: 220, height: 220 } },
+        (decodedText) => {
+          if (scanCooldown) return;
+          if (decodedText.trim() === activeLandmark.qrValue) {
+            scanCooldown = true;
+            const prog = state.progress[activeLandmark.id];
+            prog.memberScans += 1;
+
+            if (prog.memberScans >= state.totalMembers) {
+              prog.completed = true;
+              state.points += 150;
+              persist();
+              closeModal();
+              alert(`Checkpoint Unlocked: ${activeLandmark.name} (+150 pts)!`);
+            } else {
+              persist();
+              document.getElementById("modalCounter").innerText =
+                `Members Scanned: ${prog.memberScans} / ${state.totalMembers}`;
+              alert(`Scan ${prog.memberScans}/${state.totalMembers} recorded! Scan again to simulate the next member.`);
+            }
+            setTimeout(() => { scanCooldown = false; }, 2000);
+          } else {
+            alert(`Wrong QR! Scanned: ${decodedText}`);
+          }
+        }
+      ).catch(err => alert("Camera error (requires HTTPS or localhost): " + err));
+    }
+
+    function closeModal() {
+      if (html5QrCode) {
+        html5QrCode.stop().then(() => html5QrCode.clear()).catch(() => {});
+      }
+      document.getElementById("scanModal").style.display = "none";
+    }
+
+    function resetAll() {
+      if (confirm("Reset all saved progress?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    }
+
+    renderUI();
+  </script>
+</body>
+</html>
