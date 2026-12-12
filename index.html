@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UPV CampusQuest — Digital Stamp Passport &amp; Quest</title>
+  <title>UPV CampusQuest — Digital Stamp Passport &amp; Quest (Solo)</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -364,7 +364,6 @@
       pointer-events: none;
       font-size: 0.78rem;
     }
-    .setup-fields-row { display: grid; grid-template-columns: 1fr 110px; gap: 0.75rem; }
     .verification-rule {
       padding: 0.9rem 1rem;
       border-radius: 1rem;
@@ -446,7 +445,7 @@
     <section class="intro-section">
       <div class="top-label">
         <span class="label-icon"><i class="fa-solid fa-compass"></i></span>
-        FRESHMAN ORIENTATION 2026
+        FRESHMAN ORIENTATION 2026 • SOLO MODE
       </div>
 
       <div class="intro-content">
@@ -454,7 +453,7 @@
         <h1>Campus<span>Quest</span></h1>
         <p class="intro-description">
           Explore landmarks, solve riddles, scan QR checkpoints,
-          and earn campus rewards!
+          and earn campus rewards on your own device!
         </p>
 
         <div class="illustration">
@@ -467,7 +466,7 @@
         <h2>Your Campus Adventure<br>Starts Here!</h2>
         <p class="welcome-text">
           Discover your new campus, find exciting places,
-          and make your freshman experience unforgettable.
+          and collect all 11 stamps at your own pace.
         </p>
       </div>
 
@@ -486,20 +485,20 @@
 
     <section class="rules-section" id="rulesSection">
       <div class="rules-heading">
-        <h2>Team Quest Rules &amp; Point Mechanics</h2>
-        <span class="rules-tag">Team Rules</span>
+        <h2>Solo Quest Rules &amp; Point Mechanics</h2>
+        <span class="rules-tag">Solo Mode</span>
       </div>
 
       <p class="rules-intro">
-        Teams race across 11 campus landmarks. Follow these three rules to earn maximum points:
+        Explore all 11 campus landmarks on your device and collect stamps toward your reward:
       </p>
 
       <article class="rule-card">
-        <div class="rule-icon red-icon"><i class="fa-solid fa-users-viewfinder"></i></div>
+        <div class="rule-icon red-icon"><i class="fa-solid fa-qrcode"></i></div>
         <div class="rule-content">
-          <h3>1. Full Team Must Be Complete at the QR</h3>
+          <h3>1. One Scan Stamps Each Checkpoint</h3>
           <p>
-            Each member of your squad scans once on their own device at the checkpoint to complete the stop together.
+            Scan or simulate a landmark's QR code once to stamp that checkpoint in your Digital Stamp Passport.
           </p>
         </div>
       </article>
@@ -507,8 +506,8 @@
       <article class="rule-card">
         <div class="rule-icon yellow-icon"><i class="fa-solid fa-trophy"></i></div>
         <div class="rule-content">
-          <h3>2. Points Based on Arrival Placement</h3>
-          <p>The faster your complete team scans each landmark QR code, the higher your checkpoint reward:</p>
+          <h3>2. Checkpoint Points</h3>
+          <p>Earn points as you stamp each campus checkpoint and build your score:</p>
           <div class="points-grid">
             <div class="point-box first-place"><span>1ST PLACE</span><strong>+150 pts</strong></div>
             <div class="point-box"><span>2ND PLACE</span><strong>+125 pts</strong></div>
@@ -521,10 +520,9 @@
       <article class="rule-card">
         <div class="rule-icon green-icon"><i class="fa-solid fa-map-location-dot"></i></div>
         <div class="rule-content">
-          <h3>3. Free Campus Map Directory After Tour</h3>
+          <h3>3. Free Campus Map Directory Anytime</h3>
           <p>
-            Once your team completes all 11 checkpoints, unlock <strong>Map Directory</strong> mode anytime
-            to look up buildings and campus directions.
+            Switch to <strong>Map Directory</strong> mode anytime to look up buildings and campus directions.
           </p>
         </div>
       </article>
@@ -535,7 +533,7 @@
       </p>
 
       <button type="button" class="primary-button rules-button" onclick="showRegistration()">
-        Register Your Team
+        Start Solo Quest
         <i class="fa-solid fa-arrow-right"></i>
       </button>
     </section>
@@ -558,8 +556,8 @@
 
       <div class="setup-title-row">
         <div>
-          <h2>Squad Setup</h2>
-          <p>Set your grade level, team name, and total members.</p>
+          <h2>Explorer Setup</h2>
+          <p>Set your grade level and explorer / squad label for this device.</p>
         </div>
         <button class="quick-fill" type="button" onclick="quickFill()">Quick Fill</button>
       </div>
@@ -578,37 +576,20 @@
           </div>
         </div>
 
-        <div class="setup-fields-row">
-          <div class="form-group team-name-group">
-            <label for="teamName">TEAM NAME</label>
-            <input type="text" id="teamName" placeholder="Enter your team name" required />
-          </div>
-
-          <div class="form-group members-group">
-            <label for="teamMembers">MEMBERS</label>
-            <div class="select-wrapper">
-              <select id="teamMembers" onchange="updateMemberRule()">
-                <option value="2">2 Pax</option>
-                <option value="3">3 Pax</option>
-                <option value="4" selected>4 Pax</option>
-                <option value="5">5 Pax</option>
-                <option value="6">6 Pax</option>
-              </select>
-              <i class="fa-solid fa-chevron-down"></i>
-            </div>
-          </div>
+        <div class="form-group team-name-group">
+          <label for="teamName">EXPLORER / SQUAD NAME</label>
+          <input type="text" id="teamName" placeholder="Enter your name or squad name" required />
         </div>
 
         <div class="verification-rule">
-          <h3>Full-Team QR Verification Rule</h3>
+          <h3>Solo Device Passport</h3>
           <p>
-            All <strong id="memberCountText">4</strong> team members must scan on their own device
-            at each checkpoint (1 scan per device) to lock in your finish placement!
+            Progress is saved directly in this browser. Stamp all <strong>11</strong> checkpoints to unlock your completion reward voucher!
           </p>
         </div>
 
         <button type="submit" class="primary-button start-button">
-          Lock Team &amp; Start Quest
+          Save &amp; Start Solo Quest
           <i class="fa-solid fa-arrow-right"></i>
         </button>
 
@@ -793,8 +774,8 @@
 
                 <div id="placement-reward-strip" class="mt-3 p-3 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex items-center justify-between text-xs">
                   <div>
-                    <span class="font-bold text-amber-900 block">Checkpoint Arrival Race</span>
-                    <span id="placement-teams-ahead" class="text-[11px] text-amber-800">0 teams scanned so far — arrive complete for 1st Place!</span>
+                    <span class="font-bold text-amber-900 block">Checkpoint Stamp Reward</span>
+                    <span id="placement-teams-ahead" class="text-[11px] text-amber-800">Ready to stamp on this device</span>
                   </div>
                   <span id="placement-potential-pts" class="px-2.5 py-1 rounded-xl bg-maroon-800 text-gold-300 font-display font-extrabold text-xs shrink-0">
                     +150 pts
@@ -810,13 +791,13 @@
               <div class="mt-5 pt-4 border-t border-maroon-100 space-y-2.5">
                 <button type="button" id="btn-scan-qr" onclick="openScannerForSelectedCheckpoint()" class="w-full py-3.5 px-4 rounded-full bg-maroon-800 hover:bg-maroon-900 active:scale-[0.99] text-white text-sm font-display font-bold shadow-sm flex items-center justify-center gap-2 transition">
                   <i class="fa-solid fa-qrcode text-gold-300"></i>
-                  <span>Gather Team &amp; Scan QR</span>
+                  <span>Scan Checkpoint QR</span>
                 </button>
 
                 <div class="grid grid-cols-2 gap-2">
                   <button type="button" id="btn-selfie" onclick="openScannerForSelectedCheckpoint()" class="py-2.5 px-3 rounded-full bg-maroon-100 hover:bg-maroon-200 text-maroon-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                    <i class="fa-solid fa-camera"></i>
-                    <span>Verify Stamp</span>
+                    <i class="fa-solid fa-stamp"></i>
+                    <span>Stamp Stop</span>
                   </button>
 
                   <button type="button" onclick="toggleHint()" class="py-2.5 px-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition">
@@ -868,7 +849,7 @@
         <div id="directoryBackWrap" class="hidden w-full mt-4">
           <button type="button" onclick="backToTeamSetup()" class="w-full py-3 px-5 rounded-full bg-maroon-800 hover:bg-maroon-900 text-white font-bold shadow-sm flex items-center justify-center gap-2">
             <i class="fa-solid fa-arrow-left"></i>
-            Back to Team Setup
+            Back to Explorer Setup
           </button>
         </div>
       </div>
@@ -882,16 +863,16 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-maroon-100 text-maroon-800 text-[11px] font-extrabold uppercase">
                   UPV CampusQuest
                 </span>
-                <span id="sync-status-pill" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
-                  Connecting Cloud...
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
+                  Solo Mode (Saved on Device)
                 </span>
               </div>
               <h2 id="passport-squad-title" class="font-display text-xl font-extrabold text-maroon-900 mt-1.5">
                 Team Iskolar <span class="text-xs font-semibold text-slate-500">(TEAM-ISKOLAR)</span>
               </h2>
-              <p id="passport-member-subtitle" class="text-xs text-slate-600 mt-0.5">
-                You are <strong class="text-maroon-800">Member 1</strong> • <strong id="passport-required-pax">4</strong> scans required per stop (1 per device)
+              <p class="text-xs text-slate-600 mt-0.5">
+                Solo Explorer • <strong>1 scan</strong> stamps each checkpoint
               </p>
             </div>
 
@@ -911,11 +892,14 @@
             <input
               id="passport-group-input"
               type="text"
-              placeholder="Switch squad name..."
+              placeholder="Change explorer / squad name..."
               class="flex-1 px-3.5 py-2 rounded-full border border-maroon-200 text-xs focus:outline-none focus:border-maroon-800 bg-maroon-50/40"
             />
             <button type="button" onclick="handlePassportGroupSubmit()" class="px-4 py-2 rounded-full bg-maroon-100 hover:bg-maroon-200 text-maroon-900 text-xs font-bold transition">
-              Update / Sync Squad
+              Update Name
+            </button>
+            <button type="button" onclick="resetSoloProgress()" class="px-4 py-2 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold transition">
+              Reset Stamps
             </button>
           </div>
         </div>
@@ -923,8 +907,8 @@
         <div class="bg-white rounded-3xl shadow-sm border border-maroon-100 p-5 flex items-center justify-between gap-3">
           <div>
             <h2 class="font-display text-lg font-extrabold text-maroon-900">Digital Stamp Passport</h2>
-            <p id="passport-rule-caption" class="text-xs text-slate-600 mt-0.5">
-              4 distinct team devices must scan each landmark QR to stamp &amp; earn placement points.
+            <p class="text-xs text-slate-600 mt-0.5">
+              Scan each landmark QR code to stamp your passport and earn points.
             </p>
           </div>
           <span id="passport-progress-badge" class="px-3.5 py-1.5 rounded-full bg-maroon-100 text-maroon-800 font-display text-sm font-extrabold shrink-0">
@@ -948,7 +932,7 @@
                 USC Hub Completion Reward QR
               </h3>
               <p id="reward-helper-text" class="text-xs text-slate-600">
-                Complete all 11 UPV campus stops with full team scans to unlock your redeemable Reward QR voucher.
+                Complete all 11 UPV campus stops to unlock your redeemable Reward QR voucher.
               </p>
             </div>
 
@@ -972,19 +956,15 @@
       <div id="leaderboardPage" class="tab-page hidden space-y-4">
         <div class="bg-white rounded-3xl shadow-sm border border-maroon-100 p-5 flex items-center justify-between">
           <div>
-            <h2 class="font-display text-lg font-extrabold text-maroon-900">Live Squad Leaderboard</h2>
-            <p class="text-xs text-slate-600 mt-0.5">Ranked by total arrival placement points across all 11 campus stops.</p>
+            <h2 class="font-display text-lg font-extrabold text-maroon-900">Solo Scoreboard</h2>
+            <p class="text-xs text-slate-600 mt-0.5">Your points and stamp progress saved on this device.</p>
           </div>
           <span class="px-3 py-1 rounded-full bg-maroon-100 text-maroon-800 text-xs font-bold">
-            <i class="fa-solid fa-trophy mr-1 text-gold-600"></i> Live
+            <i class="fa-solid fa-trophy mr-1 text-gold-600"></i> Solo
           </span>
         </div>
 
-        <div id="leaderboard-list" class="space-y-2.5">
-          <div class="bg-white rounded-2xl border border-maroon-100 p-4 text-xs text-slate-500">
-            Waiting for squad scores from Firestore...
-          </div>
-        </div>
+        <div id="leaderboard-list" class="space-y-2.5"></div>
       </div>
 
     </div>
@@ -1039,7 +1019,7 @@
   </div>
 </div>
 
-<!-- REWARD QR MODAL (STRICTLY UNLOCKS AT 11/11) -->
+<!-- REWARD QR MODAL (UNLOCKS AT 11/11) -->
 <div id="reward-qr-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
   <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-gold-400 text-center space-y-4">
     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-300/30 text-maroon-900 text-xs font-extrabold uppercase">
@@ -1051,7 +1031,7 @@
       CampusQuest Reward Voucher
     </h3>
     <p class="text-xs text-slate-600">
-      Present this completion code at the USC Hub / Orientation Desk to claim your squad reward.
+      Present this completion code at the USC Hub / Orientation Desk to claim your reward.
     </p>
 
     <div id="reward-voucher-code-box" class="p-4 rounded-2xl bg-maroon-50 border border-maroon-200 font-mono text-sm font-extrabold text-maroon-900 select-all"></div>
@@ -1065,39 +1045,7 @@
 <!-- TOAST NOTIFICATION -->
 <div id="cq-toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg max-w-[90vw] text-center"></div>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-  import {
-    initializeFirestore,
-    persistentLocalCache,
-    persistentMultipleTabManager,
-    doc,
-    getDoc,
-    setDoc,
-    updateDoc,
-    arrayUnion,
-    onSnapshot,
-    runTransaction,
-    serverTimestamp,
-    collection,
-    getDocs,
-    writeBatch,
-    query,
-    orderBy
-  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-
- // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDamX0UVklqAi2p7pJFmFRvSsSaU-A01sc",
-  authDomain: "campusquest-940da.firebaseapp.com",
-  projectId: "campusquest-940da",
-  storageBucket: "campusquest-940da.firebasestorage.app",
-  messagingSenderId: "854347358092",
-  appId: "1:854347358092:web:5601739ae91f10d87100a9",
-  measurementId: "G-68HRQZKNSV"
-};
-
+<script>
   const LANDMARKS = [
     { id: "hsu", name: "HSU", qrCode: "UPV-CQ-HSU", mapIndex: 10, keywords: ["hsu", "health services", "clinic"] },
     { id: "admin-office", name: "Admin Office", qrCode: "UPV-CQ-ADMIN", mapIndex: 3, keywords: ["admin", "administration"] },
@@ -1112,925 +1060,6 @@ const firebaseConfig = {
     { id: "canteen", name: "Canteen", qrCode: "UPV-CQ-CANTEEN", mapIndex: 2, keywords: ["canteen", "cafeteria"] }
   ];
 
-  const LOCAL_GROUP_KEY = "upv_cq_group_code";
-  const LOCAL_DEVICE_KEY = "upv_cq_device_id";
-  const LOCAL_OFFLINE_DB_KEY = "upv_cq_offline_groups_v1";
-
-  let app = null;
-  let auth = null;
-  let db = null;
-  let isCloudConnected = false;
-  let currentUid = null;
-  let unsubscribeGroup = null;
-  let unsubscribeArrivals = null;
-  let unsubscribeLeaderboard = null;
-  let html5QrScanner = null;
-  let isScannerRunning = false;
-  let scanBusy = false;
-
-  function getPersistentDeviceId() {
-    let id = localStorage.getItem(LOCAL_DEVICE_KEY);
-    if (!id) {
-      id = "dev_" + Math.random().toString(36).slice(2, 12) + "_" + Date.now().toString(36);
-      localStorage.setItem(LOCAL_DEVICE_KEY, id);
-    }
-    return id;
-  }
-
-  const passportState = {
-    groupCode: localStorage.getItem(LOCAL_GROUP_KEY) || "TEAM-ISKOLAR",
-    groupName: localStorage.getItem(LOCAL_GROUP_KEY) || "Team Iskolar",
-    deviceId: getPersistentDeviceId(),
-    memberLabel: "Member 1",
-    groupDoc: null,
-    arrivalsByLandmark: {},
-    leaderboardRows: []
-  };
-
-  function getSelectedPaxCount() {
-    const selectEl = document.getElementById("teamMembers");
-    const parsed = selectEl ? parseInt(selectEl.value, 10) : 4;
-    return Number.isFinite(parsed) && parsed >= 1 ? parsed : 4;
-  }
-
-  function getRequiredScansForGroup(groupData = passportState.groupDoc) {
-    const docPax = groupData && Number.isFinite(Number(groupData.requiredScans))
-      ? Number(groupData.requiredScans)
-      : groupData && Number.isFinite(Number(groupData.teamSize))
-        ? Number(groupData.teamSize)
-        : null;
-    return docPax && docPax >= 1 ? docPax : getSelectedPaxCount();
-  }
-
-  function hasDeviceAlreadyScanned(scannedBy = {}) {
-    if (!scannedBy || typeof scannedBy !== "object") return false;
-    if (passportState.deviceId && scannedBy[passportState.deviceId]) return true;
-    if (currentUid && scannedBy[currentUid]) return true;
-    return false;
-  }
-
-  function getMemberNumber(groupData = passportState.groupDoc) {
-    const members = Array.isArray(groupData?.members) ? groupData.members : [];
-    const idxByDevice = passportState.deviceId ? members.indexOf(passportState.deviceId) : -1;
-    if (idxByDevice >= 0) return idxByDevice + 1;
-
-    const uids = Array.isArray(groupData?.memberUids) ? groupData.memberUids : [];
-    const idxByUid = currentUid ? uids.indexOf(currentUid) : -1;
-    if (idxByUid >= 0) return idxByUid + 1;
-
-    return Math.max(1, members.length || 1);
-  }
-
-  function showToast(message) {
-    const toast = document.getElementById("cq-toast");
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.remove("hidden");
-    clearTimeout(window.__cqToastTimer);
-    window.__cqToastTimer = setTimeout(() => {
-      toast.classList.add("hidden");
-    }, 3400);
-  }
-
-  function toGroupCode(rawName) {
-    const cleaned = String(rawName || "")
-      .trim()
-      .toUpperCase()
-      .replace(/[^A-Z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-    return cleaned || "TEAM-ISKOLAR";
-  }
-
-  function getPlacementReward(arrivalsCount) {
-    if (arrivalsCount === 0) return { place: 1, label: "1ST PLACE", points: 150 };
-    if (arrivalsCount === 1) return { place: 2, label: "2ND PLACE", points: 125 };
-    if (arrivalsCount === 2) return { place: 3, label: "3RD PLACE", points: 100 };
-    return { place: arrivalsCount + 1, label: "4TH PLACE", points: 75 };
-  }
-
-  function readOfflineGroups() {
-    try {
-      return JSON.parse(localStorage.getItem(LOCAL_OFFLINE_DB_KEY) || "{}");
-    } catch {
-      return {};
-    }
-  }
-
-  function writeOfflineGroups(data) {
-    localStorage.setItem(LOCAL_OFFLINE_DB_KEY, JSON.stringify(data));
-  }
-
-  function ensureLocalGroupDoc(groupCode, displayName, deviceId, requiredScans = getSelectedPaxCount()) {
-    const all = readOfflineGroups();
-    if (!all[groupCode]) {
-      all[groupCode] = {
-        groupCode,
-        groupName: displayName || groupCode,
-        points: 0,
-        requiredScans,
-        members: [deviceId],
-        memberUids: currentUid ? [currentUid] : [],
-        landmarks: {}
-      };
-    } else {
-      all[groupCode].requiredScans = requiredScans;
-      if (!Array.isArray(all[groupCode].members)) {
-        all[groupCode].members = [deviceId];
-      } else if (!all[groupCode].members.includes(deviceId)) {
-        all[groupCode].members.push(deviceId);
-      }
-      if (currentUid) {
-        if (!Array.isArray(all[groupCode].memberUids)) all[groupCode].memberUids = [currentUid];
-        else if (!all[groupCode].memberUids.includes(currentUid)) all[groupCode].memberUids.push(currentUid);
-      }
-    }
-    writeOfflineGroups(all);
-    return all[groupCode];
-  }
-
-  function updateSyncPill(online, detail = "") {
-    isCloudConnected = online;
-    const pill = document.getElementById("sync-status-pill");
-    if (!pill) return;
-    if (online) {
-      pill.className = "px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1.5";
-      pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span> Live Cloud Sync';
-    } else {
-      pill.className = "px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold flex items-center gap-1.5";
-      pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Offline / Local Mode${detail ? ` (${detail})` : ""}`;
-    }
-  }
-
-  function getLandmarkScanInfo(landmarkId) {
-    const groupData = passportState.groupDoc || {};
-    const requiredScans = getRequiredScansForGroup(groupData);
-    const lmData = (groupData.landmarks && groupData.landmarks[landmarkId]) || {};
-    const scannedBy = lmData.scannedBy && typeof lmData.scannedBy === "object" ? lmData.scannedBy : {};
-    const rawCount = Object.keys(scannedBy).length;
-    const completed = Boolean(lmData.completed) || rawCount >= requiredScans;
-    const scanCount = completed ? requiredScans : Math.min(requiredScans, rawCount);
-    const alreadyScannedByMe = hasDeviceAlreadyScanned(scannedBy);
-    return {
-      scanCount,
-      requiredScans,
-      completed,
-      alreadyScannedByMe,
-      placeLabel: lmData.placeLabel || null,
-      pointsEarned: lmData.pointsEarned || 0
-    };
-  }
-
-  function getCompletedStampsCount() {
-    return LANDMARKS.filter((lm) => getLandmarkScanInfo(lm.id).completed).length;
-  }
-
-  function syncMapWithPassport() {
-    if (!Array.isArray(window.mapState?.checkpoints)) return;
-    window.mapState.checkpoints.forEach((cp, idx) => {
-      const matchedLandmark = LANDMARKS.find((l) => l.mapIndex === idx);
-      if (!matchedLandmark) return;
-      const info = getLandmarkScanInfo(matchedLandmark.id);
-      const arrivalsForStop = passportState.arrivalsByLandmark[matchedLandmark.id] || [];
-      cp.teamsFinishedBefore = arrivalsForStop.length;
-      cp.unlocked = info.completed;
-      cp.scanCount = info.scanCount;
-      cp.requiredScans = info.requiredScans;
-      if (info.completed) {
-        cp.earnedPlaceLabel = info.placeLabel || "Stamped";
-        cp.earnedPoints = info.pointsEarned || 0;
-      }
-    });
-    if (typeof window.renderMapPins === "function") window.renderMapPins();
-    if (typeof window.updateMapDetails === "function") window.updateMapDetails();
-  }
-
-  function renderRewardVoucherState(completedCount) {
-    const isUnlocked = completedCount >= LANDMARKS.length;
-    const card = document.getElementById("reward-voucher-card");
-    const badge = document.getElementById("reward-lock-badge");
-    const icon = document.getElementById("reward-lock-icon");
-    const statusText = document.getElementById("reward-status-text");
-    const helperText = document.getElementById("reward-helper-text");
-    const btn = document.getElementById("reward-qr-btn");
-    const modal = document.getElementById("reward-qr-modal");
-    const codeBox = document.getElementById("reward-voucher-code-box");
-
-    if (!card || !badge || !icon || !statusText || !helperText || !btn) return;
-
-    if (!isUnlocked) {
-      card.className = "rounded-3xl border p-5 transition bg-slate-100 border-slate-200 opacity-80";
-      card.setAttribute("aria-disabled", "true");
-      badge.className = "px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-extrabold uppercase flex items-center gap-1";
-      icon.className = "fa-solid fa-lock";
-      statusText.textContent = `Locked (${completedCount}/${LANDMARKS.length} Stamps)`;
-      helperText.textContent = `Complete all ${LANDMARKS.length} UPV campus stops with full team scans to unlock your redeemable Reward QR voucher.`;
-      btn.disabled = true;
-      btn.setAttribute("aria-disabled", "true");
-      btn.setAttribute("tabindex", "-1");
-      btn.className = "px-4 py-3 rounded-2xl bg-slate-300 text-slate-500 text-xs font-extrabold uppercase flex items-center gap-2 cursor-not-allowed pointer-events-none shrink-0 transition";
-      btn.innerHTML = '<i class="fa-solid fa-lock"></i><span>Reward QR Locked</span>';
-
-      if (modal && !modal.classList.contains("hidden")) modal.classList.add("hidden");
-      if (codeBox) codeBox.textContent = "";
-    } else {
-      card.className = "rounded-3xl border-2 p-5 transition bg-gradient-to-r from-amber-50 via-yellow-50 to-maroon-50 border-gold-400 shadow-sm";
-      card.removeAttribute("aria-disabled");
-      badge.className = "px-2.5 py-0.5 rounded-full bg-gold-300/40 text-maroon-900 text-[11px] font-extrabold uppercase flex items-center gap-1";
-      icon.className = "fa-solid fa-unlock text-gold-600";
-      statusText.textContent = `Unlocked (${completedCount}/${LANDMARKS.length} Stamps)`;
-      helperText.textContent = "All 11 campus stops completed! Tap to open your redeemable USC Hub Reward QR code.";
-      btn.disabled = false;
-      btn.removeAttribute("aria-disabled");
-      btn.removeAttribute("tabindex");
-      btn.className = "px-4 py-3 rounded-2xl bg-maroon-800 hover:bg-maroon-900 active:scale-[0.98] text-gold-300 text-xs font-extrabold uppercase flex items-center gap-2 shadow-sm cursor-pointer shrink-0 transition";
-      btn.innerHTML = '<i class="fa-solid fa-qrcode"></i><span>Open Reward QR</span>';
-    }
-  }
-
-  function renderPassportGrid() {
-    const grid = document.getElementById("passport-grid");
-    const badge = document.getElementById("passport-progress-badge");
-    const pointsEl = document.getElementById("passport-total-points");
-    const titleEl = document.getElementById("passport-squad-title");
-    const memberSubEl = document.getElementById("passport-member-subtitle");
-    const ruleCaptionEl = document.getElementById("passport-rule-caption");
-
-    if (!grid) return;
-
-    const groupData = passportState.groupDoc || {};
-    const requiredScans = getRequiredScansForGroup(groupData);
-    const memberNum = getMemberNumber(groupData);
-    passportState.memberLabel = `Member ${memberNum}`;
-
-    if (titleEl) {
-      titleEl.innerHTML = `${escapeHtml(groupData.groupName || passportState.groupName)} <span class="text-xs font-semibold text-slate-500">(${escapeHtml(passportState.groupCode)})</span>`;
-    }
-    if (memberSubEl) {
-      memberSubEl.innerHTML = `You are <strong class="text-maroon-800">${passportState.memberLabel}</strong> • <strong>${requiredScans}</strong> ${requiredScans === 1 ? "scan" : "scans"} required per stop (1 per device)`;
-    }
-    if (ruleCaptionEl) {
-      ruleCaptionEl.textContent =
-        requiredScans === 1
-          ? "1 device scan stamps each landmark QR & earns placement points."
-          : `${requiredScans} distinct team devices must scan each landmark QR to stamp & earn placement points.`;
-    }
-    if (pointsEl) {
-      pointsEl.textContent = `${Number(groupData.points || 0)} pts`;
-    }
-
-    let completedCount = 0;
-
-    grid.innerHTML = LANDMARKS.map((lm, idx) => {
-      const info = getLandmarkScanInfo(lm.id);
-      if (info.completed) completedCount += 1;
-
-      const cardStyle = info.completed
-        ? "bg-emerald-50/70 border-emerald-300"
-        : "bg-white border-maroon-100 hover:border-maroon-300";
-
-      const statusBadge = info.completed
-        ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase">✓ ${escapeHtml(info.placeLabel || "Stamped")} (+${info.pointsEarned || 0})</span>`
-        : `<span class="px-2.5 py-0.5 rounded-full bg-maroon-100 text-maroon-800 text-[10px] font-extrabold uppercase">${info.scanCount}/${info.requiredScans} Scans</span>`;
-
-      const remaining = Math.max(0, info.requiredScans - info.scanCount);
-      const actionNote = info.completed
-        ? "Checkpoint stamped for your squad"
-        : info.alreadyScannedByMe
-          ? `This device scanned • ${remaining} more ${remaining === 1 ? "device" : "devices"} needed`
-          : "Tap to scan QR code";
-
-      return `
-        <button
-          type="button"
-          onclick="openQrScannerModal('${lm.id}')"
-          class="text-left rounded-2xl border p-4 shadow-2xs transition flex flex-col justify-between gap-3 ${cardStyle}"
-        >
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-bold text-slate-400">#${idx + 1} • ${lm.qrCode}</span>
-              <h3 class="font-display text-base font-extrabold text-slate-900 mt-0.5">${escapeHtml(lm.name)}</h3>
-            </div>
-            ${statusBadge}
-          </div>
-
-          <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
-            <span class="font-semibold ${info.completed ? "text-emerald-700" : "text-slate-600"}">${actionNote}</span>
-            <i class="fa-solid ${info.completed ? "fa-circle-check text-emerald-600" : "fa-qrcode text-maroon-800"}"></i>
-          </div>
-        </button>
-      `;
-    }).join("");
-
-    if (badge) {
-      badge.textContent = `${completedCount}/${LANDMARKS.length}`;
-    }
-
-    renderRewardVoucherState(completedCount);
-    syncMapWithPassport();
-  }
-
-  function renderLeaderboard() {
-    const listEl = document.getElementById("leaderboard-list");
-    if (!listEl) return;
-
-    const rows = passportState.leaderboardRows || [];
-    if (!rows.length) {
-      listEl.innerHTML = `
-        <div class="bg-white rounded-2xl border border-maroon-100 p-4 text-xs text-slate-500">
-          No squads recorded yet. Scan a checkpoint QR code to appear on the leaderboard!
-        </div>
-      `;
-      return;
-    }
-
-    listEl.innerHTML = rows.map((row, index) => {
-      const isCurrent = row.groupCode === passportState.groupCode;
-      const stamps = LANDMARKS.filter((lm) => row.landmarks && row.landmarks[lm.id] && row.landmarks[lm.id].completed).length;
-      return `
-        <div class="rounded-2xl border p-4 flex items-center justify-between gap-3 ${
-          isCurrent ? "bg-maroon-50 border-maroon-300" : "bg-white border-maroon-100"
-        }">
-          <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-full flex items-center justify-center font-display font-extrabold text-xs ${
-              index === 0 ? "bg-gold-400 text-maroon-950" : "bg-maroon-100 text-maroon-800"
-            }">
-              #${index + 1}
-            </span>
-            <div>
-              <p class="font-display font-extrabold text-sm text-slate-900">
-                ${escapeHtml(row.groupName || row.groupCode)}
-                ${isCurrent ? '<span class="ml-1.5 text-[10px] px-2 py-0.5 rounded-full bg-maroon-800 text-white">YOUR SQUAD</span>' : ""}
-              </p>
-              <p class="text-[11px] text-slate-500">${stamps}/${LANDMARKS.length} stamps completed</p>
-            </div>
-          </div>
-          <span class="font-display font-extrabold text-base text-maroon-800">${Number(row.points || 0)} pts</span>
-        </div>
-      `;
-    }).join("");
-  }
-
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function matchLandmarkFromPayload(rawText) {
-    const normalized = String(rawText || "").trim().toUpperCase();
-    if (!normalized) return null;
-
-    const exact = LANDMARKS.find((lm) => lm.qrCode.toUpperCase() === normalized);
-    if (exact) return exact;
-
-    const includesCode = LANDMARKS.find((lm) => normalized.includes(lm.qrCode.toUpperCase()));
-    if (includesCode) return includesCode;
-
-    const lower = normalized.toLowerCase();
-    return (
-      LANDMARKS.find(
-        (lm) =>
-          lower.includes(lm.name.toLowerCase()) ||
-          lm.keywords.some((kw) => lower.includes(kw))
-      ) || null
-    );
-  }
-
-  async function processCheckpointScan(rawPayload) {
-    if (scanBusy) return;
-    scanBusy = true;
-
-    try {
-      const feedbackEl = document.getElementById("scanner-feedback");
-      const landmark = matchLandmarkFromPayload(rawPayload);
-
-      if (!landmark) {
-        if (feedbackEl) {
-          feedbackEl.className = "text-xs font-bold text-center text-rose-700";
-          feedbackEl.textContent = `Unrecognized QR code: "${rawPayload}"`;
-        }
-        return;
-      }
-
-      const groupCode = passportState.groupCode;
-      const deviceId = passportState.deviceId || getPersistentDeviceId();
-      passportState.deviceId = deviceId;
-      const requiredScans = getRequiredScansForGroup();
-
-      if (isCloudConnected && db) {
-        try {
-          const groupRef = doc(db, "groups", groupCode);
-          const arrivalRef = doc(db, "checkpointArrivals", landmark.id);
-
-          const result = await runTransaction(db, async (transaction) => {
-            const groupSnap = await transaction.get(groupRef);
-            const arrivalSnap = await transaction.get(arrivalRef);
-
-            const groupData = groupSnap.exists()
-              ? groupSnap.data()
-              : {
-                  groupCode,
-                  groupName: passportState.groupName || groupCode,
-                  points: 0,
-                  requiredScans,
-                  members: [deviceId],
-                  memberUids: currentUid ? [currentUid] : [],
-                  landmarks: {}
-                };
-
-            const activeRequired = getRequiredScansForGroup(groupData);
-            const members = Array.isArray(groupData.members) ? [...groupData.members] : [];
-            if (!members.includes(deviceId)) members.push(deviceId);
-
-            const memberUids = Array.isArray(groupData.memberUids) ? [...groupData.memberUids] : [];
-            if (currentUid && !memberUids.includes(currentUid)) memberUids.push(currentUid);
-
-            const landmarksMap = { ...(groupData.landmarks || {}) };
-            const lmEntry = { ...(landmarksMap[landmark.id] || {}) };
-            const scannedBy = { ...(lmEntry.scannedBy || {}) };
-
-            if (lmEntry.completed || Object.keys(scannedBy).length >= activeRequired) {
-              return {
-                blocked: true,
-                message: `${landmark.name} is already stamped (${lmEntry.placeLabel || "Completed"})!`
-              };
-            }
-
-            if (hasDeviceAlreadyScanned(scannedBy)) {
-              return {
-                blocked: true,
-                message: `This device already scanned ${landmark.name}. Have another teammate scan on their device!`
-              };
-            }
-
-            scannedBy[deviceId] = {
-              uid: currentUid || deviceId,
-              scannedAt: new Date().toISOString()
-            };
-
-            const scanCount = Object.keys(scannedBy).length;
-
-            if (scanCount < activeRequired) {
-              lmEntry.scannedBy = scannedBy;
-              lmEntry.scanCount = scanCount;
-              lmEntry.requiredScans = activeRequired;
-              lmEntry.completed = false;
-              landmarksMap[landmark.id] = lmEntry;
-
-              transaction.set(
-                groupRef,
-                {
-                  ...groupData,
-                  groupCode,
-                  groupName: groupData.groupName || passportState.groupName || groupCode,
-                  requiredScans: activeRequired,
-                  members,
-                  memberUids,
-                  landmarks: landmarksMap,
-                  updatedAt: serverTimestamp()
-                },
-                { merge: true }
-              );
-
-              return {
-                blocked: false,
-                message: `${scanCount}/${activeRequired} scan recorded for ${landmark.name}! ${activeRequired - scanCount} more device(s) needed.`
-              };
-            }
-
-            const arrivalData = arrivalSnap.exists() ? arrivalSnap.data() : { finishedGroups: [] };
-            const finishedGroups = Array.isArray(arrivalData.finishedGroups) ? [...arrivalData.finishedGroups] : [];
-            const priorCount = finishedGroups.filter((g) => g !== groupCode).length;
-            const reward = getPlacementReward(priorCount);
-
-            if (!finishedGroups.includes(groupCode)) {
-              finishedGroups.push(groupCode);
-            }
-
-            lmEntry.scannedBy = scannedBy;
-            lmEntry.scanCount = activeRequired;
-            lmEntry.requiredScans = activeRequired;
-            lmEntry.completed = true;
-            lmEntry.place = reward.place;
-            lmEntry.placeLabel = reward.label;
-            lmEntry.pointsEarned = reward.points;
-            landmarksMap[landmark.id] = lmEntry;
-
-            const newTotalPoints = Number(groupData.points || 0) + reward.points;
-
-            transaction.set(
-              arrivalRef,
-              {
-                landmarkId: landmark.id,
-                landmarkName: landmark.name,
-                finishedGroups,
-                updatedAt: serverTimestamp()
-              },
-              { merge: true }
-            );
-
-            transaction.set(
-              groupRef,
-              {
-                ...groupData,
-                groupCode,
-                groupName: groupData.groupName || passportState.groupName || groupCode,
-                requiredScans: activeRequired,
-                members,
-                memberUids,
-                landmarks: landmarksMap,
-                points: newTotalPoints,
-                updatedAt: serverTimestamp()
-              },
-              { merge: true }
-            );
-
-            return {
-              blocked: false,
-              message: `STAMPED! ${landmark.name} — ${reward.label} (+${reward.points} pts)!`
-            };
-          });
-
-          if (feedbackEl) {
-            feedbackEl.className = result.blocked
-              ? "text-xs font-bold text-center text-amber-700"
-              : "text-xs font-bold text-center text-emerald-700";
-            feedbackEl.textContent = result.message;
-          }
-          showToast(result.message);
-          return;
-        } catch (err) {
-          console.warn("Firestore transaction fallback:", err);
-          updateSyncPill(false, err.code || "write error");
-        }
-      }
-
-      const all = readOfflineGroups();
-      const g = ensureLocalGroupDoc(groupCode, passportState.groupName, deviceId, requiredScans);
-      const activeRequired = getRequiredScansForGroup(g);
-      g.landmarks = g.landmarks || {};
-      const lmEntry = g.landmarks[landmark.id] || { scannedBy: {} };
-      lmEntry.scannedBy = lmEntry.scannedBy || {};
-
-      if (lmEntry.completed || Object.keys(lmEntry.scannedBy).length >= activeRequired) {
-        const msg = `${landmark.name} is already stamped!`;
-        if (feedbackEl) {
-          feedbackEl.className = "text-xs font-bold text-center text-amber-700";
-          feedbackEl.textContent = msg;
-        }
-        showToast(msg);
-        return;
-      }
-
-      if (hasDeviceAlreadyScanned(lmEntry.scannedBy)) {
-        const msg = `This device already scanned ${landmark.name}. Have another teammate scan on their device!`;
-        if (feedbackEl) {
-          feedbackEl.className = "text-xs font-bold text-center text-amber-700";
-          feedbackEl.textContent = msg;
-        }
-        showToast(msg);
-        return;
-      }
-
-      lmEntry.scannedBy[deviceId] = { scannedAt: new Date().toISOString() };
-      const count = Object.keys(lmEntry.scannedBy).length;
-
-      let msg = "";
-      if (count < activeRequired) {
-        lmEntry.scanCount = count;
-        lmEntry.requiredScans = activeRequired;
-        lmEntry.completed = false;
-        msg = `${count}/${activeRequired} scan recorded for ${landmark.name}. ${activeRequired - count} more device(s) needed!`;
-      } else {
-        const reward = getPlacementReward(0);
-        lmEntry.scanCount = activeRequired;
-        lmEntry.requiredScans = activeRequired;
-        lmEntry.completed = true;
-        lmEntry.place = reward.place;
-        lmEntry.placeLabel = reward.label;
-        lmEntry.pointsEarned = reward.points;
-        g.points = Number(g.points || 0) + reward.points;
-        msg = `STAMPED! ${landmark.name} — ${reward.label} (+${reward.points} pts)!`;
-      }
-
-      g.landmarks[landmark.id] = lmEntry;
-      all[groupCode] = g;
-      writeOfflineGroups(all);
-      passportState.groupDoc = { ...g };
-      passportState.leaderboardRows = Object.values(all).sort((a, b) => (b.points || 0) - (a.points || 0));
-      renderPassportGrid();
-      renderLeaderboard();
-
-      if (feedbackEl) {
-        feedbackEl.className = "text-xs font-bold text-center text-emerald-700";
-        feedbackEl.textContent = msg;
-      }
-      showToast(msg);
-    } finally {
-      setTimeout(() => {
-        scanBusy = false;
-      }, 450);
-    }
-  }
-
-  async function adminResetAllData() {
-    if (isCloudConnected && db) {
-      const groupsSnap = await getDocs(collection(db, "groups"));
-      const arrivalsSnap = await getDocs(collection(db, "checkpointArrivals"));
-      const refsToDelete = [];
-      groupsSnap.forEach((d) => refsToDelete.push(d.ref));
-      arrivalsSnap.forEach((d) => refsToDelete.push(d.ref));
-
-      for (let i = 0; i < refsToDelete.length; i += 500) {
-        const batch = writeBatch(db);
-        refsToDelete.slice(i, i + 500).forEach((ref) => batch.delete(ref));
-        await batch.commit();
-      }
-    }
-
-    localStorage.removeItem(LOCAL_GROUP_KEY);
-    localStorage.removeItem(LOCAL_OFFLINE_DB_KEY);
-    location.reload();
-  }
-
-  window.adminResetAllData = adminResetAllData;
-
-  async function bindSquadSession(rawGroupName, explicitPax = null) {
-    const trimmed = String(rawGroupName || "").trim();
-    if (trimmed === "ADMIN-RESET-2026") {
-      if (confirm("Reset ALL groups and checkpoint arrivals for a new orientation batch?")) {
-        await adminResetAllData();
-      }
-      return;
-    }
-
-    const groupCode = toGroupCode(trimmed || passportState.groupName || "TEAM-ISKOLAR");
-    const displayName = trimmed || passportState.groupName || "Team Iskolar";
-    const deviceId = passportState.deviceId || getPersistentDeviceId();
-    const requiredScans = Number.isFinite(Number(explicitPax)) && Number(explicitPax) >= 1
-      ? Number(explicitPax)
-      : getSelectedPaxCount();
-
-    passportState.groupCode = groupCode;
-    passportState.groupName = displayName;
-    passportState.deviceId = deviceId;
-
-    localStorage.setItem(LOCAL_GROUP_KEY, groupCode);
-
-    if (unsubscribeGroup) {
-      unsubscribeGroup();
-      unsubscribeGroup = null;
-    }
-
-    const localDoc = ensureLocalGroupDoc(groupCode, displayName, deviceId, requiredScans);
-    passportState.groupDoc = { ...localDoc };
-    renderPassportGrid();
-
-    if (isCloudConnected && db) {
-      try {
-        const groupRef = doc(db, "groups", groupCode);
-        const existingSnap = await getDoc(groupRef);
-        if (!existingSnap.exists()) {
-          await setDoc(groupRef, {
-            groupCode,
-            groupName: displayName,
-            points: 0,
-            requiredScans,
-            members: [deviceId],
-            memberUids: currentUid ? [currentUid] : [],
-            landmarks: {},
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          });
-        } else {
-          const existingData = existingSnap.data();
-          const resolvedPax = Number.isFinite(Number(explicitPax)) && Number(explicitPax) >= 1
-            ? requiredScans
-            : getRequiredScansForGroup(existingData);
-
-          const updates = {
-            groupName: existingData.groupName || displayName,
-            requiredScans: resolvedPax,
-            members: arrayUnion(deviceId),
-            updatedAt: serverTimestamp()
-          };
-          if (currentUid) {
-            updates.memberUids = arrayUnion(currentUid);
-          }
-          await updateDoc(groupRef, updates);
-        }
-
-        unsubscribeGroup = onSnapshot(groupRef, (snap) => {
-          if (snap.exists()) {
-            const data = snap.data();
-            passportState.groupDoc = data;
-            passportState.groupName = data.groupName || displayName;
-            renderPassportGrid();
-          }
-        });
-      } catch (err) {
-        console.warn("Squad cloud bind fallback:", err);
-        updateSyncPill(false, err.code || "check rules");
-      }
-    }
-  }
-
-  async function initFirebaseSafely() {
-    try {
-      app = initializeApp(firebaseConfig);
-      auth = getAuth(app);
-      db = initializeFirestore(app, {
-        localCache: persistentLocalCache({
-          tabManager: persistentMultipleTabManager()
-        })
-      });
-
-      await signInAnonymously(auth);
-      onAuthStateChanged(auth, (user) => {
-        if (user) {
-          currentUid = user.uid;
-          updateSyncPill(true);
-          attachCloudListeners();
-          bindSquadSession(passportState.groupName);
-        }
-      });
-    } catch (err) {
-      console.warn("Firebase connection fallback:", err);
-      updateSyncPill(false, err.code || "auth/network");
-      bindSquadSession(passportState.groupName);
-    }
-  }
-
-  function attachCloudListeners() {
-    if (!db) return;
-
-    if (unsubscribeArrivals) unsubscribeArrivals();
-    unsubscribeArrivals = onSnapshot(collection(db, "checkpointArrivals"), (snapshot) => {
-      const map = {};
-      snapshot.forEach((docSnap) => {
-        const data = docSnap.data();
-        map[docSnap.id] = Array.isArray(data.finishedGroups) ? data.finishedGroups : [];
-      });
-      passportState.arrivalsByLandmark = map;
-      syncMapWithPassport();
-    });
-
-    if (unsubscribeLeaderboard) unsubscribeLeaderboard();
-    const lbQuery = query(collection(db, "groups"), orderBy("points", "desc"));
-    unsubscribeLeaderboard = onSnapshot(lbQuery, (snapshot) => {
-      const rows = [];
-      snapshot.forEach((docSnap) => rows.push(docSnap.data()));
-      passportState.leaderboardRows = rows;
-      renderLeaderboard();
-    });
-  }
-
-  function populateSimulatorDropdown() {
-    const select = document.getElementById("sim-landmark-select");
-    if (!select) return;
-    select.innerHTML = LANDMARKS.map(
-      (lm, idx) => `<option value="${lm.qrCode}">#${idx + 1} ${lm.name} (${lm.qrCode})</option>`
-    ).join("");
-  }
-
-  window.openQrScannerModal = async function (preferredLandmarkId = null) {
-    const modal = document.getElementById("qr-scanner-modal");
-    const feedback = document.getElementById("scanner-feedback");
-    const hint = document.getElementById("scanner-target-hint");
-    const select = document.getElementById("sim-landmark-select");
-
-    if (!modal) return;
-    if (feedback) feedback.textContent = "";
-
-    const matched = preferredLandmarkId ? LANDMARKS.find((l) => l.id === preferredLandmarkId) : null;
-    if (matched && select) {
-      select.value = matched.qrCode;
-    }
-    if (hint) {
-      hint.textContent = matched
-        ? `Target stop: ${matched.name} (${matched.qrCode})`
-        : "Point camera at any UPV CampusQuest landmark QR code";
-    }
-
-    modal.classList.remove("hidden");
-
-    if (window.Html5Qrcode && !isScannerRunning) {
-      try {
-        html5QrScanner = new window.Html5Qrcode("qr-reader");
-        await html5QrScanner.start(
-          { facingMode: "environment" },
-          { fps: 10, qrbox: { width: 220, height: 220 } },
-          async (decodedText) => {
-            await processCheckpointScan(decodedText);
-            await window.closeQrScannerModal();
-          },
-          () => {}
-        );
-        isScannerRunning = true;
-      } catch {
-        if (feedback) {
-          feedback.textContent = "Camera unavailable on this device — use the Quick Test Simulator below.";
-        }
-      }
-    }
-  };
-
-  window.closeQrScannerModal = async function () {
-    const modal = document.getElementById("qr-scanner-modal");
-    if (html5QrScanner && isScannerRunning) {
-      try {
-        await html5QrScanner.stop();
-        await html5QrScanner.clear();
-      } catch {}
-      isScannerRunning = false;
-    }
-    if (modal) modal.classList.add("hidden");
-  };
-
-  window.runSimulatedScan = async function () {
-    const select = document.getElementById("sim-landmark-select");
-    if (!select || !select.value) return;
-    await processCheckpointScan(select.value);
-  };
-
-  window.openScannerForSelectedCheckpoint = function () {
-    const cp = Array.isArray(window.mapState?.checkpoints)
-      ? window.mapState.checkpoints[window.mapState.selectedId]
-      : null;
-    const matched = cp
-      ? LANDMARKS.find((l) => l.mapIndex === cp.id || l.name.toLowerCase() === cp.shortName.toLowerCase())
-      : null;
-    window.openQrScannerModal(matched ? matched.id : null);
-  };
-
-  window.openRewardModal = function () {
-    const completedCount = getCompletedStampsCount();
-    if (completedCount < LANDMARKS.length) {
-      renderRewardVoucherState(completedCount);
-      showToast(`Reward QR is locked (${completedCount}/${LANDMARKS.length} stamps completed).`);
-      return;
-    }
-
-    const modal = document.getElementById("reward-qr-modal");
-    const codeBox = document.getElementById("reward-voucher-code-box");
-    if (codeBox) {
-      codeBox.textContent = `UPV-CQ-REWARD-${passportState.groupCode}-11OF11`;
-    }
-    if (modal) modal.classList.remove("hidden");
-  };
-
-  window.closeRewardModal = function () {
-    const modal = document.getElementById("reward-qr-modal");
-    if (modal) modal.classList.add("hidden");
-  };
-
-  window.handlePassportGroupSubmit = async function () {
-    const input = document.getElementById("passport-group-input");
-    if (!input) return;
-    const val = input.value.trim();
-    if (!val) return;
-    await bindSquadSession(val);
-    input.value = "";
-    showToast(`Synced to squad: ${passportState.groupName}`);
-  };
-
-  window.syncSquadFromRegistration = async function (teamName, paxCount) {
-    await bindSquadSession(teamName, paxCount);
-  };
-
-  window.updateGroupRequiredScans = async function (paxCount) {
-    const cleanPax = Number.isFinite(Number(paxCount)) && Number(paxCount) >= 1 ? Number(paxCount) : 4;
-    if (passportState.groupDoc) {
-      passportState.groupDoc = { ...passportState.groupDoc, requiredScans: cleanPax };
-      renderPassportGrid();
-    }
-    if (isCloudConnected && db && passportState.groupCode) {
-      try {
-        await setDoc(
-          doc(db, "groups", passportState.groupCode),
-          { requiredScans: cleanPax, updatedAt: serverTimestamp() },
-          { merge: true }
-        );
-      } catch {}
-    } else if (passportState.groupCode) {
-      ensureLocalGroupDoc(
-        passportState.groupCode,
-        passportState.groupName,
-        passportState.deviceId || getPersistentDeviceId(),
-        cleanPax
-      );
-    }
-  };
-
-  populateSimulatorDropdown();
-  renderPassportGrid();
-  renderLeaderboard();
-  initFirebaseSafely();
-</script>
-
-<script>
   const mapCheckpoints = [
     {
       id: 0,
@@ -2038,11 +1067,8 @@ const firebaseConfig = {
       shortName: "JHS/SHS Bldg",
       x: 160,
       y: 58,
-      teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
-      scanCount: 0,
-      requiredScans: 4,
       riddle: "Located near the Ybiernas St. & General Luna corner, where Grade 7–12 scholars have their homeroom classes.",
       hint: "Northwest corner building next to the General Luna St. exit, housing Junior and Senior High School classrooms.",
       unlocked: false
@@ -2053,11 +1079,8 @@ const firebaseConfig = {
       shortName: "Principal's Office",
       x: 160,
       y: 72,
-      teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
-      scanCount: 0,
-      requiredScans: 4,
       riddle: "Right beside the JHS/SHS wing where school leadership, visitor passes, and student permits are signed.",
       hint: "Located in the extension wing directly east of the JHS/SHS Building along the northern walkway.",
       unlocked: false
@@ -2068,11 +1091,8 @@ const firebaseConfig = {
       shortName: "Canteen",
       x: 311,
       y: 36,
-      teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
-      scanCount: 0,
-      requiredScans: 4,
       riddle: "Hungry between classes or campus tours? Follow the aroma of fresh snacks along the northern Ybiernas St. walkway.",
       hint: "Situated along the northern Ybiernas St. perimeter beside the Coop & Garage strip.",
       unlocked: false
@@ -2083,11 +1103,8 @@ const firebaseConfig = {
       shortName: "Admin Office",
       x: 583,
       y: 233,
-      teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
-      scanCount: 0,
-      requiredScans: 4,
       riddle: "Find the Administrative Services Building tucked northeast of the Main Building lawn.",
       hint: "Administrative Services Building located northeast of the Main Building near Balay Ilonggo.",
       unlocked: false
@@ -2098,11 +1115,8 @@ const firebaseConfig = {
       shortName: "Oblation",
       x: 451,
       y: 155,
-      teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
-      scanCount: 0,
-      requiredScans: 4,
       riddle: "Arms stretched wide toward the Delgado St. entrance—the iconic symbol of selfless service and favorite visitor photo spot.",
       hint: "Central plaza landmark directly in front of the Main Building facing the Delgado St. driveway.",
       unlocked: false
@@ -2113,11 +1127,8 @@ const firebaseConfig = {
       shortName: "GCEB",
       x: 131,
       y: 158,
-      teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
-      scanCount: 0,
-      requiredScans: 4,
       riddle: "Standing parallel to General Luna St. right behind the western drop-off arc.",
       hint: "Western perimeter academic building directly behind the General Luna St. drop-off area.",
       unlocked: false
@@ -2128,11 +1139,8 @@ const firebaseConfig = {
       shortName: "Gym",
       x: 184,
       y: 158,
-      teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
-      scanCount: 0,
-      requiredScans: 4,
       riddle: "Where PE classes, indoor court games, and school assemblies echo across the west side of campus.",
       hint: "Multi-purpose gymnasium complex located east of GCEB and north of the Auditorium.",
       unlocked: false
@@ -2143,11 +1151,8 @@ const firebaseConfig = {
       shortName: "Auditorium",
       x: 159,
       y: 246,
-      teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
-      scanCount: 0,
-      requiredScans: 4,
       riddle: "The grand venue for student orientations, cultural shows, and campus events near Infante Ave.",
       hint: "Southwest corner hall accessible from the Infante Ave. and General Luna St. intersection.",
       unlocked: false
@@ -2158,11 +1163,8 @@ const firebaseConfig = {
       shortName: "Museum",
       x: 362,
       y: 154,
-      teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
-      scanCount: 0,
-      requiredScans: 4,
       riddle: "A must-visit stop for guests! Preserving Western Visayas culture, local history, and university archives.",
       hint: "Located northwest of the Main Building in the heritage building cluster.",
       unlocked: false
@@ -2173,11 +1175,8 @@ const firebaseConfig = {
       shortName: "Registrar",
       x: 539,
       y: 234,
-      teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
-      scanCount: 0,
-      requiredScans: 4,
       riddle: "Where official class records, enrollment forms, and student credentials are processed near the southern wing.",
       hint: "Located along the southern edge of the Main Building near the Infante Ave. faculty parking area.",
       unlocked: false
@@ -2188,16 +1187,15 @@ const firebaseConfig = {
       shortName: "HSU",
       x: 482,
       y: 67,
-      teamsFinishedBefore: 0,
       earnedPoints: 0,
       earnedPlaceLabel: null,
-      scanCount: 0,
-      requiredScans: 4,
       riddle: "Need your incoming student medical clearance or first-aid assistance? Head to the eastern clinic wing.",
       hint: "Campus clinic situated on the northeast side past Balay Ilonggo toward Delgado St.",
       unlocked: false
     }
   ];
+
+  const SOLO_STORAGE_KEY = "upv_cq_solo_state_v1";
 
   const mapState = {
     checkpoints: mapCheckpoints,
@@ -2205,6 +1203,73 @@ const firebaseConfig = {
     userPos: { x: 392, y: 176 },
     mode: "quest"
   };
+
+  let soloState = {
+    explorerName: "Team Iskolar",
+    participantType: "Incoming Grade 7 (JHS)",
+    points: 0,
+    stamps: {}
+  };
+
+  let html5QrScanner = null;
+  let isScannerRunning = false;
+  let scanBusy = false;
+
+  function toCode(rawName) {
+    const cleaned = String(rawName || "")
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    return cleaned || "SOLO-EXPLORER";
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function saveSoloState() {
+    try {
+      localStorage.setItem(SOLO_STORAGE_KEY, JSON.stringify(soloState));
+    } catch {}
+  }
+
+  function loadSoloState() {
+    try {
+      const raw = localStorage.getItem(SOLO_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          soloState = {
+            explorerName: parsed.explorerName || "Team Iskolar",
+            participantType: parsed.participantType || "Incoming Grade 7 (JHS)",
+            points: Number(parsed.points || 0),
+            stamps: parsed.stamps && typeof parsed.stamps === "object" ? parsed.stamps : {}
+          };
+        }
+      }
+    } catch {}
+
+    const nameInput = document.getElementById("teamName");
+    const typeSelect = document.getElementById("participantType");
+    if (nameInput && !nameInput.value) nameInput.value = soloState.explorerName;
+    if (typeSelect && soloState.participantType) typeSelect.value = soloState.participantType;
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById("cq-toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.remove("hidden");
+    clearTimeout(window.__cqToastTimer);
+    window.__cqToastTimer = setTimeout(() => {
+      toast.classList.add("hidden");
+    }, 3200);
+  }
 
   function showRegistration() {
     document.getElementById("homeScreen").classList.add("hidden");
@@ -2223,21 +1288,6 @@ const firebaseConfig = {
   function quickFill() {
     document.getElementById("teamName").value = "Team Iskolar";
     document.getElementById("participantType").value = "Incoming Grade 7 (JHS)";
-    document.getElementById("teamMembers").value = "4";
-    updateMemberRule();
-  }
-
-  function updateMemberRule() {
-    const members = parseInt(document.getElementById("teamMembers").value, 10) || 4;
-    const el = document.getElementById("memberCountText");
-    if (el) el.textContent = members;
-    mapState.checkpoints.forEach((cp) => {
-      cp.requiredScans = members;
-    });
-    if (typeof window.updateGroupRequiredScans === "function") {
-      window.updateGroupRequiredScans(members);
-    }
-    updateMapDetails();
   }
 
   function showQuestScreen() {
@@ -2253,16 +1303,20 @@ const firebaseConfig = {
     window.scrollTo(0, 0);
   }
 
-  async function startQuest(event) {
+  function startQuest(event) {
     event.preventDefault();
     const form = document.getElementById("teamForm");
     if (!form.reportValidity()) return;
     const teamNameInput = document.getElementById("teamName");
-    const teamName = teamNameInput ? teamNameInput.value.trim() : "Team Iskolar";
-    const paxCount = parseInt(document.getElementById("teamMembers").value, 10) || 4;
-    if (typeof window.syncSquadFromRegistration === "function") {
-      await window.syncSquadFromRegistration(teamName, paxCount);
+    const typeSelect = document.getElementById("participantType");
+    if (teamNameInput && teamNameInput.value.trim()) {
+      soloState.explorerName = teamNameInput.value.trim();
     }
+    if (typeSelect && typeSelect.value) {
+      soloState.participantType = typeSelect.value;
+    }
+    saveSoloState();
+    renderAll();
     showQuestScreen();
   }
 
@@ -2347,6 +1401,17 @@ const firebaseConfig = {
     updateMapDetails();
   }
 
+  function syncMapWithSolo() {
+    mapState.checkpoints.forEach((cp, idx) => {
+      const lm = LANDMARKS.find((item) => item.mapIndex === idx);
+      if (!lm) return;
+      const stamp = soloState.stamps[lm.id];
+      cp.unlocked = Boolean(stamp);
+      cp.earnedPoints = stamp ? stamp.pointsEarned : 0;
+      cp.earnedPlaceLabel = stamp ? stamp.placeLabel : null;
+    });
+  }
+
   function renderMapPins() {
     const layer = document.getElementById("map-pins-layer");
     if (!layer) return;
@@ -2418,18 +1483,9 @@ const firebaseConfig = {
       }
     });
 
-    const reward =
-      cp.teamsFinishedBefore === 0
-        ? { label: "1st Place", points: 150, badge: "🥇 1st Place" }
-        : cp.teamsFinishedBefore === 1
-          ? { label: "2nd Place", points: 125, badge: "🥈 2nd Place" }
-          : cp.teamsFinishedBefore === 2
-            ? { label: "3rd Place", points: 100, badge: "🥉 3rd Place" }
-            : { label: "4th+ Place", points: 75, badge: "🏅 4th+ Place" };
-
-    set("clue-badge-status", cp.unlocked ? `Finished ${cp.earnedPlaceLabel} (+${cp.earnedPoints} pts)` : `${reward.badge} (+${reward.points} pts)`);
-    set("placement-teams-ahead", `${cp.teamsFinishedBefore} teams scanned so far — ${cp.scanCount || 0}/${cp.requiredScans || 4} squad scans`);
-    set("placement-potential-pts", `+${reward.points} pts`);
+    set("clue-badge-status", cp.unlocked ? `Stamped (${cp.earnedPlaceLabel || "1ST PLACE"}) +${cp.earnedPoints} pts` : "🥇 1st Place (+150 pts)");
+    set("placement-teams-ahead", cp.unlocked ? "Already stamped on this device" : "Scan QR once to stamp this stop");
+    set("placement-potential-pts", "+150 pts");
 
     const done = document.getElementById("tour-complete-banner");
     if (done) {
@@ -2439,8 +1495,8 @@ const firebaseConfig = {
     const scan = document.getElementById("btn-scan-qr");
     if (scan) {
       scan.innerHTML = cp.unlocked
-        ? `<i class="fa-solid fa-circle-check"></i><span>Completed (${cp.earnedPlaceLabel})</span>`
-        : `<i class="fa-solid fa-qrcode text-gold-300"></i><span>Gather Team &amp; Scan QR (${cp.scanCount || 0}/${cp.requiredScans || 4})</span>`;
+        ? `<i class="fa-solid fa-circle-check"></i><span>Completed (+${cp.earnedPoints} pts)</span>`
+        : `<i class="fa-solid fa-qrcode text-gold-300"></i><span>Scan Checkpoint QR</span>`;
     }
   }
 
@@ -2459,7 +1515,7 @@ const firebaseConfig = {
   }
 
   function centerOnUser() {
-    moveMapUser(mapState.userPos.x, mapState.userPos.y, "Live GPS: Centered on Your Squad");
+    moveMapUser(mapState.userPos.x, mapState.userPos.y, "Live GPS: Centered on You");
   }
 
   function simulateWalkToSelected() {
@@ -2467,10 +1523,338 @@ const firebaseConfig = {
     moveMapUser(cp.x, cp.y + 12, `Live GPS: Arrived at ${cp.shortName}`);
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function getCompletedStampsCount() {
+    return LANDMARKS.filter((lm) => Boolean(soloState.stamps[lm.id])).length;
+  }
+
+  function renderRewardVoucherState(completedCount) {
+    const isUnlocked = completedCount >= LANDMARKS.length;
+    const card = document.getElementById("reward-voucher-card");
+    const badge = document.getElementById("reward-lock-badge");
+    const icon = document.getElementById("reward-lock-icon");
+    const statusText = document.getElementById("reward-status-text");
+    const helperText = document.getElementById("reward-helper-text");
+    const btn = document.getElementById("reward-qr-btn");
+    const modal = document.getElementById("reward-qr-modal");
+    const codeBox = document.getElementById("reward-voucher-code-box");
+
+    if (!card || !badge || !icon || !statusText || !helperText || !btn) return;
+
+    if (!isUnlocked) {
+      card.className = "rounded-3xl border p-5 transition bg-slate-100 border-slate-200 opacity-80";
+      card.setAttribute("aria-disabled", "true");
+      badge.className = "px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-extrabold uppercase flex items-center gap-1";
+      icon.className = "fa-solid fa-lock";
+      statusText.textContent = `Locked (${completedCount}/${LANDMARKS.length} Stamps)`;
+      helperText.textContent = `Complete all ${LANDMARKS.length} UPV campus stops to unlock your redeemable Reward QR voucher.`;
+      btn.disabled = true;
+      btn.setAttribute("aria-disabled", "true");
+      btn.setAttribute("tabindex", "-1");
+      btn.className = "px-4 py-3 rounded-2xl bg-slate-300 text-slate-500 text-xs font-extrabold uppercase flex items-center gap-2 cursor-not-allowed pointer-events-none shrink-0 transition";
+      btn.innerHTML = '<i class="fa-solid fa-lock"></i><span>Reward QR Locked</span>';
+
+      if (modal && !modal.classList.contains("hidden")) modal.classList.add("hidden");
+      if (codeBox) codeBox.textContent = "";
+    } else {
+      card.className = "rounded-3xl border-2 p-5 transition bg-gradient-to-r from-amber-50 via-yellow-50 to-maroon-50 border-gold-400 shadow-sm";
+      card.removeAttribute("aria-disabled");
+      badge.className = "px-2.5 py-0.5 rounded-full bg-gold-300/40 text-maroon-900 text-[11px] font-extrabold uppercase flex items-center gap-1";
+      icon.className = "fa-solid fa-unlock text-gold-600";
+      statusText.textContent = `Unlocked (${completedCount}/${LANDMARKS.length} Stamps)`;
+      helperText.textContent = "All 11 campus stops completed! Tap to open your redeemable USC Hub Reward QR code.";
+      btn.disabled = false;
+      btn.removeAttribute("aria-disabled");
+      btn.removeAttribute("tabindex");
+      btn.className = "px-4 py-3 rounded-2xl bg-maroon-800 hover:bg-maroon-900 active:scale-[0.98] text-gold-300 text-xs font-extrabold uppercase flex items-center gap-2 shadow-sm cursor-pointer shrink-0 transition";
+      btn.innerHTML = '<i class="fa-solid fa-qrcode"></i><span>Open Reward QR</span>';
+    }
+  }
+
+  function renderPassportGrid() {
+    const grid = document.getElementById("passport-grid");
+    const badge = document.getElementById("passport-progress-badge");
+    const pointsEl = document.getElementById("passport-total-points");
+    const titleEl = document.getElementById("passport-squad-title");
+
+    if (!grid) return;
+
+    const code = toCode(soloState.explorerName);
+    if (titleEl) {
+      titleEl.innerHTML = `${escapeHtml(soloState.explorerName)} <span class="text-xs font-semibold text-slate-500">(${escapeHtml(code)})</span>`;
+    }
+    if (pointsEl) {
+      pointsEl.textContent = `${Number(soloState.points || 0)} pts`;
+    }
+
+    const completedCount = getCompletedStampsCount();
+
+    grid.innerHTML = LANDMARKS.map((lm, idx) => {
+      const stamp = soloState.stamps[lm.id];
+      const completed = Boolean(stamp);
+
+      const cardStyle = completed
+        ? "bg-emerald-50/70 border-emerald-300"
+        : "bg-white border-maroon-100 hover:border-maroon-300";
+
+      const statusBadge = completed
+        ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase">✓ ${escapeHtml(stamp.placeLabel || "1ST PLACE")} (+${stamp.pointsEarned || 150})</span>`
+        : `<span class="px-2.5 py-0.5 rounded-full bg-maroon-100 text-maroon-800 text-[10px] font-extrabold uppercase">0/1 Scan</span>`;
+
+      const actionNote = completed ? "Checkpoint stamped" : "Tap to scan QR code";
+
+      return `
+        <button
+          type="button"
+          onclick="openQrScannerModal('${lm.id}')"
+          class="text-left rounded-2xl border p-4 shadow-2xs transition flex flex-col justify-between gap-3 ${cardStyle}"
+        >
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-slate-400">#${idx + 1} • ${lm.qrCode}</span>
+              <h3 class="font-display text-base font-extrabold text-slate-900 mt-0.5">${escapeHtml(lm.name)}</h3>
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+            <span class="font-semibold ${completed ? "text-emerald-700" : "text-slate-600"}">${actionNote}</span>
+            <i class="fa-solid ${completed ? "fa-circle-check text-emerald-600" : "fa-qrcode text-maroon-800"}"></i>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    if (badge) {
+      badge.textContent = `${completedCount}/${LANDMARKS.length}`;
+    }
+
+    renderRewardVoucherState(completedCount);
+  }
+
+  function renderLeaderboard() {
+    const listEl = document.getElementById("leaderboard-list");
+    if (!listEl) return;
+
+    const stamps = getCompletedStampsCount();
+    listEl.innerHTML = `
+      <div class="rounded-2xl border p-4 flex items-center justify-between gap-3 bg-maroon-50 border-maroon-300">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full flex items-center justify-center font-display font-extrabold text-xs bg-gold-400 text-maroon-950">
+            #1
+          </span>
+          <div>
+            <p class="font-display font-extrabold text-sm text-slate-900">
+              ${escapeHtml(soloState.explorerName)}
+              <span class="ml-1.5 text-[10px] px-2 py-0.5 rounded-full bg-maroon-800 text-white">YOU</span>
+            </p>
+            <p class="text-[11px] text-slate-500">${escapeHtml(soloState.participantType)} • ${stamps}/${LANDMARKS.length} stamps completed</p>
+          </div>
+        </div>
+        <span class="font-display font-extrabold text-base text-maroon-800">${Number(soloState.points || 0)} pts</span>
+      </div>
+    `;
+  }
+
+  function renderAll() {
+    syncMapWithSolo();
     renderMapPins();
     renderDirectoryChips();
     updateMapDetails();
+    renderPassportGrid();
+    renderLeaderboard();
+  }
+
+  function matchLandmarkFromPayload(rawText) {
+    const normalized = String(rawText || "").trim().toUpperCase();
+    if (!normalized) return null;
+
+    const exact = LANDMARKS.find((lm) => lm.qrCode.toUpperCase() === normalized);
+    if (exact) return exact;
+
+    const includesCode = LANDMARKS.find((lm) => normalized.includes(lm.qrCode.toUpperCase()));
+    if (includesCode) return includesCode;
+
+    const lower = normalized.toLowerCase();
+    return (
+      LANDMARKS.find(
+        (lm) =>
+          lower.includes(lm.name.toLowerCase()) ||
+          lm.keywords.some((kw) => lower.includes(kw))
+      ) || null
+    );
+  }
+
+  async function processCheckpointScan(rawPayload) {
+    if (scanBusy) return;
+    scanBusy = true;
+
+    try {
+      const feedbackEl = document.getElementById("scanner-feedback");
+      const landmark = matchLandmarkFromPayload(rawPayload);
+
+      if (!landmark) {
+        if (feedbackEl) {
+          feedbackEl.className = "text-xs font-bold text-center text-rose-700";
+          feedbackEl.textContent = `Unrecognized QR code: "${rawPayload}"`;
+        }
+        return;
+      }
+
+      if (soloState.stamps[landmark.id]) {
+        const msg = `${landmark.name} is already stamped on your passport!`;
+        if (feedbackEl) {
+          feedbackEl.className = "text-xs font-bold text-center text-amber-700";
+          feedbackEl.textContent = msg;
+        }
+        showToast(msg);
+        return;
+      }
+
+      const pointsEarned = 150;
+      soloState.stamps[landmark.id] = {
+        placeLabel: "1ST PLACE",
+        pointsEarned,
+        scannedAt: new Date().toISOString()
+      };
+      soloState.points = Number(soloState.points || 0) + pointsEarned;
+      saveSoloState();
+      renderAll();
+
+      const msg = `STAMPED! ${landmark.name} — 1ST PLACE (+${pointsEarned} pts)!`;
+      if (feedbackEl) {
+        feedbackEl.className = "text-xs font-bold text-center text-emerald-700";
+        feedbackEl.textContent = msg;
+      }
+      showToast(msg);
+    } finally {
+      setTimeout(() => {
+        scanBusy = false;
+      }, 350);
+    }
+  }
+
+  function populateSimulatorDropdown() {
+    const select = document.getElementById("sim-landmark-select");
+    if (!select) return;
+    select.innerHTML = LANDMARKS.map(
+      (lm, idx) => `<option value="${lm.qrCode}">#${idx + 1} ${lm.name} (${lm.qrCode})</option>`
+    ).join("");
+  }
+
+  async function openQrScannerModal(preferredLandmarkId = null) {
+    const modal = document.getElementById("qr-scanner-modal");
+    const feedback = document.getElementById("scanner-feedback");
+    const hint = document.getElementById("scanner-target-hint");
+    const select = document.getElementById("sim-landmark-select");
+
+    if (!modal) return;
+    if (feedback) feedback.textContent = "";
+
+    const matched = preferredLandmarkId ? LANDMARKS.find((l) => l.id === preferredLandmarkId) : null;
+    if (matched && select) {
+      select.value = matched.qrCode;
+    }
+    if (hint) {
+      hint.textContent = matched
+        ? `Target stop: ${matched.name} (${matched.qrCode})`
+        : "Point camera at any UPV CampusQuest landmark QR code";
+    }
+
+    modal.classList.remove("hidden");
+
+    if (window.Html5Qrcode && !isScannerRunning) {
+      try {
+        html5QrScanner = new window.Html5Qrcode("qr-reader");
+        await html5QrScanner.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 220, height: 220 } },
+          async (decodedText) => {
+            await processCheckpointScan(decodedText);
+            await closeQrScannerModal();
+          },
+          () => {}
+        );
+        isScannerRunning = true;
+      } catch {
+        if (feedback) {
+          feedback.textContent = "Camera unavailable on this device — use the Quick Test Simulator below.";
+        }
+      }
+    }
+  }
+
+  async function closeQrScannerModal() {
+    const modal = document.getElementById("qr-scanner-modal");
+    if (html5QrScanner && isScannerRunning) {
+      try {
+        await html5QrScanner.stop();
+        await html5QrScanner.clear();
+      } catch {}
+      isScannerRunning = false;
+    }
+    if (modal) modal.classList.add("hidden");
+  }
+
+  async function runSimulatedScan() {
+    const select = document.getElementById("sim-landmark-select");
+    if (!select || !select.value) return;
+    await processCheckpointScan(select.value);
+  }
+
+  function openScannerForSelectedCheckpoint() {
+    const cp = mapState.checkpoints[mapState.selectedId];
+    const matched = cp
+      ? LANDMARKS.find((l) => l.mapIndex === cp.id || l.name.toLowerCase() === cp.shortName.toLowerCase())
+      : null;
+    openQrScannerModal(matched ? matched.id : null);
+  }
+
+  function openRewardModal() {
+    const completedCount = getCompletedStampsCount();
+    if (completedCount < LANDMARKS.length) {
+      renderRewardVoucherState(completedCount);
+      showToast(`Reward QR is locked (${completedCount}/${LANDMARKS.length} stamps completed).`);
+      return;
+    }
+
+    const modal = document.getElementById("reward-qr-modal");
+    const codeBox = document.getElementById("reward-voucher-code-box");
+    if (codeBox) {
+      codeBox.textContent = `UPV-CQ-SOLO-${toCode(soloState.explorerName)}-11OF11`;
+    }
+    if (modal) modal.classList.remove("hidden");
+  }
+
+  function closeRewardModal() {
+    const modal = document.getElementById("reward-qr-modal");
+    if (modal) modal.classList.add("hidden");
+  }
+
+  function handlePassportGroupSubmit() {
+    const input = document.getElementById("passport-group-input");
+    if (!input) return;
+    const val = input.value.trim();
+    if (!val) return;
+    soloState.explorerName = val;
+    saveSoloState();
+    renderAll();
+    input.value = "";
+    showToast(`Updated name to: ${soloState.explorerName}`);
+  }
+
+  function resetSoloProgress() {
+    if (!confirm("Clear all stamps and reset your solo points to 0?")) return;
+    soloState.points = 0;
+    soloState.stamps = {};
+    saveSoloState();
+    renderAll();
+    showToast("Solo progress reset.");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    populateSimulatorDropdown();
+    loadSoloState();
+    renderAll();
   });
 </script>
 
