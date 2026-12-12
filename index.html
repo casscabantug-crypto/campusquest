@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UPV CampusQuest — Digital Stamp Passport &amp; Quest (Solo)</title>
+  <title>UPV CampusQuest — Digital Stamp Passport &amp; Live Quest</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -445,7 +445,7 @@
     <section class="intro-section">
       <div class="top-label">
         <span class="label-icon"><i class="fa-solid fa-compass"></i></span>
-        FRESHMAN ORIENTATION 2026 • SOLO MODE
+        FRESHMAN ORIENTATION 2026 • LIVE QUEST
       </div>
 
       <div class="intro-content">
@@ -453,7 +453,7 @@
         <h1>Campus<span>Quest</span></h1>
         <p class="intro-description">
           Explore landmarks, solve riddles, scan QR checkpoints,
-          and earn campus rewards on your own device!
+          and climb the live campus scoreboard with other explorers!
         </p>
 
         <div class="illustration">
@@ -466,7 +466,7 @@
         <h2>Your Campus Adventure<br>Starts Here!</h2>
         <p class="welcome-text">
           Discover your new campus, find exciting places,
-          and collect all 11 stamps at your own pace.
+          and collect all 11 stamps while watching live updates.
         </p>
       </div>
 
@@ -485,12 +485,12 @@
 
     <section class="rules-section" id="rulesSection">
       <div class="rules-heading">
-        <h2>Solo Quest Rules &amp; Point Mechanics</h2>
-        <span class="rules-tag">Solo Mode</span>
+        <h2>Quest Rules &amp; Point Mechanics</h2>
+        <span class="rules-tag">Real-Time Sync</span>
       </div>
 
       <p class="rules-intro">
-        Explore all 11 campus landmarks on your device and collect stamps toward your reward:
+        Explore all 11 campus landmarks, earn placement points, and track live scans across devices:
       </p>
 
       <article class="rule-card">
@@ -506,8 +506,8 @@
       <article class="rule-card">
         <div class="rule-icon yellow-icon"><i class="fa-solid fa-trophy"></i></div>
         <div class="rule-content">
-          <h3>2. Checkpoint Points</h3>
-          <p>Earn points as you stamp each campus checkpoint and build your score:</p>
+          <h3>2. Checkpoint Placement Points</h3>
+          <p>Earn points based on your placement at each checkpoint:</p>
           <div class="points-grid">
             <div class="point-box first-place"><span>1ST PLACE</span><strong>+150 pts</strong></div>
             <div class="point-box"><span>2ND PLACE</span><strong>+125 pts</strong></div>
@@ -518,11 +518,11 @@
       </article>
 
       <article class="rule-card">
-        <div class="rule-icon green-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <div class="rule-icon green-icon"><i class="fa-solid fa-bolt"></i></div>
         <div class="rule-content">
-          <h3>3. Free Campus Map Directory Anytime</h3>
+          <h3>3. Live Scoreboard &amp; Activity Log</h3>
           <p>
-            Switch to <strong>Map Directory</strong> mode anytime to look up buildings and campus directions.
+            See active explorers, updated rankings, and recent checkpoint check-ins in real time on the Leaderboard tab.
           </p>
         </div>
       </article>
@@ -533,7 +533,7 @@
       </p>
 
       <button type="button" class="primary-button rules-button" onclick="showRegistration()">
-        Start Solo Quest
+        Start Quest
         <i class="fa-solid fa-arrow-right"></i>
       </button>
     </section>
@@ -557,7 +557,7 @@
       <div class="setup-title-row">
         <div>
           <h2>Explorer Setup</h2>
-          <p>Set your grade level and explorer / squad label for this device.</p>
+          <p>Set your grade level and explorer / squad name to join the live board.</p>
         </div>
         <button class="quick-fill" type="button" onclick="quickFill()">Quick Fill</button>
       </div>
@@ -582,14 +582,14 @@
         </div>
 
         <div class="verification-rule">
-          <h3>Solo Device Passport</h3>
+          <h3>Live Passport &amp; Scoreboard</h3>
           <p>
-            Progress is saved directly in this browser. Stamp all <strong>11</strong> checkpoints to unlock your completion reward voucher!
+            Your name, stamps, and points sync to the live scoreboard and activity log. Stamp all <strong>11</strong> checkpoints to unlock your completion reward voucher!
           </p>
         </div>
 
         <button type="submit" class="primary-button start-button">
-          Save &amp; Start Solo Quest
+          Join &amp; Start Quest
           <i class="fa-solid fa-arrow-right"></i>
         </button>
 
@@ -863,16 +863,16 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-maroon-100 text-maroon-800 text-[11px] font-extrabold uppercase">
                   UPV CampusQuest
                 </span>
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
-                  Solo Mode (Saved on Device)
+                <span id="sync-status-pill" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
+                  Connecting Live Sync...
                 </span>
               </div>
               <h2 id="passport-squad-title" class="font-display text-xl font-extrabold text-maroon-900 mt-1.5">
                 Team Iskolar <span class="text-xs font-semibold text-slate-500">(TEAM-ISKOLAR)</span>
               </h2>
               <p class="text-xs text-slate-600 mt-0.5">
-                Solo Explorer • <strong>1 scan</strong> stamps each checkpoint
+                Explorer • <strong>1 scan</strong> stamps each checkpoint &amp; updates live board
               </p>
             </div>
 
@@ -898,7 +898,7 @@
             <button type="button" onclick="handlePassportGroupSubmit()" class="px-4 py-2 rounded-full bg-maroon-100 hover:bg-maroon-200 text-maroon-900 text-xs font-bold transition">
               Update Name
             </button>
-            <button type="button" onclick="resetSoloProgress()" class="px-4 py-2 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold transition">
+            <button type="button" onclick="resetLocalProgress()" class="px-4 py-2 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold transition">
               Reset Stamps
             </button>
           </div>
@@ -952,19 +952,41 @@
         </div>
       </div>
 
-      <!-- TAB 3: LEADERBOARD -->
-      <div id="leaderboardPage" class="tab-page hidden space-y-4">
+      <!-- TAB 3: LEADERBOARD + LIVE ACTIVITY LOG -->
+      <div id="leaderboardPage" class="tab-page hidden space-y-5">
         <div class="bg-white rounded-3xl shadow-sm border border-maroon-100 p-5 flex items-center justify-between">
           <div>
-            <h2 class="font-display text-lg font-extrabold text-maroon-900">Solo Scoreboard</h2>
-            <p class="text-xs text-slate-600 mt-0.5">Your points and stamp progress saved on this device.</p>
+            <h2 class="font-display text-lg font-extrabold text-maroon-900">Real-Time Scoreboard</h2>
+            <p class="text-xs text-slate-600 mt-0.5">Live rankings across active explorers &amp; squads.</p>
           </div>
-          <span class="px-3 py-1 rounded-full bg-maroon-100 text-maroon-800 text-xs font-bold">
-            <i class="fa-solid fa-trophy mr-1 text-gold-600"></i> Solo
+          <span id="lb-live-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+            <i class="fa-solid fa-trophy mr-1 text-gold-600"></i> Syncing...
           </span>
         </div>
 
-        <div id="leaderboard-list" class="space-y-2.5"></div>
+        <div id="leaderboard-list" class="space-y-2.5">
+          <div class="bg-white rounded-2xl border border-maroon-100 p-4 text-xs text-slate-500">
+            Loading live scoreboard...
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm border border-maroon-100 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display text-base font-extrabold text-maroon-900">Live Activity Log</h3>
+              <p class="text-xs text-slate-500">Recent check-ins, stamps, and quest milestones.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-maroon-50 text-maroon-800 text-[11px] font-bold">
+              <i class="fa-solid fa-bolt mr-1 text-gold-600"></i> Live Feed
+            </span>
+          </div>
+
+          <div id="activity-log-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+            <div class="rounded-2xl bg-maroon-50/40 border border-maroon-100 p-3 text-xs text-slate-500">
+              No recent activity yet.
+            </div>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -1045,7 +1067,45 @@
 <!-- TOAST NOTIFICATION -->
 <div id="cq-toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg max-w-[90vw] text-center"></div>
 
-<script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    addDoc,
+    collection,
+    onSnapshot,
+    query,
+    orderBy,
+    limit,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAlmD2v0yKr-ktmQfbJpVE2yMe1a8hJI_k",
+    authDomain: "campusquest-live.firebaseapp.com",
+    projectId: "campusquest-live",
+    storageBucket: "campusquest-live.firebasestorage.app",
+    messagingSenderId: "894000961225",
+    appId: "1:894000961225:web:62ef0db101314886b2df18",
+    measurementId: "G-PKZ4PR8QQX"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  try {
+    getAnalytics(app);
+  } catch {}
+
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
   const LANDMARKS = [
     { id: "hsu", name: "HSU", qrCode: "UPV-CQ-HSU", mapIndex: 10, keywords: ["hsu", "health services", "clinic"] },
     { id: "admin-office", name: "Admin Office", qrCode: "UPV-CQ-ADMIN", mapIndex: 3, keywords: ["admin", "administration"] },
@@ -1061,141 +1121,30 @@
   ];
 
   const mapCheckpoints = [
-    {
-      id: 0,
-      name: "JHS / SHS Building",
-      shortName: "JHS/SHS Bldg",
-      x: 160,
-      y: 58,
-      earnedPoints: 0,
-      earnedPlaceLabel: null,
-      riddle: "Located near the Ybiernas St. & General Luna corner, where Grade 7–12 scholars have their homeroom classes.",
-      hint: "Northwest corner building next to the General Luna St. exit, housing Junior and Senior High School classrooms.",
-      unlocked: false
-    },
-    {
-      id: 1,
-      name: "Principal's Office",
-      shortName: "Principal's Office",
-      x: 160,
-      y: 72,
-      earnedPoints: 0,
-      earnedPlaceLabel: null,
-      riddle: "Right beside the JHS/SHS wing where school leadership, visitor passes, and student permits are signed.",
-      hint: "Located in the extension wing directly east of the JHS/SHS Building along the northern walkway.",
-      unlocked: false
-    },
-    {
-      id: 2,
-      name: "Campus Canteen",
-      shortName: "Canteen",
-      x: 311,
-      y: 36,
-      earnedPoints: 0,
-      earnedPlaceLabel: null,
-      riddle: "Hungry between classes or campus tours? Follow the aroma of fresh snacks along the northern Ybiernas St. walkway.",
-      hint: "Situated along the northern Ybiernas St. perimeter beside the Coop & Garage strip.",
-      unlocked: false
-    },
-    {
-      id: 3,
-      name: "Admin Office",
-      shortName: "Admin Office",
-      x: 583,
-      y: 233,
-      earnedPoints: 0,
-      earnedPlaceLabel: null,
-      riddle: "Find the Administrative Services Building tucked northeast of the Main Building lawn.",
-      hint: "Administrative Services Building located northeast of the Main Building near Balay Ilonggo.",
-      unlocked: false
-    },
-    {
-      id: 4,
-      name: "The Oblation",
-      shortName: "Oblation",
-      x: 451,
-      y: 155,
-      earnedPoints: 0,
-      earnedPlaceLabel: null,
-      riddle: "Arms stretched wide toward the Delgado St. entrance—the iconic symbol of selfless service and favorite visitor photo spot.",
-      hint: "Central plaza landmark directly in front of the Main Building facing the Delgado St. driveway.",
-      unlocked: false
-    },
-    {
-      id: 5,
-      name: "GCEB (Gelia Castillo Bldg)",
-      shortName: "GCEB",
-      x: 131,
-      y: 158,
-      earnedPoints: 0,
-      earnedPlaceLabel: null,
-      riddle: "Standing parallel to General Luna St. right behind the western drop-off arc.",
-      hint: "Western perimeter academic building directly behind the General Luna St. drop-off area.",
-      unlocked: false
-    },
-    {
-      id: 6,
-      name: "Campus Gym",
-      shortName: "Gym",
-      x: 184,
-      y: 158,
-      earnedPoints: 0,
-      earnedPlaceLabel: null,
-      riddle: "Where PE classes, indoor court games, and school assemblies echo across the west side of campus.",
-      hint: "Multi-purpose gymnasium complex located east of GCEB and north of the Auditorium.",
-      unlocked: false
-    },
-    {
-      id: 7,
-      name: "University Auditorium",
-      shortName: "Auditorium",
-      x: 159,
-      y: 246,
-      earnedPoints: 0,
-      earnedPlaceLabel: null,
-      riddle: "The grand venue for student orientations, cultural shows, and campus events near Infante Ave.",
-      hint: "Southwest corner hall accessible from the Infante Ave. and General Luna St. intersection.",
-      unlocked: false
-    },
-    {
-      id: 8,
-      name: "Campus Museum",
-      shortName: "Museum",
-      x: 362,
-      y: 154,
-      earnedPoints: 0,
-      earnedPlaceLabel: null,
-      riddle: "A must-visit stop for guests! Preserving Western Visayas culture, local history, and university archives.",
-      hint: "Located northwest of the Main Building in the heritage building cluster.",
-      unlocked: false
-    },
-    {
-      id: 9,
-      name: "Office of the Registrar",
-      shortName: "Registrar",
-      x: 539,
-      y: 234,
-      earnedPoints: 0,
-      earnedPlaceLabel: null,
-      riddle: "Where official class records, enrollment forms, and student credentials are processed near the southern wing.",
-      hint: "Located along the southern edge of the Main Building near the Infante Ave. faculty parking area.",
-      unlocked: false
-    },
-    {
-      id: 10,
-      name: "HSU (Health Services Unit)",
-      shortName: "HSU",
-      x: 482,
-      y: 67,
-      earnedPoints: 0,
-      earnedPlaceLabel: null,
-      riddle: "Need your incoming student medical clearance or first-aid assistance? Head to the eastern clinic wing.",
-      hint: "Campus clinic situated on the northeast side past Balay Ilonggo toward Delgado St.",
-      unlocked: false
-    }
+    { id: 0, name: "JHS / SHS Building", shortName: "JHS/SHS Bldg", x: 160, y: 58, earnedPoints: 0, earnedPlaceLabel: null, riddle: "Located near the Ybiernas St. & General Luna corner, where Grade 7–12 scholars have their homeroom classes.", hint: "Northwest corner building next to the General Luna St. exit, housing Junior and Senior High School classrooms.", unlocked: false },
+    { id: 1, name: "Principal's Office", shortName: "Principal's Office", x: 160, y: 72, earnedPoints: 0, earnedPlaceLabel: null, riddle: "Right beside the JHS/SHS wing where school leadership, visitor passes, and student permits are signed.", hint: "Located in the extension wing directly east of the JHS/SHS Building along the northern walkway.", unlocked: false },
+    { id: 2, name: "Campus Canteen", shortName: "Canteen", x: 311, y: 36, earnedPoints: 0, earnedPlaceLabel: null, riddle: "Hungry between classes or campus tours? Follow the aroma of fresh snacks along the northern Ybiernas St. walkway.", hint: "Situated along the northern Ybiernas St. perimeter beside the Coop & Garage strip.", unlocked: false },
+    { id: 3, name: "Admin Office", shortName: "Admin Office", x: 583, y: 233, earnedPoints: 0, earnedPlaceLabel: null, riddle: "Find the Administrative Services Building tucked northeast of the Main Building lawn.", hint: "Administrative Services Building located northeast of the Main Building near Balay Ilonggo.", unlocked: false },
+    { id: 4, name: "The Oblation", shortName: "Oblation", x: 451, y: 155, earnedPoints: 0, earnedPlaceLabel: null, riddle: "Arms stretched wide toward the Delgado St. entrance—the iconic symbol of selfless service and favorite visitor photo spot.", hint: "Central plaza landmark directly in front of the Main Building facing the Delgado St. driveway.", unlocked: false },
+    { id: 5, name: "GCEB (Gelia Castillo Bldg)", shortName: "GCEB", x: 131, y: 158, earnedPoints: 0, earnedPlaceLabel: null, riddle: "Standing parallel to General Luna St. right behind the western drop-off arc.", hint: "Western perimeter academic building directly behind the General Luna St. drop-off area.", unlocked: false },
+    { id: 6, name: "Campus Gym", shortName: "Gym", x: 184, y: 158, earnedPoints: 0, earnedPlaceLabel: null, riddle: "Where PE classes, indoor court games, and school assemblies echo across the west side of campus.", hint: "Multi-purpose gymnasium complex located east of GCEB and north of the Auditorium.", unlocked: false },
+    { id: 7, name: "University Auditorium", shortName: "Auditorium", x: 159, y: 246, earnedPoints: 0, earnedPlaceLabel: null, riddle: "The grand venue for student orientations, cultural shows, and campus events near Infante Ave.", hint: "Southwest corner hall accessible from the Infante Ave. and General Luna St. intersection.", unlocked: false },
+    { id: 8, name: "Campus Museum", shortName: "Museum", x: 362, y: 154, earnedPoints: 0, earnedPlaceLabel: null, riddle: "A must-visit stop for guests! Preserving Western Visayas culture, local history, and university archives.", hint: "Located northwest of the Main Building in the heritage building cluster.", unlocked: false },
+    { id: 9, name: "Office of the Registrar", shortName: "Registrar", x: 539, y: 234, earnedPoints: 0, earnedPlaceLabel: null, riddle: "Where official class records, enrollment forms, and student credentials are processed near the southern wing.", hint: "Located along the southern edge of the Main Building near the Infante Ave. faculty parking area.", unlocked: false },
+    { id: 10, name: "HSU (Health Services Unit)", shortName: "HSU", x: 482, y: 67, earnedPoints: 0, earnedPlaceLabel: null, riddle: "Need your incoming student medical clearance or first-aid assistance? Head to the eastern clinic wing.", hint: "Campus clinic situated on the northeast side past Balay Ilonggo toward Delgado St.", unlocked: false }
   ];
 
-  const SOLO_STORAGE_KEY = "upv_cq_solo_state_v1";
+  const LOCAL_STATE_KEY = "upv_cq_live_player_v1";
+  const LOCAL_LOGS_KEY = "upv_cq_live_logs_v1";
+
+  function getOrCreatePlayerId() {
+    let id = localStorage.getItem("upv_cq_player_id");
+    if (!id) {
+      id = "player_" + Math.random().toString(36).slice(2, 11) + "_" + Date.now().toString(36);
+      localStorage.setItem("upv_cq_player_id", id);
+    }
+    return id;
+  }
 
   const mapState = {
     checkpoints: mapCheckpoints,
@@ -1204,13 +1153,17 @@
     mode: "quest"
   };
 
-  let soloState = {
+  let playerState = {
+    playerId: getOrCreatePlayerId(),
     explorerName: "Team Iskolar",
     participantType: "Incoming Grade 7 (JHS)",
     points: 0,
     stamps: {}
   };
 
+  let isLiveConnected = false;
+  let leaderboardRows = [];
+  let activityLogs = [];
   let html5QrScanner = null;
   let isScannerRunning = false;
   let scanBusy = false;
@@ -1221,7 +1174,7 @@
       .toUpperCase()
       .replace(/[^A-Z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "");
-    return cleaned || "SOLO-EXPLORER";
+    return cleaned || "EXPLORER";
   }
 
   function escapeHtml(str) {
@@ -1232,19 +1185,24 @@
       .replace(/"/g, "&quot;");
   }
 
-  function saveSoloState() {
+  function getCompletedStampsCount() {
+    return LANDMARKS.filter((lm) => Boolean(playerState.stamps[lm.id])).length;
+  }
+
+  function saveLocalState() {
     try {
-      localStorage.setItem(SOLO_STORAGE_KEY, JSON.stringify(soloState));
+      localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(playerState));
     } catch {}
   }
 
-  function loadSoloState() {
+  function loadLocalState() {
     try {
-      const raw = localStorage.getItem(SOLO_STORAGE_KEY);
+      const raw = localStorage.getItem(LOCAL_STATE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") {
-          soloState = {
+          playerState = {
+            ...playerState,
             explorerName: parsed.explorerName || "Team Iskolar",
             participantType: parsed.participantType || "Incoming Grade 7 (JHS)",
             points: Number(parsed.points || 0),
@@ -1252,12 +1210,162 @@
           };
         }
       }
+      const rawLogs = localStorage.getItem(LOCAL_LOGS_KEY);
+      if (rawLogs) {
+        const parsedLogs = JSON.parse(rawLogs);
+        if (Array.isArray(parsedLogs)) activityLogs = parsedLogs;
+      }
     } catch {}
 
     const nameInput = document.getElementById("teamName");
     const typeSelect = document.getElementById("participantType");
-    if (nameInput && !nameInput.value) nameInput.value = soloState.explorerName;
-    if (typeSelect && soloState.participantType) typeSelect.value = soloState.participantType;
+    if (nameInput && !nameInput.value) nameInput.value = playerState.explorerName;
+    if (typeSelect && playerState.participantType) typeSelect.value = playerState.participantType;
+  }
+
+  function pushLocalLog(text, type = "info") {
+    activityLogs = [
+      {
+        id: "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        text,
+        type,
+        createdAtMs: Date.now()
+      },
+      ...activityLogs
+    ].slice(0, 30);
+    try {
+      localStorage.setItem(LOCAL_LOGS_KEY, JSON.stringify(activityLogs));
+    } catch {}
+    renderActivityLog();
+  }
+
+  async function writeActivityLog(text, type = "info") {
+    pushLocalLog(text, type);
+    if (!isLiveConnected) return;
+    try {
+      await addDoc(collection(db, "campusquest_logs"), {
+        playerId: playerState.playerId,
+        explorerName: playerState.explorerName,
+        text,
+        type,
+        createdAt: serverTimestamp()
+      });
+    } catch (err) {
+      console.warn("Log write warning:", err);
+    }
+  }
+
+  async function syncPlayerToCloud() {
+    saveLocalState();
+    if (!isLiveConnected) {
+      renderLeaderboard();
+      return;
+    }
+    try {
+      await setDoc(
+        doc(db, "campusquest_players", playerState.playerId),
+        {
+          playerId: playerState.playerId,
+          explorerName: playerState.explorerName,
+          participantType: playerState.participantType,
+          points: Number(playerState.points || 0),
+          stampsCount: getCompletedStampsCount(),
+          stamps: playerState.stamps,
+          updatedAt: serverTimestamp()
+        },
+        { merge: true }
+      );
+    } catch (err) {
+      console.warn("Player sync warning:", err);
+      updateSyncStatus(false, err.code || "sync issue");
+    }
+  }
+
+  function updateSyncStatus(online, reason = "") {
+    isLiveConnected = online;
+    const pill = document.getElementById("sync-status-pill");
+    const lbBadge = document.getElementById("lb-live-badge");
+
+    if (online) {
+      if (pill) {
+        pill.className = "px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1.5";
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span> Live Cloud Sync';
+      }
+      if (lbBadge) {
+        lbBadge.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold";
+        lbBadge.innerHTML = '<i class="fa-solid fa-circle-dot mr-1"></i> Live';
+      }
+    } else {
+      if (pill) {
+        pill.className = "px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold flex items-center gap-1.5";
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Local Mode${reason ? ` (${reason})` : ""}`;
+      }
+      if (lbBadge) {
+        lbBadge.className = "px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold";
+        lbBadge.innerHTML = '<i class="fa-solid fa-hard-drive mr-1"></i> Local';
+      }
+    }
+    renderLeaderboard();
+  }
+
+  function attachRealtimeListeners() {
+    const qPlayers = query(collection(db, "campusquest_players"), orderBy("points", "desc"), limit(50));
+    onSnapshot(
+      qPlayers,
+      (snapshot) => {
+        const rows = [];
+        snapshot.forEach((docSnap) => {
+          rows.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        leaderboardRows = rows;
+        renderLeaderboard();
+      },
+      (err) => {
+        console.warn("Leaderboard snapshot error:", err);
+        updateSyncStatus(false, err.code || "rules");
+      }
+    );
+
+    const qLogs = query(collection(db, "campusquest_logs"), orderBy("createdAt", "desc"), limit(25));
+    onSnapshot(
+      qLogs,
+      (snapshot) => {
+        const cloudLogs = [];
+        snapshot.forEach((docSnap) => {
+          const d = docSnap.data();
+          const tsMs = d.createdAt && typeof d.createdAt.toMillis === "function" ? d.createdAt.toMillis() : Date.now();
+          cloudLogs.push({
+            id: docSnap.id,
+            text: d.text || "",
+            type: d.type || "info",
+            createdAtMs: tsMs
+          });
+        });
+        if (cloudLogs.length) {
+          activityLogs = cloudLogs;
+        }
+        renderActivityLog();
+      },
+      (err) => {
+        console.warn("Logs snapshot error:", err);
+      }
+    );
+  }
+
+  async function initFirebaseLive() {
+    try {
+      await signInAnonymously(auth);
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          updateSyncStatus(true);
+          attachRealtimeListeners();
+          await syncPlayerToCloud();
+        }
+      });
+    } catch (err) {
+      console.warn("Firebase Auth fallback:", err);
+      updateSyncStatus(false, err.code || "auth/network");
+    }
   }
 
   function showToast(message) {
@@ -1271,24 +1379,24 @@
     }, 3200);
   }
 
-  function showRegistration() {
+  window.showRegistration = function () {
     document.getElementById("homeScreen").classList.add("hidden");
     document.getElementById("questScreen").classList.add("hidden");
     document.getElementById("registrationScreen").classList.remove("hidden");
     window.scrollTo(0, 0);
-  }
+  };
 
-  function showHome() {
+  window.showHome = function () {
     document.getElementById("registrationScreen").classList.add("hidden");
     document.getElementById("questScreen").classList.add("hidden");
     document.getElementById("homeScreen").classList.remove("hidden");
     window.scrollTo(0, 0);
-  }
+  };
 
-  function quickFill() {
+  window.quickFill = function () {
     document.getElementById("teamName").value = "Team Iskolar";
     document.getElementById("participantType").value = "Incoming Grade 7 (JHS)";
-  }
+  };
 
   function showQuestScreen() {
     document.getElementById("homeScreen").classList.add("hidden");
@@ -1298,29 +1406,30 @@
     document.getElementById("mapDetailsPanel").classList.remove("hidden");
     document.getElementById("mainBottomNav").classList.remove("hidden");
     document.getElementById("directoryBackWrap").classList.add("hidden");
-    switchTab("campusMap");
-    setMapMode("quest");
+    window.switchTab("campusMap");
+    window.setMapMode("quest");
     window.scrollTo(0, 0);
   }
 
-  function startQuest(event) {
+  window.startQuest = async function (event) {
     event.preventDefault();
     const form = document.getElementById("teamForm");
     if (!form.reportValidity()) return;
     const teamNameInput = document.getElementById("teamName");
     const typeSelect = document.getElementById("participantType");
     if (teamNameInput && teamNameInput.value.trim()) {
-      soloState.explorerName = teamNameInput.value.trim();
+      playerState.explorerName = teamNameInput.value.trim();
     }
     if (typeSelect && typeSelect.value) {
-      soloState.participantType = typeSelect.value;
+      playerState.participantType = typeSelect.value;
     }
-    saveSoloState();
     renderAll();
     showQuestScreen();
-  }
+    await syncPlayerToCloud();
+    await writeActivityLog(`${playerState.explorerName} joined CampusQuest (${playerState.participantType}).`, "join");
+  };
 
-  function openMapDirectory() {
+  window.openMapDirectory = function () {
     document.getElementById("homeScreen").classList.add("hidden");
     document.getElementById("registrationScreen").classList.add("hidden");
     document.getElementById("questScreen").classList.remove("hidden");
@@ -1328,12 +1437,12 @@
     document.getElementById("mapDetailsPanel").classList.add("hidden");
     document.getElementById("mainBottomNav").classList.add("hidden");
     document.getElementById("directoryBackWrap").classList.remove("hidden");
-    switchTab("campusMap");
-    setMapMode("directory");
+    window.switchTab("campusMap");
+    window.setMapMode("directory");
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  };
 
-  function backToTeamSetup() {
+  window.backToTeamSetup = function () {
     document.getElementById("questScreen").classList.add("hidden");
     document.getElementById("homeScreen").classList.add("hidden");
     document.getElementById("registrationScreen").classList.remove("hidden");
@@ -1342,9 +1451,9 @@
     document.getElementById("mainBottomNav").classList.remove("hidden");
     document.getElementById("directoryBackWrap").classList.add("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  };
 
-  function switchTab(tab) {
+  window.switchTab = function (tab) {
     const pages = {
       campusMap: "campusMapPage",
       passport: "passportPage",
@@ -1362,11 +1471,11 @@
     });
     const activeButton = document.querySelector(`.nav-item[onclick="switchTab('${tab}')"]`);
     if (activeButton) activeButton.classList.add("active");
-  }
+  };
 
-  function scrollToRules() {
+  window.scrollToRules = function () {
     document.getElementById("rulesSection").scrollIntoView({ behavior: "smooth" });
-  }
+  };
 
   window.addEventListener("scroll", () => {
     const button = document.querySelector(".floating-scroll");
@@ -1377,7 +1486,7 @@
     button.classList.toggle("hidden", rulesPosition <= window.innerHeight * 0.7);
   });
 
-  function setMapMode(mode) {
+  window.setMapMode = function (mode) {
     mapState.mode = mode;
     const quest = document.getElementById("panel-quest-mode");
     const dir = document.getElementById("panel-directory-mode");
@@ -1399,13 +1508,13 @@
         : "px-3 py-1 rounded-full text-maroon-800 hover:bg-maroon-50 text-[11px] font-bold transition";
 
     updateMapDetails();
-  }
+  };
 
-  function syncMapWithSolo() {
+  function syncMapWithPlayer() {
     mapState.checkpoints.forEach((cp, idx) => {
       const lm = LANDMARKS.find((item) => item.mapIndex === idx);
       if (!lm) return;
-      const stamp = soloState.stamps[lm.id];
+      const stamp = playerState.stamps[lm.id];
       cp.unlocked = Boolean(stamp);
       cp.earnedPoints = stamp ? stamp.pointsEarned : 0;
       cp.earnedPlaceLabel = stamp ? stamp.placeLabel : null;
@@ -1424,7 +1533,7 @@
       g.setAttribute("transform", `translate(${cp.x}, ${cp.y - 16})`);
       g.setAttribute("class", "cursor-pointer");
       g.style.cursor = "pointer";
-      g.onclick = () => selectCheckpoint(cp.id);
+      g.onclick = () => window.selectCheckpoint(cp.id);
 
       g.innerHTML = `
         ${selected && !cp.unlocked ? '<circle cx="0" cy="0" r="14" fill="#F59E0B" opacity=".3"/>' : ""}
@@ -1451,14 +1560,14 @@
       .join("");
   }
 
-  function selectCheckpoint(id) {
+  window.selectCheckpoint = function (id) {
     mapState.selectedId = id;
     const hint = document.getElementById("clue-hint-box");
     if (hint) hint.classList.add("hidden");
     renderMapPins();
     renderDirectoryChips();
     updateMapDetails();
-  }
+  };
 
   function updateMapDetails() {
     const cp = mapState.checkpoints[mapState.selectedId];
@@ -1484,7 +1593,7 @@
     });
 
     set("clue-badge-status", cp.unlocked ? `Stamped (${cp.earnedPlaceLabel || "1ST PLACE"}) +${cp.earnedPoints} pts` : "🥇 1st Place (+150 pts)");
-    set("placement-teams-ahead", cp.unlocked ? "Already stamped on this device" : "Scan QR once to stamp this stop");
+    set("placement-teams-ahead", cp.unlocked ? "Already stamped on your passport" : "Scan QR once to stamp & score");
     set("placement-potential-pts", "+150 pts");
 
     const done = document.getElementById("tour-complete-banner");
@@ -1500,10 +1609,10 @@
     }
   }
 
-  function toggleHint() {
+  window.toggleHint = function () {
     const el = document.getElementById("clue-hint-box");
     if (el) el.classList.toggle("hidden");
-  }
+  };
 
   function moveMapUser(x, y, label) {
     mapState.userPos = { x, y };
@@ -1514,18 +1623,14 @@
     updateMapDetails();
   }
 
-  function centerOnUser() {
+  window.centerOnUser = function () {
     moveMapUser(mapState.userPos.x, mapState.userPos.y, "Live GPS: Centered on You");
-  }
+  };
 
-  function simulateWalkToSelected() {
+  window.simulateWalkToSelected = function () {
     const cp = mapState.checkpoints[mapState.selectedId];
     moveMapUser(cp.x, cp.y + 12, `Live GPS: Arrived at ${cp.shortName}`);
-  }
-
-  function getCompletedStampsCount() {
-    return LANDMARKS.filter((lm) => Boolean(soloState.stamps[lm.id])).length;
-  }
+  };
 
   function renderRewardVoucherState(completedCount) {
     const isUnlocked = completedCount >= LANDMARKS.length;
@@ -1578,18 +1683,18 @@
 
     if (!grid) return;
 
-    const code = toCode(soloState.explorerName);
+    const code = toCode(playerState.explorerName);
     if (titleEl) {
-      titleEl.innerHTML = `${escapeHtml(soloState.explorerName)} <span class="text-xs font-semibold text-slate-500">(${escapeHtml(code)})</span>`;
+      titleEl.innerHTML = `${escapeHtml(playerState.explorerName)} <span class="text-xs font-semibold text-slate-500">(${escapeHtml(code)})</span>`;
     }
     if (pointsEl) {
-      pointsEl.textContent = `${Number(soloState.points || 0)} pts`;
+      pointsEl.textContent = `${Number(playerState.points || 0)} pts`;
     }
 
     const completedCount = getCompletedStampsCount();
 
     grid.innerHTML = LANDMARKS.map((lm, idx) => {
-      const stamp = soloState.stamps[lm.id];
+      const stamp = playerState.stamps[lm.id];
       const completed = Boolean(stamp);
 
       const cardStyle = completed
@@ -1635,33 +1740,111 @@
     const listEl = document.getElementById("leaderboard-list");
     if (!listEl) return;
 
-    const stamps = getCompletedStampsCount();
-    listEl.innerHTML = `
-      <div class="rounded-2xl border p-4 flex items-center justify-between gap-3 bg-maroon-50 border-maroon-300">
-        <div class="flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full flex items-center justify-center font-display font-extrabold text-xs bg-gold-400 text-maroon-950">
-            #1
-          </span>
-          <div>
-            <p class="font-display font-extrabold text-sm text-slate-900">
-              ${escapeHtml(soloState.explorerName)}
-              <span class="ml-1.5 text-[10px] px-2 py-0.5 rounded-full bg-maroon-800 text-white">YOU</span>
-            </p>
-            <p class="text-[11px] text-slate-500">${escapeHtml(soloState.participantType)} • ${stamps}/${LANDMARKS.length} stamps completed</p>
-          </div>
+    const myStamps = getCompletedStampsCount();
+    const selfRow = {
+      playerId: playerState.playerId,
+      explorerName: playerState.explorerName,
+      participantType: playerState.participantType,
+      points: Number(playerState.points || 0),
+      stampsCount: myStamps
+    };
+
+    const mergedMap = new Map();
+    leaderboardRows.forEach((row) => {
+      if (row && row.playerId) mergedMap.set(row.playerId, row);
+    });
+    mergedMap.set(selfRow.playerId, {
+      ...(mergedMap.get(selfRow.playerId) || {}),
+      ...selfRow
+    });
+
+    const rows = Array.from(mergedMap.values()).sort(
+      (a, b) => Number(b.points || 0) - Number(a.points || 0)
+    );
+
+    if (!rows.length) {
+      listEl.innerHTML = `
+        <div class="bg-white rounded-2xl border border-maroon-100 p-4 text-xs text-slate-500">
+          No explorers on the scoreboard yet.
         </div>
-        <span class="font-display font-extrabold text-base text-maroon-800">${Number(soloState.points || 0)} pts</span>
-      </div>
-    `;
+      `;
+      return;
+    }
+
+    listEl.innerHTML = rows
+      .map((row, index) => {
+        const isSelf = row.playerId === playerState.playerId;
+        const stamps = Number(
+          row.stampsCount ??
+            (row.stamps && typeof row.stamps === "object" ? Object.keys(row.stamps).length : 0)
+        );
+        return `
+          <div class="rounded-2xl border p-4 flex items-center justify-between gap-3 ${
+            isSelf ? "bg-maroon-50 border-maroon-300" : "bg-white border-maroon-100"
+          }">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full flex items-center justify-center font-display font-extrabold text-xs ${
+                index === 0 ? "bg-gold-400 text-maroon-950" : "bg-maroon-100 text-maroon-800"
+              }">
+                #${index + 1}
+              </span>
+              <div>
+                <p class="font-display font-extrabold text-sm text-slate-900">
+                  ${escapeHtml(row.explorerName || "Explorer")}
+                  ${isSelf ? '<span class="ml-1.5 text-[10px] px-2 py-0.5 rounded-full bg-maroon-800 text-white">YOU</span>' : ""}
+                </p>
+                <p class="text-[11px] text-slate-500">${escapeHtml(row.participantType || "Explorer")} • ${stamps}/${LANDMARKS.length} stamps</p>
+              </div>
+            </div>
+            <span class="font-display font-extrabold text-base text-maroon-800">${Number(row.points || 0)} pts</span>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function formatTimeAgo(ms) {
+    const diffSec = Math.max(1, Math.floor((Date.now() - Number(ms || Date.now())) / 1000));
+    if (diffSec < 60) return `${diffSec}s ago`;
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${diffMin}m ago`;
+    const diffHr = Math.floor(diffMin / 60);
+    return `${diffHr}h ago`;
+  }
+
+  function renderActivityLog() {
+    const logEl = document.getElementById("activity-log-list");
+    if (!logEl) return;
+
+    if (!activityLogs.length) {
+      logEl.innerHTML = `
+        <div class="rounded-2xl bg-maroon-50/40 border border-maroon-100 p-3 text-xs text-slate-500">
+          No recent activity yet.
+        </div>
+      `;
+      return;
+    }
+
+    logEl.innerHTML = activityLogs
+      .map(
+        (item) => `
+          <div class="rounded-2xl bg-maroon-50/50 border border-maroon-100 px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs">
+            <span class="font-medium text-slate-800">${escapeHtml(item.text)}</span>
+            <span class="text-[11px] text-slate-400 shrink-0">${formatTimeAgo(item.createdAtMs)}</span>
+          </div>
+        `
+      )
+      .join("");
   }
 
   function renderAll() {
-    syncMapWithSolo();
+    syncMapWithPlayer();
     renderMapPins();
     renderDirectoryChips();
     updateMapDetails();
     renderPassportGrid();
     renderLeaderboard();
+    renderActivityLog();
   }
 
   function matchLandmarkFromPayload(rawText) {
@@ -1700,7 +1883,7 @@
         return;
       }
 
-      if (soloState.stamps[landmark.id]) {
+      if (playerState.stamps[landmark.id]) {
         const msg = `${landmark.name} is already stamped on your passport!`;
         if (feedbackEl) {
           feedbackEl.className = "text-xs font-bold text-center text-amber-700";
@@ -1711,14 +1894,27 @@
       }
 
       const pointsEarned = 150;
-      soloState.stamps[landmark.id] = {
+      playerState.stamps[landmark.id] = {
         placeLabel: "1ST PLACE",
         pointsEarned,
         scannedAt: new Date().toISOString()
       };
-      soloState.points = Number(soloState.points || 0) + pointsEarned;
-      saveSoloState();
+      playerState.points = Number(playerState.points || 0) + pointsEarned;
       renderAll();
+      await syncPlayerToCloud();
+
+      const completedNow = getCompletedStampsCount();
+      await writeActivityLog(
+        `${playerState.explorerName} stamped ${landmark.name} (+${pointsEarned} pts • ${completedNow}/${LANDMARKS.length})`,
+        "stamp"
+      );
+
+      if (completedNow === LANDMARKS.length) {
+        await writeActivityLog(
+          `${playerState.explorerName} completed all ${LANDMARKS.length}/${LANDMARKS.length} stamps and unlocked the Reward QR!`,
+          "complete"
+        );
+      }
 
       const msg = `STAMPED! ${landmark.name} — 1ST PLACE (+${pointsEarned} pts)!`;
       if (feedbackEl) {
@@ -1741,7 +1937,7 @@
     ).join("");
   }
 
-  async function openQrScannerModal(preferredLandmarkId = null) {
+  window.openQrScannerModal = async function (preferredLandmarkId = null) {
     const modal = document.getElementById("qr-scanner-modal");
     const feedback = document.getElementById("scanner-feedback");
     const hint = document.getElementById("scanner-target-hint");
@@ -1770,7 +1966,7 @@
           { fps: 10, qrbox: { width: 220, height: 220 } },
           async (decodedText) => {
             await processCheckpointScan(decodedText);
-            await closeQrScannerModal();
+            await window.closeQrScannerModal();
           },
           () => {}
         );
@@ -1781,9 +1977,9 @@
         }
       }
     }
-  }
+  };
 
-  async function closeQrScannerModal() {
+  window.closeQrScannerModal = async function () {
     const modal = document.getElementById("qr-scanner-modal");
     if (html5QrScanner && isScannerRunning) {
       try {
@@ -1793,23 +1989,23 @@
       isScannerRunning = false;
     }
     if (modal) modal.classList.add("hidden");
-  }
+  };
 
-  async function runSimulatedScan() {
+  window.runSimulatedScan = async function () {
     const select = document.getElementById("sim-landmark-select");
     if (!select || !select.value) return;
     await processCheckpointScan(select.value);
-  }
+  };
 
-  function openScannerForSelectedCheckpoint() {
+  window.openScannerForSelectedCheckpoint = function () {
     const cp = mapState.checkpoints[mapState.selectedId];
     const matched = cp
       ? LANDMARKS.find((l) => l.mapIndex === cp.id || l.name.toLowerCase() === cp.shortName.toLowerCase())
       : null;
-    openQrScannerModal(matched ? matched.id : null);
-  }
+    window.openQrScannerModal(matched ? matched.id : null);
+  };
 
-  function openRewardModal() {
+  window.openRewardModal = function () {
     const completedCount = getCompletedStampsCount();
     if (completedCount < LANDMARKS.length) {
       renderRewardVoucherState(completedCount);
@@ -1820,41 +2016,45 @@
     const modal = document.getElementById("reward-qr-modal");
     const codeBox = document.getElementById("reward-voucher-code-box");
     if (codeBox) {
-      codeBox.textContent = `UPV-CQ-SOLO-${toCode(soloState.explorerName)}-11OF11`;
+      codeBox.textContent = `UPV-CQ-LIVE-${toCode(playerState.explorerName)}-11OF11`;
     }
     if (modal) modal.classList.remove("hidden");
-  }
+  };
 
-  function closeRewardModal() {
+  window.closeRewardModal = function () {
     const modal = document.getElementById("reward-qr-modal");
     if (modal) modal.classList.add("hidden");
-  }
+  };
 
-  function handlePassportGroupSubmit() {
+  window.handlePassportGroupSubmit = async function () {
     const input = document.getElementById("passport-group-input");
     if (!input) return;
     const val = input.value.trim();
     if (!val) return;
-    soloState.explorerName = val;
-    saveSoloState();
+    const oldName = playerState.explorerName;
+    playerState.explorerName = val;
     renderAll();
     input.value = "";
-    showToast(`Updated name to: ${soloState.explorerName}`);
-  }
+    showToast(`Updated name to: ${playerState.explorerName}`);
+    await syncPlayerToCloud();
+    await writeActivityLog(`${oldName} updated their name to ${playerState.explorerName}.`, "rename");
+  };
 
-  function resetSoloProgress() {
-    if (!confirm("Clear all stamps and reset your solo points to 0?")) return;
-    soloState.points = 0;
-    soloState.stamps = {};
-    saveSoloState();
+  window.resetLocalProgress = async function () {
+    if (!confirm("Clear all stamps and reset your points to 0?")) return;
+    playerState.points = 0;
+    playerState.stamps = {};
     renderAll();
-    showToast("Solo progress reset.");
-  }
+    showToast("Progress reset.");
+    await syncPlayerToCloud();
+    await writeActivityLog(`${playerState.explorerName} reset their stamps.`, "reset");
+  };
 
   document.addEventListener("DOMContentLoaded", () => {
     populateSimulatorDropdown();
-    loadSoloState();
+    loadLocalState();
     renderAll();
+    initFirebaseLive();
   });
 </script>
 
